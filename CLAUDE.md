@@ -9,19 +9,21 @@ Personal training app for Paul: a parent app (**Work Ouch**) that plans the week
 | Ultimate Frisbee | **UAP** | Not started |
 | Strength training | **Strength** | Not started |
 
-Requirements are not settled yet: a requirements interview comes next and produces `work-ouch-brd.md` plus a BRD per module. Don't build new modules before that. `docs/breathing-brd.md` is the original Breathing BRD and is still valid for that module until the interview revisits it.
+Requirements are being settled by interview in `work-ouch-brd.md` (read it before design decisions). Don't build new modules until their section is settled. `docs/breathing-brd.md` is the original Breathing BRD and is still valid for that module until the interview revisits it.
 
 ## Settled so far
 - **Platform:** phone and iPad PWA, installable and offline-capable.
 - **Sharing:** Paul may share single modules or the whole app, so each module must also build as a standalone app.
-- **Backend later:** start local-only, but every record follows the sync conventions in `packages/core` (UUID ids, `ownerId`, timestamps, soft deletes) so Firebase can be added without rewriting apps.
+- **Sync in v1:** same data on phone and iPad, so Firebase (Variant S) is in v1. Every record follows the sync conventions in `packages/core` (UUID ids, `ownerId`, timestamps, soft deletes).
+- **Hub v1 is a tracker** (calendar of completed workouts), not a cross-module planner. Only UAP has a program, chosen by days per week.
+- **Orange Theory:** one tap marks a day as an OTF workout; counts as complete.
 - **Challenges** (people posting their times) are a possible future feature. Not in scope now; just don't design them out.
 - **Apple Health:** deferred. All completions go through one completion service per app.
 - **Honest framing:** IMST builds respiratory strength; cardio drives VO2max. Never claim to measure VO2max.
 
 ## Architecture pattern
 Follows the Free-Tier Family PWA pattern (copy of `docs/pattern-free-tier-pwa.md`; source: indycondor/groceries).
-- Variant: L (local-only) for now, designed to move to S (shared via Firebase).
+- Variant: S (shared via Firebase) from v1, because data must sync between phone and iPad. Each person is a group of one for now.
 - Layering: src/domain (pure, unit-tested) → src/data/repo.ts (only storage access) → src/ui. Side effects that may go native go through src/services.
 - No paid services. [S] Firebase Spark only (no Cloud Functions); server code, if any, is a free Cloudflare Worker.
 - [S] Firestore rules: membership-based; subcollections use match /{sub}/{document=**}; rules tests required.
@@ -30,7 +32,7 @@ Follows the Free-Tier Family PWA pattern (copy of `docs/pattern-free-tier-pwa.md
 
 ## Deviations from the pattern
 1. **Monorepo (npm workspaces).** Reason: one parent app plus four standalone module apps that share code. Layout: `packages/core` (shared pure types), `apps/<module>` (each app). The pattern's layering applies inside each app.
-2. **Hosting on Firebase from day one, even in Variant L.** Reason: Variant S's iPhone sign-in needs a same-origin `*.web.app` domain, so starting there avoids a URL change. Each app is its own Firebase Hosting site in one project. Still to verify: sign-in works on every site.
+2. **Several Firebase Hosting sites in one project** (hub plus each standalone module). Reason: modules are shareable on their own. Still to verify: same-origin sign-in works on every site.
 3. **Public challenge results (future) need non-membership rules:** any signed-in user reads, only the author writes their own result. Reason: challenges are open beyond one group. With no Cloud Functions, results can't be verified server-side; leaderboards work on trust.
 4. **Temporary: `apps/breathing` predates the pattern** (it uses `src/lib/db.ts` and `src/features` rather than `src/data/repo.ts` and `src/ui`, and its records lack the sync fields). Reason: carried over as-is so it keeps working. Bring it in line during the restructure step.
 
