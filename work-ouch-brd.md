@@ -32,10 +32,14 @@ Work Ouch is Paul's personal training app: a parent app (the **hub**) plus four 
 - **Where:** home gym (treadmill, dumbbells, adjustable bench, cage with barbell and pulley, open floor space).
 
 ## 6. HIIT
-TBD.
+- **Guided timer in v1:** work/rest countdown, next-exercise preview, sound and vibration cues. (This reverses the old `trainer` decision that left guided timers out of scope.)
+- **How sessions come together:** TBD (Paul will provide).
+- **Exercise library:** Paul provides it.
 
 ## 7. Strength
-TBD.
+- **Log and progression:** record weight and reps for each set, see history per lift, and the app suggests next session's weights. (This reverses the old `trainer` decision that had no per-lift progression.)
+- **Progression rules:** TBD.
+- **Exercise library and routines:** Paul provides them.
 
 ## 8. Breathing
 Carried over as-is. Whether anything changes inside Work Ouch: TBD.
@@ -46,8 +50,10 @@ Carried over as-is. Whether anything changes inside Work Ouch: TBD.
 - Orange Theory data integration.
 - Apple Health (deferred; completions go through one completion service per app).
 - Claiming to measure VO2max.
+- Claude-invented exercise content: all UAP, HIIT and Strength exercises come from Paul.
 
 ## 10. Open questions
 - UAP program content and preset structure (Paul to provide).
-- HIIT and Strength requirements.
+- HIIT: how sessions are put together (Paul to provide), plus exercise library.
+- Strength: progression rules, plus exercise library and routines (Paul to provide).
 - Whether hub calendar entries open into details, and any other hub views.
