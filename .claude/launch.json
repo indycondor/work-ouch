@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "breathing-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev:breathing"],
+      "port": 5173
+    }
+  ]
+}

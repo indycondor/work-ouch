@@ -1,0 +1,29 @@
+import { NavLink } from 'react-router-dom';
+
+const TABS = [
+  { to: '/', label: 'Home', icon: '🏠', end: true },
+  { to: '/imst', label: 'Breathe', icon: '🫁' },
+  { to: '/plan', label: 'Plan', icon: '📋' },
+  { to: '/pimax', label: 'PImax', icon: '📈' },
+  { to: '/devices', label: 'Devices', icon: '🛒' },
+];
+
+export function BottomNav() {
+  return (
+    <nav className="bottom-nav">
+      {TABS.map((t) => (
+        <NavLink
+          key={t.to}
+          to={t.to}
+          end={t.end}
+          className={({ isActive }) => `nav-item${isActive ? ' active' : ''}`}
+        >
+          <span className="nav-icon" aria-hidden>
+            {t.icon}
+          </span>
+          <span className="nav-label">{t.label}</span>
+        </NavLink>
+      ))}
+    </nav>
+  );
+}

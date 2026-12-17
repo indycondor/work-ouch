@@ -1,0 +1,12 @@
+{
+  "name": "work-ouch",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Work Ouch: a parent training app bundling Breathing, HIIT, UAP and Strength",
+  "workspaces": ["packages/*", "apps/*"],
+  "scripts": {
+    "dev:breathing": "npm run dev -w @work-ouch/breathing",
+    "build": "npm run build --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  }
+}
