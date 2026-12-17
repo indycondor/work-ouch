@@ -33,3 +33,6 @@ Follows the Free-Tier Family PWA pattern (copy of `docs/pattern-free-tier-pwa.md
 2. **Hosting on Firebase from day one, even in Variant L.** Reason: Variant S's iPhone sign-in needs a same-origin `*.web.app` domain, so starting there avoids a URL change. Each app is its own Firebase Hosting site in one project. Still to verify: sign-in works on every site.
 3. **Public challenge results (future) need non-membership rules:** any signed-in user reads, only the author writes their own result. Reason: challenges are open beyond one group. With no Cloud Functions, results can't be verified server-side; leaderboards work on trust.
 4. **Temporary: `apps/breathing` predates the pattern** (it uses `src/lib/db.ts` and `src/features` rather than `src/data/repo.ts` and `src/ui`, and its records lack the sync fields). Reason: carried over as-is so it keeps working. Bring it in line during the restructure step.
+
+## Working agreement
+- Commit and push directly to `main` (Paul's go-ahead, 2026-12-17). Use a short-lived branch only for big or risky changes (e.g. the Breathing restructure, experiments), and merge it into `main` once Paul has tried it.
