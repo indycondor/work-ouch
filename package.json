@@ -3,10 +3,25 @@
   "private": true,
   "version": "0.0.0",
   "description": "Work Ouch: a parent training app bundling Breathing, HIIT, UAP and Strength",
-  "workspaces": ["packages/*", "apps/*"],
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
   "scripts": {
+    "dev:hub": "npm run dev -w @work-ouch/hub",
+    "dev:hub:emu": "npm run dev:emu -w @work-ouch/hub",
     "dev:breathing": "npm run dev -w @work-ouch/breathing",
+    "emulators": "firebase emulators:start --only auth,firestore --project demo-work-ouch",
     "build": "npm run build --workspaces --if-present",
-    "typecheck": "npm run typecheck --workspaces --if-present"
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "vitest run packages apps",
+    "test:rules": "firebase emulators:exec --only firestore --project demo-work-ouch \"vitest run tests\"",
+    "deploy": "npm run build && firebase deploy --only hosting,firestore"
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^4.0.0",
+    "firebase": "^11.0.0",
+    "firebase-tools": "^14.0.0",
+    "vitest": "^3.0.0"
   }
 }

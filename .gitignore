@@ -12,3 +12,7 @@ coverage
 
 .claude/settings.local.json
 *.tsbuildinfo
+
+# Firebase emulator logs
+*-debug.log
+.firebase/

@@ -1,0 +1,11 @@
+{
+  "projects": { "default": "REPLACE_ME" },
+  "targets": {
+    "REPLACE_ME": {
+      "hosting": {
+        "hub": ["REPLACE_ME"],
+        "breathing": ["REPLACE_ME-breathing"]
+      }
+    }
+  }
+}

@@ -33,7 +33,8 @@ export const LOCAL_OWNER = 'local';
  * All writes go through each app's single completion service (pattern §4 rule 3).
  */
 export interface WorkoutCompletion extends SyncedRecord {
-  module: ModuleId;
+  /** Which module it came from; 'orange-theory' for a one-tap OTF day. */
+  module: ModuleId | 'orange-theory';
   /** Local calendar day the workout counts for: 'YYYY-MM-DD'. */
   date: string;
   title: string;
@@ -47,4 +48,52 @@ export interface WorkoutCompletion extends SyncedRecord {
 /** Builds the sync fields for a new record. Time and id are passed in to keep this pure. */
 export function newRecordFields(id: string, now: EpochMs, ownerId: string = LOCAL_OWNER): SyncedRecord {
   return { id, ownerId, createdAt: now, updatedAt: now };
+}
+
+/** What a module reports when a workout is finished. */
+export interface CompletionInput {
+  module: ModuleId | 'orange-theory';
+  date: string;
+  title: string;
+  durationSec?: number;
+  plannedSessionId?: string;
+  detailRecordId?: string;
+}
+
+const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/;
+
+/**
+ * Builds a WorkoutCompletion. Pure: the id, time and owner are passed in.
+ * Throws on an invalid date or empty title so bad records never reach storage.
+ */
+export function buildCompletion(
+  input: CompletionInput,
+  id: string,
+  now: EpochMs,
+  ownerId: string = LOCAL_OWNER,
+): WorkoutCompletion {
+  if (!ISO_DAY.test(input.date)) throw new Error(`Invalid date: ${input.date}`);
+  const title = input.title.trim();
+  if (!title) throw new Error('A completion needs a title');
+  const c: WorkoutCompletion = { ...newRecordFields(id, now, ownerId), module: input.module, date: input.date, title };
+  if (input.durationSec !== undefined) c.durationSec = input.durationSec;
+  if (input.plannedSessionId) c.plannedSessionId = input.plannedSessionId;
+  if (input.detailRecordId) c.detailRecordId = input.detailRecordId;
+  return c;
+}
+
+/** Marks a record deleted (tombstone) instead of removing it, so the delete can sync and be undone. */
+export function softDelete<T extends SyncedRecord>(record: T, now: EpochMs): T {
+  return { ...record, deletedAt: now, updatedAt: now };
+}
+
+/** Reverses softDelete. */
+export function restore<T extends SyncedRecord>(record: T, now: EpochMs): T {
+  const { deletedAt: _gone, ...rest } = record;
+  return { ...(rest as T), updatedAt: now };
+}
+
+/** Live (not deleted) records only. */
+export function live<T extends SyncedRecord>(records: T[]): T[] {
+  return records.filter((r) => r.deletedAt === undefined);
 }

@@ -1,0 +1,72 @@
+// THE only module that touches storage (pattern §4 rule 2). UI calls these
+// functions and never builds Firestore paths or queries itself.
+import {
+  GoogleAuthProvider, onAuthStateChanged, signInWithRedirect, signOut as fbSignOut, type User,
+} from 'firebase/auth';
+import {
+  collection, doc, getDoc, onSnapshot, orderBy, query, setDoc,
+} from 'firebase/firestore';
+import { live, restore, softDelete, type WorkoutCompletion } from '@work-ouch/core';
+import { auth, db } from './firebase';
+import type { GroupDoc, UserDoc } from './model';
+
+export type { User };
+
+// --- Auth ------------------------------------------------------------------
+export function watchUser(cb: (user: User | null) => void): () => void {
+  return onAuthStateChanged(auth, cb);
+}
+export function signIn(): Promise<void> {
+  return signInWithRedirect(auth, new GoogleAuthProvider());
+}
+export function signOut(): Promise<void> {
+  return fbSignOut(auth);
+}
+
+// --- Group -----------------------------------------------------------------
+/**
+ * Returns the user's group id, creating a personal group on first sign-in.
+ * Awaited (not fire-and-forget) because it must confirm with the server (pattern §5).
+ */
+export async function ensurePersonalGroup(user: User, newId: () => string): Promise<string> {
+  const userRef = doc(db, 'users', user.uid);
+  const existing = await getDoc(userRef);
+  const gid = (existing.data() as UserDoc | undefined)?.groupId;
+  if (gid) return gid;
+
+  const groupId = newId();
+  const group: GroupDoc = {
+    name: 'Personal',
+    createdBy: user.uid,
+    memberIds: [user.uid],
+    members: { [user.uid]: { name: user.displayName ?? 'Me' } },
+  };
+  // Group first: the rules only let you create a group that lists you as its sole member.
+  await setDoc(doc(db, 'groups', groupId), group);
+  await setDoc(userRef, { groupId } satisfies UserDoc);
+  return groupId;
+}
+
+// --- Completions -----------------------------------------------------------
+function completionsCol(gid: string) {
+  return collection(db, 'groups', gid, 'completions');
+}
+
+/** Live completions, newest day first. */
+export function watchCompletions(gid: string, cb: (items: WorkoutCompletion[]) => void): () => void {
+  const q = query(completionsCol(gid), orderBy('date', 'desc'));
+  return onSnapshot(q, (snap) => cb(live(snap.docs.map((d) => d.data() as WorkoutCompletion))));
+}
+
+/** Fire-and-forget: the offline cache applies it now and syncs later (pattern §5). */
+export function saveCompletion(gid: string, c: WorkoutCompletion): void {
+  void setDoc(doc(completionsCol(gid), c.id), c);
+}
+
+export function deleteCompletion(gid: string, c: WorkoutCompletion, now: number): void {
+  void setDoc(doc(completionsCol(gid), c.id), softDelete(c, now));
+}
+
+export function undoDeleteCompletion(gid: string, c: WorkoutCompletion, now: number): void {
+  void setDoc(doc(completionsCol(gid), c.id), restore(c, now));
+}
