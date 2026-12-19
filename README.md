@@ -13,7 +13,7 @@ packages/shell/    shared React pieces (sign-in gate, styles, module colors)
 packages/hiit|uap|strength|pt|challenges/  each module, written once
 apps/hub/          Work Ouch hub: Today view, calendar, every module inside
 apps/hiit|uap|strength|pt|challenges/      each module as its own app (for sharing later)
-apps/breathing/    Breathing (IMST) app, not yet moved in
+packages/breathing/ Breathing (IMST) module (the original app); apps/breathing/ is its standalone shell
 docs/              pattern, requirements, implementation design
 firestore.rules    security rules (tests in tests/)
 ```

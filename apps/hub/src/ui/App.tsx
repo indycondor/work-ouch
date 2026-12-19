@@ -2,7 +2,8 @@
 // Each module is the same package its standalone app uses (apps/<module>), so sharing
 // a module on its own later needs no changes here.
 import { BrowserRouter, Navigate, Route, Routes, useNavigate } from 'react-router-dom';
-import { AuthGate, ModuleHome } from '@work-ouch/shell';
+import { AuthGate } from '@work-ouch/shell';
+import { BreathingHome } from '@work-ouch/breathing';
 import { HiitHome } from '@work-ouch/hiit';
 import { UapHome } from '@work-ouch/uap';
 import { StrengthHome } from '@work-ouch/strength';
@@ -23,15 +24,7 @@ function Modules() {
       <Route path="/strength" element={<StrengthHome onBack={back} />} />
       <Route path="/pt" element={<PtHome onBack={back} />} />
       <Route path="/challenges" element={<ChallengesHome onBack={back} />} />
-      <Route
-        path="/breathing"
-        element={
-          <ModuleHome module="breathing" onBack={back}>
-            <p><strong>Coming next:</strong> the Breathing app (IMST sessions, PImax retests and history) moves into Work Ouch.</p>
-            <p className="muted">Until then, log your daily breathing session here so it shows on your calendar.</p>
-          </ModuleHome>
-        }
-      />
+      <Route path="/breathing/*" element={<BreathingHome onBack={back} />} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );

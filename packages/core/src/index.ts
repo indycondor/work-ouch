@@ -33,8 +33,8 @@ export const LOCAL_OWNER = 'local';
  * All writes go through each app's single completion service (pattern §4 rule 3).
  */
 export interface WorkoutCompletion extends SyncedRecord {
-  /** Which module it came from; 'orange-theory' for a one-tap OTF day. */
-  module: ModuleId | 'orange-theory';
+  /** Which module it came from; 'orange-theory' for a one-tap OTF day; 'cardio' for a planned cardio day. */
+  module: ModuleId | 'orange-theory' | 'cardio';
   /** Local calendar day the workout counts for: 'YYYY-MM-DD'. */
   date: string;
   title: string;
@@ -52,7 +52,7 @@ export function newRecordFields(id: string, now: EpochMs, ownerId: string = LOCA
 
 /** What a module reports when a workout is finished. */
 export interface CompletionInput {
-  module: ModuleId | 'orange-theory';
+  module: ModuleId | 'orange-theory' | 'cardio';
   date: string;
   title: string;
   durationSec?: number;

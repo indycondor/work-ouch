@@ -66,7 +66,10 @@ Work Ouch is Paul's personal training app: a parent app (the **hub**) plus six m
 - Related, from §4: sharing specific challenges that people post their times to is a later goal.
 
 ## 8. Breathing
-Carried over as-is. Whether anything changes inside Work Ouch: TBD.
+- The original app, unchanged in what it does and how it looks (Paul, 2026-12-19: "The original is great"): dashboard (streak, weekly IMST, PImax trend), guided 30-breath session, PImax retests, device guide and setup, and the weekly plan (strength, cardio, HIIT, rest; Complete or Went to OTF; daily breathing with auto-start). The weekly plan comes along inside Breathing as it was.
+- Now part of Work Ouch: runs in the hub at /breathing and as its own app, signed in, synced between phone and iPad.
+- Calendar: a breathing session logs as Breathing; a planned day logs as its kind (Strength, HIIT, Cardio) or Orange Theory. Removing an entry from the calendar removes it from Breathing too.
+- Old history from the original app is not brought over (Paul doesn't need it).
 
 ## 9. Out of scope (v1)
 - Cross-module weekly planner in the hub.

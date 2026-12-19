@@ -10,7 +10,7 @@
   "scripts": {
     "dev:hub": "npm run dev -w @work-ouch/hub",
     "dev:hub:emu": "npm run dev:emu -w @work-ouch/hub",
-    "dev:breathing": "npm run dev -w @work-ouch/breathing",
+    "dev:breathing": "npm run dev -w @work-ouch/app-breathing",
     "emulators": "firebase emulators:start --only auth,firestore --project demo-work-ouch",
     "build": "npm run build --workspaces --if-present",
     "typecheck": "npm run typecheck --workspaces --if-present",

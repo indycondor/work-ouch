@@ -4,7 +4,7 @@ Personal training app for Paul: a parent app (**Work Ouch**) that plans the week
 
 | Module | Name | Status |
 |---|---|---|
-| Breathing (IMST) | **Breathing** | Carried over from `indycondor/trainer` (`apps/breathing`) |
+| Breathing (IMST) | **Breathing** | The original `indycondor/trainer` app (dashboard, guided session, PImax, devices, weekly plan), moved into `packages/breathing` and synced |
 | High-intensity intervals | **HIIT** | Not started; large exercise library |
 | Ultimate Frisbee | **UAP** | Not started |
 | Strength training | **Strength** | Not started |
@@ -39,7 +39,7 @@ Follows the Free-Tier Family PWA pattern (copy of `docs/pattern-free-tier-pwa.md
 1. **Monorepo (npm workspaces).** Reason: one parent app plus standalone module apps that share code. Shared layers are packages: `packages/core` (pure domain), `packages/cloud` (the only storage access, i.e. the pattern's `data/repo.ts` + completion service), `packages/shell` (shared UI). Each module is a package (`packages/<module>`) mounted by the hub and wrapped by its standalone app (`apps/<module>`). Keep modules self-contained (no imports from `apps/`) so either way of running them keeps working.
 2. **Several Firebase Hosting sites in one project** (hub now; a module's own site only when Paul shares it). Reason: modules are shareable on their own. Steps to share or un-share: `docs/implementation-design.md` → Hosting. Still to verify: same-origin sign-in on a second site.
 3. **Public challenge results (future) need non-membership rules:** any signed-in user reads, only the author writes their own result. Reason: challenges are open beyond one group. With no Cloud Functions, results can't be verified server-side; leaderboards work on trust.
-4. **Temporary: `apps/breathing` predates the pattern** (it uses `src/lib/db.ts` and `src/features` rather than `src/data/repo.ts` and `src/ui`, and its records lack the sync fields). Reason: carried over as-is so it keeps working. Bring it in line during the restructure step.
+4. **`packages/breathing` keeps the original app's layout and look** (`src/features`, a Zustand store, its own dark styles scoped under `.br-app`, nested routes under `/breathing/*`). Reason: Paul likes the original as it is (2026-12-19). Its storage now goes through `@work-ouch/cloud` (`watchBreathing`/`saveBreathing`), and every completion goes through its `services/completionService.ts`, which also logs to the hub with `complete()`.
 
 ## Working agreement
 - Commit and push directly to `main` (Paul's go-ahead, 2026-12-17). Since 2026-12-19 every push to `main` deploys the hub automatically, so only push to `main` what builds and passes tests. Use a short-lived branch only for big or risky changes (e.g. the Breathing restructure, experiments), and merge it into `main` once Paul has tried it.

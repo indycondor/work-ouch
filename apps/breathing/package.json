@@ -1,23 +1,23 @@
 {
-  "name": "@work-ouch/breathing",
+  "name": "@work-ouch/app-breathing",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.0.0",
   "type": "module",
-  "description": "Breathing (IMST) module of Work Ouch",
+  "description": "Standalone Breathing app (same module as the hub's /breathing)",
   "scripts": {
     "dev": "vite",
+    "dev:emu": "VITE_USE_EMULATORS=1 vite --port 5175",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "typecheck": "tsc -b --noEmit"
   },
   "dependencies": {
-    "date-fns": "^4.1.0",
-    "idb": "^8.0.0",
+    "@work-ouch/breathing": "*",
+    "@work-ouch/shell": "*",
+    "firebase": "^11.0.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "react-router-dom": "^6.26.2",
-    "recharts": "^2.12.7",
-    "zustand": "^4.5.5"
+    "react-router-dom": "^6.26.2"
   },
   "devDependencies": {
     "@types/node": "^20.19.43",

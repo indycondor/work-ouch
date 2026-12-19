@@ -15,6 +15,7 @@ export const MODULES: Record<Source, { label: string; color: string; strong: str
   pt: { label: 'PT', color: 'var(--m-pt)', strong: '#4D7C0F' },
   challenges: { label: 'Challenges', color: 'var(--m-challenges)', strong: '#A16207' },
   'orange-theory': { label: 'Orange Theory', color: 'var(--m-otf)', strong: '#C2410C' },
+  cardio: { label: 'Cardio', color: 'var(--m-cardio)', strong: '#0369A1' },
 };
 
-export const MODULE_ORDER: Source[] = ['breathing', 'hiit', 'uap', 'strength', 'pt', 'challenges', 'orange-theory'];
+export const MODULE_ORDER: Source[] = ['breathing', 'hiit', 'uap', 'strength', 'pt', 'challenges', 'orange-theory', 'cardio'];

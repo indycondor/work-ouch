@@ -118,3 +118,30 @@ export function watchChallengeRuns(gid: string, cb: (runs: ChallengeRun[]) => vo
 export function saveChallengeRun(gid: string, run: ChallengeRun): void {
   void setDoc(doc(db, 'groups', gid, 'challengeRuns', run.id), run);
 }
+
+// --- Breathing: IMST sessions, PImax tests, weekly-plan days, settings ----------
+// groups/{gid}/breathingSessions|breathingPimax|breathingDays/{id} and
+// groups/{gid}/breathing/settings. The record shapes belong to the Breathing module;
+// this layer only stores them. Firestore refuses undefined values, so they are dropped.
+export type BreathingKind = 'sessions' | 'pimax' | 'days';
+const BREATHING_COLS: Record<BreathingKind, string> = {
+  sessions: 'breathingSessions', pimax: 'breathingPimax', days: 'breathingDays',
+};
+const plain = <T>(v: T): T => JSON.parse(JSON.stringify(v)) as T;
+
+export function watchBreathing<T>(gid: string, kind: BreathingKind, cb: (items: T[]) => void): () => void {
+  return onSnapshot(collection(db, 'groups', gid, BREATHING_COLS[kind]), (snap) => cb(snap.docs.map((d) => d.data() as T)));
+}
+
+/** Fire-and-forget, like every other write (pattern §5). */
+export function saveBreathing(gid: string, kind: BreathingKind, item: { id: string }): void {
+  void setDoc(doc(db, 'groups', gid, BREATHING_COLS[kind], item.id), plain(item));
+}
+
+export function watchBreathingSettings<T>(gid: string, cb: (s: T | null) => void): () => void {
+  return onSnapshot(doc(db, 'groups', gid, 'breathing', 'settings'), (snap) => cb(snap.exists() ? (snap.data() as T) : null));
+}
+
+export function saveBreathingSettings(gid: string, settings: object): void {
+  void setDoc(doc(db, 'groups', gid, 'breathing', 'settings'), plain(settings));
+}

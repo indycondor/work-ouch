@@ -16,14 +16,15 @@ packages/challenges ✅ domain/library.ts (challenges, from Paul) + run.ts (pure
 packages/pt         ✅ domain/library.ts (sets, from Paul) + walk.ts (pure walkthrough state) all tested; pictures in src/pictures/{real,cartoon}/<key>.png, one switched in by src/pictures/style.ts (drawings/make.mjs makes the cartoons); ui/ sets → pick → walkthrough → log
 apps/hub            ✅ Work Ouch hub: Today view (design B), month calendar, routes to every module
 apps/hiit|uap|strength|pt|challenges ✅ standalone apps: AuthGate + the module package, nothing else
-apps/breathing      ✅ carried over, local-only, pre-pattern layout (CLAUDE.md deviation 4)
+packages/breathing  ✅ the original Breathing app (features/, Zustand store, scoped dark CSS) on synced storage; domain tests; mounted at /breathing/* in the hub
+apps/breathing      ✅ standalone shell
 ```
 
 Hub (`apps/hub`):
 - `src/domain/calendar.ts`, `src/domain/today.ts` ✅: pure, unit-tested (month grid, week of a day, last done per module).
 - `src/ui/TodayHome.tsx` ✅: week strip (tap a day → its sheet in the calendar), Done today (remove + undo), a tile per module with when it was last done, one-tap Orange Theory.
 - `src/ui/CalendarScreen.tsx` ✅: month calendar; `?day=` opens a day's sheet (list, remove, log Orange Theory on a past day).
-- Breathing tile opens a ModuleHome starter until the Breathing app moves in.
+- Breathing tile opens the Breathing module (its own bottom tabs) with a back link to the hub.
 
 ## Data (Firestore)
 ```
@@ -32,6 +33,8 @@ groups/{gid}                    { name, createdBy, memberIds[], members{} }
 groups/{gid}/completions/{id}   WorkoutCompletion
 groups/{gid}/ptPicks/{setId}    { exerciseIds[], updatedAt }  last PT pick per set
 groups/{gid}/challengeRuns/{id} { challengeId, name, uid, startedAt, totalMs, splitsMs[], count?, completionId, updatedAt }  saved challenge attempt; its completion has detailRecordId = id
+groups/{gid}/breathingSessions|breathingPimax|breathingDays/{id}  Breathing records (sessions and plan days carry completionId)
+groups/{gid}/breathing/settings  Breathing settings (device, targets)
 groups/{gid}/ptPhotos/{key}     retired: held photos imported by an earlier version; no longer read or written
 invites/{code}                  (pattern; unused in v1)
 ```
@@ -53,4 +56,4 @@ One Firebase project. Only the hub is deployed (target `hub`, site `work-ouch-29
 - ✅ Firebase project `work-ouch-2978a`, OAuth redirects, deploy-on-push via GitHub Actions; signed in on iPhone (2026-12-19).
 - 🔜 Commit an e2e smoke test (two users against emulators). A manual run passed on 2026-12-17.
 - 🔜 Content Security Policy for the hub via `firebase.json` headers (must allow Firebase Auth and Firestore hosts).
-- 🔜 Breathing: restructure to the pattern and report completions to the hub.
+- ✅ Breathing: moved in, synced, reports completions to the hub.
