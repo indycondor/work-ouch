@@ -73,3 +73,20 @@
 .ch-board li:not(.gold):not(.silver):not(.bronze) .ch-medal { font-size: 16px; }
 .ch-board li.gold { background: color-mix(in srgb, #facc15 16%, var(--surface)); }
 .ch-final-place { font-size: 20px; font-weight: 700; margin-bottom: 4px !important; }
+
+/* One page per station while running */
+.ch-page { animation: ch-page-in .28s ease-out; }
+@keyframes ch-page-in { from { transform: translateX(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+.ch-how { margin: 0; padding-left: 22px; display: grid; gap: 8px; font-size: 17px; line-height: 1.4; }
+.ch-up-next { margin: 16px 0 0; color: var(--muted); }
+.ch-up-next strong { color: var(--text); }
+.ch-sofar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); font-size: 15px; }
+.ch-chip { background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 4px 10px; font-variant-numeric: tabular-nums; }
+.ch-chip b { color: #A16207; margin-right: 2px; }
+.ch-run .ch-big { margin-bottom: 6px; }
+.ch-head { position: sticky; top: 0; z-index: 20; }
+.ch-details { margin-top: 4px; font-size: 15px; }
+.ch-details summary { color: var(--accent); font-weight: 600; cursor: pointer; padding: 4px 0; }
+.ch-details .ch-how { font-size: 15px; margin-top: 4px; }
+.ch-stations li { align-items: flex-start; }
+.ch-stations li .ch-n, .ch-stations li .ch-time { margin-top: 2px; }

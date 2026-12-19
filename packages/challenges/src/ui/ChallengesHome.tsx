@@ -165,7 +165,9 @@ function ChallengeScreen({ challenge, board, onBack, onStart }: { challenge: Cha
           {challenge.stations.map((s, k) => (
             <li key={k}>
               <span className="ch-n">{k + 1}</span>
-              <span className="ch-name">{s.name}<small>{s.dose}</small></span>
+              <span className="ch-name">{s.name}<small>{s.dose}</small>
+                <details className="ch-details"><summary>How to</summary><ul className="ch-how">{s.how.map((h) => <li key={h}>{h}</li>)}</ul></details>
+              </span>
               <span className="ch-time">{best && challenge.scoring.kind === 'time' ? formatTime(best.splitsMs[k] ?? 0) : ''}</span>
             </li>
           ))}

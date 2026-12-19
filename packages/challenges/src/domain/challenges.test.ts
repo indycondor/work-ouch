@@ -10,6 +10,7 @@ describe('library', () => {
       'Tread', 'Burpee broad jump', 'Alternating forward lunge', 'Row', 'Hand-release push-up', 'Dumbbell neutral-grip thruster',
     ]);
     expect(new Set(CHALLENGES.map((c) => c.id)).size).toBe(CHALLENGES.length);
+    expect(CHALLENGES.every((c) => c.stations.every((s) => s.how.length > 0))).toBe(true);
   });
 });
 
