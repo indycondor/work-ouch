@@ -4,7 +4,7 @@ import { localIsoDay } from '@work-ouch/core';
 import { ModuleHeader, MODULES, useSession } from '@work-ouch/shell';
 import { formatDose, picked, type ExerciseSet } from '../domain/library';
 import { completeStep, current, endWalk, isFinished, previousExercise, skipExercise, startWalk, stepLabel, type Step, type Walk } from '../domain/walk';
-import { PhotoStrip } from './Photos';
+import { PictureStrip } from './Pictures';
 import { RestCountdown } from './RestCountdown';
 import { Timer } from './Timer';
 import { useWakeLock } from './useWakeLock';
@@ -12,7 +12,6 @@ import { useWakeLock } from './useWakeLock';
 interface Props {
   set: ExerciseSet;
   ids: string[];
-  photos: Record<string, string>;
   onExit: () => void;
 }
 
@@ -24,7 +23,7 @@ function tapLabel(s: Step): string {
   return side ? `${s.side} side done` : 'Done';
 }
 
-export function WalkScreen({ set, ids, photos, onExit }: Props) {
+export function WalkScreen({ set, ids, onExit }: Props) {
   const [walk, setWalk] = useState<Walk>(() => startWalk(picked(set, ids), Date.now()));
   // The walk as it was before "End", so an accidental tap can be undone.
   const [beforeEnd, setBeforeEnd] = useState<Walk | null>(null);
@@ -58,7 +57,7 @@ export function WalkScreen({ set, ids, photos, onExit }: Props) {
         {c.exercise.group && <p className="pt-group">{c.exercise.group}</p>}
         <h1 className="pt-title">{c.exercise.name}</h1>
         <p className="pt-dose">{formatDose(c.exercise.dose)}</p>
-        {c.exercise.photos && <PhotoStrip photos={c.exercise.photos} data={photos} />}
+        {c.exercise.pictures && <PictureStrip pictures={c.exercise.pictures} />}
 
         <section className="card pt-step">
           {label && <p className="pt-step-label">{label}</p>}

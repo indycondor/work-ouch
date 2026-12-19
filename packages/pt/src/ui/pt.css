@@ -44,9 +44,9 @@
 .pt-summary { font-size: 18px; font-weight: 600; }
 .pt-finish { display: grid; gap: 8px; margin-top: 16px; }
 
-/* Photos */
+/* Pictures (our own drawings) */
 .pt-source { margin-top: -4px; font-size: 14px; }
-.pt-thumb { width: 56px; height: 56px; object-fit: cover; border-radius: 10px; flex: none; margin-left: auto; }
+.pt-thumb { width: 56px; height: 56px; object-fit: contain; background: #F1F5F9; border-radius: 10px; flex: none; margin-left: auto; }
 .pt-photos { display: flex; align-items: flex-start; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 16px; margin: 12px -16px 0; padding: 0 16px 4px; -webkit-overflow-scrolling: touch; }
 .pt-photo { flex: none; width: min-content; scroll-snap-align: start; border: 0; padding: 0; background: none; color: var(--muted); font: inherit; text-align: left; cursor: zoom-in; }
 .pt-photo img { display: block; height: clamp(140px, 24vh, 260px); width: auto; border-radius: 12px; }
@@ -61,8 +61,5 @@
 .pt-how { margin: 14px 0 6px; padding-left: 20px; }
 .pt-how li { margin-bottom: 4px; }
 .pt-rest { margin: 0 0 10px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
-.pt-import { margin: 12px 0; }
-.pt-file { position: relative; display: inline-flex; align-items: center; border: 1px solid var(--border); border-radius: 12px; }
-.pt-file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
 /* Wide screens: keep the photo row inside the content column. */
 @media (min-width: 752px) { .pt-photos { margin-inline: 0; padding-inline: 0; scroll-padding-inline: 0; } }

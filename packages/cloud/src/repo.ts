@@ -88,23 +88,3 @@ export function savePtPick(gid: string, setId: string, exerciseIds: string[], no
   void setDoc(doc(db, 'groups', gid, 'ptPicks', setId), { exerciseIds, updatedAt: now } satisfies PtPick);
 }
 
-// --- PT: photos imported from the user's own copy of a program ------------------
-// groups/{gid}/ptPhotos/{key} = { mime, data (base64), updatedAt }. Private to the group;
-// never part of the public repo or hosted bundle.
-export interface PtPhotoDoc { mime: string; data: string; updatedAt: number }
-
-/** Live map of photo key → data URL. */
-export function watchPtPhotos(gid: string, cb: (photos: Record<string, string>) => void): () => void {
-  return onSnapshot(collection(db, 'groups', gid, 'ptPhotos'), (snap) => {
-    const out: Record<string, string> = {};
-    for (const d of snap.docs) {
-      const p = d.data() as PtPhotoDoc;
-      out[d.id] = `data:${p.mime};base64,${p.data}`;
-    }
-    cb(out);
-  });
-}
-
-export function savePtPhoto(gid: string, key: string, mime: string, data: string, now: number): void {
-  void setDoc(doc(db, 'groups', gid, 'ptPhotos', key), { mime, data, updatedAt: now } satisfies PtPhotoDoc);
-}

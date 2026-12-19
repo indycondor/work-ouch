@@ -8,7 +8,7 @@ Personal training app for Paul: a parent app (**Work Ouch**) that plans the week
 | High-intensity intervals | **HIIT** | Not started; large exercise library |
 | Ultimate Frisbee | **UAP** | Not started |
 | Strength training | **Strength** | Not started |
-| Physical therapy | **PT** | Bees knees and Knees over toes sets with guided walkthrough and photos |
+| Physical therapy | **PT** | Bees knees and Knees over toes sets with guided walkthrough and drawings |
 | Challenges | **Challenges** | Starter screen; details from Paul to come |
 
 Requirements are being settled by interview in `work-ouch-brd.md` (read it before design decisions). Don't build new modules until their section is settled. `docs/breathing-brd.md` is the original Breathing BRD and is still valid for that module until the interview revisits it.
@@ -19,7 +19,7 @@ Requirements are being settled by interview in `work-ouch-brd.md` (read it befor
 - **Sync in v1:** same data on phone and iPad, so Firebase (Variant S) is in v1. Every record follows the sync conventions in `packages/core` (UUID ids, `ownerId`, timestamps, soft deletes).
 - **Hub v1 is a tracker** (calendar of completed workouts), not a cross-module planner. Only UAP has a program, chosen by days per week.
 - **HIIT has a guided timer; Strength logs sets and suggests progression.** Both reverse old `trainer` out-of-scope items.
-- **Third-party program photos and text never go in this repo or the hosted bundle**: the repo is public and the site's files are public. Store exercise names, doses and our own short cues; photos are imported by Paul into his private Firestore data (`ptPhotos`, via a photo pack file).
+- **Third-party program photos and text never go in this repo or the hosted bundle**: the repo is public and the site's files are public. Store exercise names, doses and our own short cues. Pictures are our own drawings, made from scratch by `packages/pt/drawings/make.mjs` (`npm run drawings -w @work-ouch/pt` regenerates `src/drawings.generated.ts`); never trace, filter or "cartoonize" someone else's photos.
 - **Exercise content comes from Paul** for UAP, HIIT, Strength and PT. Don't invent exercises or programs.
 - **Orange Theory:** one tap marks a day as an OTF workout; counts as complete.
 - **Challenges** (people posting their times) are a possible future feature. Not in scope now; just don't design them out.

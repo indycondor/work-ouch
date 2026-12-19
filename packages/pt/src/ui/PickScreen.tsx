@@ -1,17 +1,16 @@
 import { useState } from 'react';
 import { ModuleHeader, MODULES } from '@work-ouch/shell';
 import { formatDose, type ExerciseSet } from '../domain/library';
-import { PhotoImport } from './PhotoImport';
+import { pictureUrl } from './Pictures';
 
 interface Props {
   set: ExerciseSet;
   initial: string[];
-  photos: Record<string, string>;
   onBack: () => void;
   onStart: (ids: string[]) => void;
 }
 
-export function PickScreen({ set, initial, photos, onBack, onStart }: Props) {
+export function PickScreen({ set, initial, onBack, onStart }: Props) {
   const [ids, setIds] = useState<string[]>(initial);
   const on = new Set(ids);
   const toggle = (id: string) => setIds(on.has(id) ? ids.filter((x) => x !== id) : [...ids, id]);
@@ -32,7 +31,6 @@ export function PickScreen({ set, initial, photos, onBack, onStart }: Props) {
         <p className="muted">{set.guidance}</p>
         {set.source && <p className="muted pt-source">From {set.source}</p>}
         {set.caution && <p className="pt-caution">{set.caution}</p>}
-        <PhotoImport set={set} have={photos} />
         <div className="pt-tools">
           <span>{count} picked</span>
           <span>
@@ -52,7 +50,7 @@ export function PickScreen({ set, initial, photos, onBack, onStart }: Props) {
                     <span className="pt-ex-dose">{formatDose(e.dose)}</span>
                     {e.note && <span className="pt-ex-note">{e.note}</span>}
                   </span>
-                  {e.photos?.[0] && photos[e.photos[0].key] && <img className="pt-thumb" src={photos[e.photos[0].key]} alt="" />}
+                  {e.pictures?.[0] && <img className="pt-thumb" src={pictureUrl(e.pictures[0].key)} alt="" />}
                 </label>
               ))}
             </div>

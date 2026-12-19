@@ -16,3 +16,4 @@ coverage
 # Firebase emulator logs
 *-debug.log
 .firebase/
+packages/pt/drawings/preview.html

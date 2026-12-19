@@ -57,30 +57,15 @@ describe('walk', () => {
   });
 });
 
-import { parsePack } from './photos';
-import { allPhotoKeys } from './library';
+import { allPictureKeys } from './library';
+import { DRAWINGS } from '../drawings.generated';
 
-describe('photo packs', () => {
-  const allowed = new Set(['a', 'b']);
-  const pack = (images: unknown[]) => JSON.stringify({ format: 'work-ouch-pt-images', version: 1, images });
-  it('keeps known keys with image data and skips the rest', () => {
-    const r = parsePack(pack([
-      { key: 'a', mime: 'image/webp', data: 'AAAA' },
-      { key: 'zzz', mime: 'image/webp', data: 'AAAA' },
-      { key: 'b', mime: 'text/html', data: 'AAAA' },
-      { key: 'b', mime: 'image/png', data: 'not base64!' },
-    ]), allowed);
-    expect(r).toEqual({ ok: true, photos: [{ key: 'a', mime: 'image/webp', data: 'AAAA' }], skipped: 3 });
-  });
-  it('rejects files that are not packs', () => {
-    expect(parsePack('hello', allowed).ok).toBe(false);
-    expect(parsePack(JSON.stringify({ images: [] }), allowed).ok).toBe(false);
-    expect(parsePack(pack([{ key: 'zzz', mime: 'image/webp', data: 'AAAA' }]), allowed).ok).toBe(false);
-  });
-  it('every Knees over toes exercise has photos', () => {
+describe('pictures', () => {
+  it('every Knees over toes exercise has drawings, and every drawing exists', () => {
     const kot = SETS.find((s) => s.id === 'knees-over-toes')!;
     expect(kot.exercises).toHaveLength(9);
-    expect(kot.exercises.every((e) => (e.photos ?? []).length > 0)).toBe(true);
-    expect(allPhotoKeys().size).toBe(28);
+    expect(kot.exercises.every((e) => (e.pictures ?? []).length > 0)).toBe(true);
+    expect(allPictureKeys().size).toBe(18);
+    for (const key of allPictureKeys()) expect(DRAWINGS[key], key).toMatch(/^<svg /);
   });
 });

@@ -5,6 +5,7 @@
   "type": "module",
   "description": "PT (physical therapy) module: runs inside the Work Ouch hub and as its own app",
   "main": "src/index.ts",
+  "scripts": { "drawings": "node drawings/make.mjs" },
   "types": "src/index.ts",
   "dependencies": { "@work-ouch/shell": "*", "@work-ouch/core": "*", "@work-ouch/cloud": "*", "react": "^18.3.1" }
 }
