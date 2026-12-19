@@ -11,7 +11,7 @@ Work Ouch is Paul's personal training app: a parent app (the **hub**) plus five 
 | **HIIT** | High-intensity interval workouts with a large exercise library | TBD |
 | **UAP** | Ultimate Frisbee training program | Partly settled (§5) |
 | **Strength** | Strength training | TBD |
-| **PT** | Physical therapy: pick exercises from a set, guided walkthrough | Bees knees built; Knees over toes waiting (§8a) |
+| **PT** | Physical therapy: pick exercises from a set, guided walkthrough | Bees knees and Knees over toes built (§8a) |
 
 ## 2. Platform and data
 - Phone and iPad PWA, installable and offline-capable.
@@ -49,7 +49,9 @@ Work Ouch is Paul's personal training app: a parent app (the **hub**) plus five 
 - **Logged as** one PT completion titled e.g. "Bees knees: Daily · 6 exercises", with the session length.
 - **Sets (content from Paul, doses copied as given, none invented):**
   - *Bees knees: Daily* (8, all picked by default), *Strength* (25 in 5 groups, pick 4–6), *Advanced* (7, review first, nothing picked by default). Source: `Bees knees — combined knee exercise set for review` (Paul's saved reels, 2026-12-15). Its "Parked" items are left out.
-  - *Knees over toes*: from the ATG "Knee Ability" program. Waiting for Paul to provide the exercise list.
+  - *Knees over toes* (9, all picked, in program order): Knee Ability Zero by Ben Patrick (ATG), from Paul's copy, read 2026-12-19. 3×/week, every other day: tibialis raise 25, FHL calf raise 25, tibialis raise again 25, KOT calf raise 25, Patrick step 25 each side (weaker side first), ATG split squat 5×5 each side (up to 30 sec rest between sides), elephant walk 30 each side, L-sit 60 sec (3 levels), couch stretch 60 sec each side. How-to cues are short paraphrases.
+- **Photos:** each Knees over toes exercise has photos cropped from Paul's copy, with captions, a swipeable row and a full-screen view. They are copyrighted and the repo and hosted app are public, so they are never committed or bundled: Paul imports a photo pack file once (any device) into his private data, and it syncs.
+- **Rest:** where the source gives a rest (ATG split squat), an "up to N sec" countdown runs between sides and beeps; it doesn't block.
 - Not a medical prescription; the app says so.
 
 ## 8. Breathing
@@ -67,5 +69,5 @@ Carried over as-is. Whether anything changes inside Work Ouch: TBD.
 - UAP program content and preset structure (Paul to provide).
 - HIIT: how sessions are put together (Paul to provide), plus exercise library.
 - Strength: progression rules, plus exercise library and routines (Paul to provide).
-- PT: the Knees over toes exercise list (Paul to provide); doses for the Bees knees items the source left blank.
+- PT: doses for the Bees knees items the source left blank.
 - Whether hub calendar entries open into details, and any other hub views.

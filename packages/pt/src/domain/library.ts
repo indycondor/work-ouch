@@ -11,6 +11,16 @@ export interface Dose {
   perSide?: boolean;
   /** The source says "up to" this dose. */
   upTo?: boolean;
+  /** Per-side reps done as separate steps (first side, then second), not one step. */
+  alternateSides?: boolean;
+  /** Rest the source allows between steps, in seconds ("up to"). */
+  restSec?: number;
+}
+
+export interface Photo {
+  /** Key of the photo in the user's private photo store (see photos.ts). */
+  key: string;
+  caption: string;
 }
 
 export interface Exercise {
@@ -18,6 +28,10 @@ export interface Exercise {
   name: string;
   dose: Dose;
   note?: string;
+  /** Short how-to cues, in our own words. */
+  how?: string[];
+  /** Photos, if the user has imported them from their own copy of the source. */
+  photos?: Photo[];
   /** Heading the exercise is listed under, inside a set. */
   group?: string;
 }
@@ -28,6 +42,8 @@ export interface ExerciseSet {
   /** Short name used in the completion title, e.g. "Bees knees: Daily". */
   logTitle: string;
   guidance: string;
+  /** Where the exercises come from. */
+  source?: string;
   /** Shown before starting, for sets that need a deliberate choice. */
   caution?: string;
   /** Everything is picked until Paul changes it; otherwise nothing is. */
@@ -113,13 +129,109 @@ export const SETS: ExerciseSet[] = [
     ],
   },
   {
+    // Source: "Knee Ability Zero: The Picture-Book" (Ben Patrick, ATG), Paul's copy, read 2026-12-19.
+    // Doses are from its recap page; the cues are short paraphrases. Its photos are NOT in this
+    // repo (it is public): Paul imports them into his own account (photos.ts).
     id: 'knees-over-toes',
     title: 'Knees over toes',
     logTitle: 'Knees over toes',
-    guidance: 'From the ATG "Knee Ability" program.',
+    guidance: '3 times a week, every other day, in this order. No equipment: a wall, a towel and a low chair.',
+    source: 'Knee Ability Zero (Ben Patrick, ATG)',
+    caution: 'Never work through pain. A burn in the muscle is fine; pain in the joint means back off.',
     pickAllByDefault: true,
-    exercises: [],
-    waitingFor: 'Waiting for the exercise list.',
+    exercises: [
+      {
+        id: 'kot-tibialis-raise', name: 'Tibialis raise', dose: { reps: 25 },
+        how: ['Butt against a wall, feet out in front, legs straight.', 'Pull your toes up, hold 2 sec. Lower, pause 2 sec at the bottom.', 'Feet closer to the wall is easier; farther out is harder.'],
+        note: 'Higher-heeled shoes make it harder.',
+        photos: [
+          { key: 'kot-tib-1', caption: 'Start: butt on the wall, legs straight' },
+          { key: 'kot-tib-2', caption: 'Toes up, knees straight, 2 sec at the top' },
+          { key: 'kot-tib-easier', caption: 'Easier: feet closer to the wall' },
+          { key: 'kot-tib-harder', caption: 'Harder: feet farther out' },
+        ],
+      },
+      {
+        id: 'kot-fhl-calf-raise', name: 'FHL calf raise', dose: { reps: 25 },
+        how: ['Hands on the wall, walk back until your heels just lift.', 'Rise up with your weight on the big toes. Knees and hips stay straight.', 'Too easy: one leg at a time, other leg wrapped behind.'],
+        note: 'One leg too hard for 25 in a row? Alternate legs in chunks until each side reaches 25.',
+        photos: [
+          { key: 'kot-fhl-1', caption: 'Start: lean in until the heels lift a little' },
+          { key: 'kot-fhl-2', caption: 'Up onto the big toes' },
+          { key: 'kot-fhl-easier', caption: 'Easier: stand closer to the wall' },
+          { key: 'kot-fhl-harder', caption: 'Harder: one leg, the other wrapped behind' },
+        ],
+      },
+      {
+        id: 'kot-tibialis-raise-2', name: 'Tibialis raise (again)', dose: { reps: 25 },
+        how: ['Straight back to it, same as the first round.'],
+        photos: [
+          { key: 'kot-tib-1', caption: 'Start: butt on the wall, legs straight' },
+          { key: 'kot-tib-2', caption: 'Toes up, knees straight, 2 sec at the top' },
+        ],
+      },
+      {
+        id: 'kot-kot-calf-raise', name: 'KOT calf raise', dose: { reps: 25 },
+        how: ['Stand about an arm\u2019s length from the wall, hands on it.', 'Bend your knees forward over your toes, only as far as is pain-free.', 'Hold that bend and move only your ankles: up and down.'],
+        note: 'When 25 with full ankle bend is easy, go one leg at a time (alternate in chunks to 25 each).',
+        photos: [
+          { key: 'kot-kcr-1', caption: 'Knees over toes, as far as is pain-free' },
+          { key: 'kot-kcr-2', caption: 'Only the ankles move' },
+          { key: 'kot-kcr-harder', caption: 'Harder: one leg' },
+        ],
+      },
+      {
+        id: 'kot-patrick-step', name: 'Patrick step', dose: { reps: 25, perSide: true, alternateSides: true },
+        how: ['Hold a wall or pole for balance if you need it.', 'Reach the free foot forward and slowly lower its heel to the floor. The standing knee bends over the toes.', 'Pause (no bounce), then rise back up.', 'The farther you reach, the more the knee bends: you control the load.'],
+        note: 'Start on your weaker side. Optional: one extra set on the weaker side until the sides match.',
+        photos: [
+          { key: 'kot-ps-1', caption: 'Hold something for balance' },
+          { key: 'kot-ps-2', caption: 'Reach forward, slowly lower the heel' },
+          { key: 'kot-ps-3', caption: 'Reach farther for more knee bend' },
+          { key: 'kot-ps-goal', caption: 'Long-term: full ankle bend, heel never touches' },
+        ],
+      },
+      {
+        id: 'kot-atg-split-squat', name: 'ATG split squat', dose: { sets: 5, reps: 5, perSide: true, alternateSides: true, restSec: 30 },
+        how: ['Long split stance. Lower slowly until the front hamstring covers the calf.', 'Torso upright, back toes pressed down, back knee off the floor.', 'Pause at the bottom, rise without changing posture.', 'Tight hips? Raise the front foot on a step and hold something for help.'],
+        note: 'Back and forth between sides, up to 30 sec rest between them.',
+        photos: [
+          { key: 'kot-atg-1', caption: 'Goal: flat ground, torso upright' },
+          { key: 'kot-atg-easier', caption: 'Easier: front foot raised, hold a stool or pole' },
+          { key: 'kot-atg-toes', caption: 'Back toes pressed down, not rolled over' },
+          { key: 'kot-atg-knee', caption: 'Back knee stays off the floor' },
+        ],
+      },
+      {
+        id: 'kot-elephant-walk', name: 'Elephant walk', dose: { reps: 30, perSide: true },
+        how: ['Hands on the floor in front (or fingertips, or on a box), knees bent.', 'Straighten one leg, bend it, then straighten the other.', 'Keep breathing. Bring the hands closer as it gets easier.'],
+        photos: [
+          { key: 'kot-ew-1', caption: 'Start: hands out front, on fingertips or a box' },
+          { key: 'kot-ew-2', caption: 'Straighten one leg, bend, then the other' },
+          { key: 'kot-ew-goal', caption: 'Goal: palms flat, knees straight' },
+        ],
+      },
+      {
+        id: 'kot-l-sit', name: 'L-sit', dose: { timeSec: 60 },
+        how: ['Level 1: sit with hands by your hips; lift one leg for a 2-count, then the other, back and forth.', 'Level 2: the same, with your butt off the floor too.', 'Level 3: full L-sit hold, both legs and butt up.'],
+        note: 'Leaning back makes it easier, leaning forward harder.',
+        photos: [
+          { key: 'kot-ls-1', caption: 'Level 1: one leg at a time' },
+          { key: 'kot-ls-2', caption: 'Level 2: butt off the floor too' },
+          { key: 'kot-ls-3', caption: 'Level 3: full L-sit' },
+        ],
+      },
+      {
+        id: 'kot-couch-stretch', name: 'Couch stretch', dose: { timeSec: 60, perSide: true },
+        how: ['Thick padding under the knee. Start with the back foot on a low chair.', 'Then back foot up a wall, hands to the front thigh, and over time shoulders to the wall.', 'Only go as far as you can relax and breathe without pain.'],
+        note: 'Once at the wall, squeeze the glute on the stretched side.',
+        photos: [
+          { key: 'kot-cs-1', caption: 'Easiest: back foot on a low chair' },
+          { key: 'kot-cs-2', caption: 'Back foot up the wall, hands down' },
+          { key: 'kot-cs-goal', caption: 'Goal: shoulders to the wall' },
+        ],
+      },
+    ],
   },
 ];
 
@@ -134,6 +246,7 @@ export function formatDose(d: Dose): string {
   if (d.sets && d.reps) out = `${d.sets} × ${d.reps}`;
   else if (d.sets && d.timeSec) out = `${d.sets} × ${time(d.timeSec)}`;
   else if (d.timeSec) out = time(d.timeSec);
+  else if (d.reps) out = `${d.reps} reps`;
   else return 'No dose in the source: your call';
   if (d.perSide) out += ' each side';
   return d.upTo ? `Up to ${out}` : out;
@@ -147,4 +260,9 @@ export function picked(set: ExerciseSet, ids: readonly string[]): Exercise[] {
 
 export function defaultPick(set: ExerciseSet): string[] {
   return set.pickAllByDefault ? set.exercises.map((e) => e.id) : [];
+}
+
+/** Every photo key the library refers to: the only keys an import may write. */
+export function allPhotoKeys(): Set<string> {
+  return new Set(SETS.flatMap((s) => s.exercises.flatMap((e) => (e.photos ?? []).map((p) => p.key))));
 }

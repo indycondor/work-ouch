@@ -13,6 +13,7 @@ describe('library', () => {
     expect(formatDose({ sets: 3, reps: 12, perSide: true })).toBe('3 × 12 each side');
     expect(formatDose({ timeSec: 300 })).toBe('5 min');
     expect(formatDose({ sets: 3, timeSec: 45, upTo: true })).toBe('Up to 3 × 45 sec');
+    expect(formatDose({ reps: 30, perSide: true })).toBe('30 reps each side');
     expect(formatDose({})).toBe('No dose in the source: your call');
   });
   it('picks in set order and defaults per set', () => {
@@ -29,7 +30,8 @@ describe('walk', () => {
     expect(stepsFor(ex('b', { sets: 3, reps: 12, perSide: true }))).toHaveLength(3);
     expect(stepsFor(ex('c', { timeSec: 60 }))).toEqual([{ set: 1, sets: 1, timeSec: 60 }]);
     expect(stepsFor(ex('d', {}))).toEqual([{ set: 1, sets: 1 }]);
-    expect(stepLabel({ set: 2, sets: 3, side: 'Left' })).toBe('Set 2 of 3 · Left side');
+    expect(stepLabel({ set: 2, sets: 3, side: 'First' })).toBe('Set 2 of 3 · First side');
+    expect(stepsFor(ex('e', { sets: 5, reps: 5, perSide: true, alternateSides: true }))).toHaveLength(10);
   });
   it('steps through, skips, goes back and finishes', () => {
     let w = startWalk([ex('a', { sets: 2, reps: 5 }), ex('b', {}), ex('c', { timeSec: 30 })], 0);
@@ -52,5 +54,33 @@ describe('walk', () => {
     expect(isFinished(w)).toBe(true);
     expect(w.done).toEqual(['a']);
     expect(w.skipped).toEqual(['b', 'c']);
+  });
+});
+
+import { parsePack } from './photos';
+import { allPhotoKeys } from './library';
+
+describe('photo packs', () => {
+  const allowed = new Set(['a', 'b']);
+  const pack = (images: unknown[]) => JSON.stringify({ format: 'work-ouch-pt-images', version: 1, images });
+  it('keeps known keys with image data and skips the rest', () => {
+    const r = parsePack(pack([
+      { key: 'a', mime: 'image/webp', data: 'AAAA' },
+      { key: 'zzz', mime: 'image/webp', data: 'AAAA' },
+      { key: 'b', mime: 'text/html', data: 'AAAA' },
+      { key: 'b', mime: 'image/png', data: 'not base64!' },
+    ]), allowed);
+    expect(r).toEqual({ ok: true, photos: [{ key: 'a', mime: 'image/webp', data: 'AAAA' }], skipped: 3 });
+  });
+  it('rejects files that are not packs', () => {
+    expect(parsePack('hello', allowed).ok).toBe(false);
+    expect(parsePack(JSON.stringify({ images: [] }), allowed).ok).toBe(false);
+    expect(parsePack(pack([{ key: 'zzz', mime: 'image/webp', data: 'AAAA' }]), allowed).ok).toBe(false);
+  });
+  it('every Knees over toes exercise has photos', () => {
+    const kot = SETS.find((s) => s.id === 'knees-over-toes')!;
+    expect(kot.exercises).toHaveLength(9);
+    expect(kot.exercises.every((e) => (e.photos ?? []).length > 0)).toBe(true);
+    expect(allPhotoKeys().size).toBe(28);
   });
 });

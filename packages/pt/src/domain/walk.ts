@@ -6,15 +6,17 @@ import type { Exercise } from './library';
 export interface Step {
   set: number;
   sets: number;
-  side?: 'Left' | 'Right';
+  side?: 'First' | 'Second';
   /** Timed step: count down this many seconds. Otherwise the user taps when done. */
   timeSec?: number;
 }
 
 export function stepsFor(e: Exercise): Step[] {
   const sets = e.dose.sets ?? 1;
-  // Timed per-side work gets a timer per side; for reps the user does both sides in one step.
-  const sides: (Step['side'])[] = e.dose.perSide && e.dose.timeSec ? ['Left', 'Right'] : [undefined];
+  // Timed per-side work gets a step per side, and so do reps marked alternateSides;
+  // other per-side reps are one step covering both sides.
+  const split = e.dose.perSide && (e.dose.timeSec || e.dose.alternateSides);
+  const sides: (Step['side'])[] = split ? ['First', 'Second'] : [undefined];
   const out: Step[] = [];
   for (let set = 1; set <= sets; set++) {
     for (const side of sides) {

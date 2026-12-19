@@ -1,7 +1,7 @@
 // PT (physical therapy) module. Runs inside the hub (with onBack) and as its own app (without).
 // Screens: sets → pick exercises → guided walkthrough → log. BRD §8a.
 import { useEffect, useState } from 'react';
-import { complete, savePtPick, watchPtPicks } from '@work-ouch/cloud';
+import { complete, savePtPick, watchPtPhotos, watchPtPicks } from '@work-ouch/cloud';
 import { localIsoDay } from '@work-ouch/core';
 import { ModuleHeader, useCompletions, useRemoveWithUndo, useSession } from '@work-ouch/shell';
 import { SETS, defaultPick, setById } from '../domain/library';
@@ -16,6 +16,8 @@ export function PtHome({ onBack }: { onBack?: () => void }) {
   const [screen, setScreen] = useState<Screen>({ name: 'home' });
   const [picks, setPicks] = useState<Record<string, string[]>>({});
   useEffect(() => watchPtPicks(groupId, setPicks), [groupId]);
+  const [photos, setPhotos] = useState<Record<string, string>>({});
+  useEffect(() => watchPtPhotos(groupId, setPhotos), [groupId]);
   useEffect(() => { window.scrollTo(0, 0); }, [screen]);
 
   const items = useCompletions().filter((c) => c.module === 'pt');
@@ -28,6 +30,7 @@ export function PtHome({ onBack }: { onBack?: () => void }) {
       <PickScreen
         set={set}
         initial={picks[set.id] ?? defaultPick(set)}
+        photos={photos}
         onBack={home}
         onStart={(ids) => {
           savePtPick(groupId, set.id, ids, Date.now());
@@ -37,14 +40,14 @@ export function PtHome({ onBack }: { onBack?: () => void }) {
     );
   }
   if (screen.name === 'walk') {
-    return <WalkScreen set={setById(screen.setId)!} ids={screen.ids} onExit={home} />;
+    return <WalkScreen set={setById(screen.setId)!} ids={screen.ids} photos={photos} onExit={home} />;
   }
 
   return (
     <>
       <ModuleHeader module="pt" onBack={onBack} />
       <main>
-        <p className="muted">Pick a set, choose the exercises you want today, and the app walks you through them. Knee work from your saved reels: not a medical prescription.</p>
+        <p className="muted">Pick a set, choose the exercises you want today, and the app walks you through them. Knee programs from your saved reels and Knee Ability Zero: not a medical prescription.</p>
         <h2 className="section-label">Sets</h2>
         <div className="pt-sets">
           {SETS.map((s) => {
