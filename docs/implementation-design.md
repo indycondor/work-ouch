@@ -21,7 +21,7 @@ invites/{code}                  (pattern; unused in v1)
 Each person gets a personal group on first sign-in. Rules: `firestore.rules` (pattern §6), tests in `tests/rules.test.ts` ✅ (`npm run test:rules`).
 
 ## Hosting
-One Firebase project, one Hosting site per app (`firebase.json` targets `hub`, `breathing`; site names in `.firebaserc`).
+One Firebase project, one Hosting site per app. Hub first: only the `hub` target (site `work-ouch-2978a`) is configured. Each module gets its own site and target when it's ready to share.
 
 ## Next
 - 🔜 Firebase project created by Paul; web config in `apps/hub/src/lib/firebaseConfig.ts`; `.firebaserc` filled in; OAuth redirect URIs added for each site.

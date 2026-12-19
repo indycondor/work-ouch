@@ -16,7 +16,7 @@
     "typecheck": "npm run typecheck --workspaces --if-present",
     "test": "vitest run packages apps",
     "test:rules": "firebase emulators:exec --only firestore --project demo-work-ouch \"vitest run tests\"",
-    "deploy": "npm run build && firebase deploy --only hosting,firestore"
+    "deploy": "npm run build -w @work-ouch/hub && firebase deploy --only hosting:hub,firestore"
   },
   "devDependencies": {
     "@firebase/rules-unit-testing": "^4.0.0",
