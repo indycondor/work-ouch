@@ -70,3 +70,20 @@ export function deleteCompletion(gid: string, c: WorkoutCompletion, now: number)
 export function undoDeleteCompletion(gid: string, c: WorkoutCompletion, now: number): void {
   void setDoc(doc(completionsCol(gid), c.id), restore(c, now));
 }
+
+// --- PT: last picked exercises per set ----------------------------------------
+// groups/{gid}/ptPicks/{setId} = { exerciseIds, updatedAt }. Shared by phone and iPad.
+export interface PtPick { exerciseIds: string[]; updatedAt: number }
+
+export function watchPtPicks(gid: string, cb: (picks: Record<string, string[]>) => void): () => void {
+  return onSnapshot(collection(db, 'groups', gid, 'ptPicks'), (snap) => {
+    const out: Record<string, string[]> = {};
+    for (const d of snap.docs) out[d.id] = (d.data() as PtPick).exerciseIds ?? [];
+    cb(out);
+  });
+}
+
+/** Fire-and-forget, like every other write (pattern §5). */
+export function savePtPick(gid: string, setId: string, exerciseIds: string[], now: number): void {
+  void setDoc(doc(db, 'groups', gid, 'ptPicks', setId), { exerciseIds, updatedAt: now } satisfies PtPick);
+}

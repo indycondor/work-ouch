@@ -11,7 +11,7 @@ Work Ouch is Paul's personal training app: a parent app (the **hub**) plus five 
 | **HIIT** | High-intensity interval workouts with a large exercise library | TBD |
 | **UAP** | Ultimate Frisbee training program | Partly settled (§5) |
 | **Strength** | Strength training | TBD |
-| **PT** | Physical therapy routines, starting with the Bees Knees workouts | TBD (§8a) |
+| **PT** | Physical therapy: pick exercises from a set, guided walkthrough | Bees knees built; Knees over toes waiting (§8a) |
 
 ## 2. Platform and data
 - Phone and iPad PWA, installable and offline-capable.
@@ -44,8 +44,13 @@ Work Ouch is Paul's personal training app: a parent app (the **hub**) plus five 
 
 ## 8a. PT (physical therapy)
 - Added 2026-12-19 at Paul's request: a home for physical therapy routines, starting with the **Bees Knees** workouts.
-- For now: log a PT session so it counts on the calendar.
-- **Workout content (exercises, sets/reps or holds, how often):** Paul provides it.
+- **Flow:** pick a set → tick the exercises for today (last pick is remembered per set, same on phone and iPad) → guided walkthrough, one exercise at a time → log the session.
+- **Walkthrough:** timed doses get a countdown with a beep (per side when the dose is per side); rep doses get a "Set N done" tap. Previous / Skip / End (End can be undone). Screen stays on where supported. No rest timer: the source gives no rest times.
+- **Logged as** one PT completion titled e.g. "Bees knees: Daily · 6 exercises", with the session length.
+- **Sets (content from Paul, doses copied as given, none invented):**
+  - *Bees knees: Daily* (8, all picked by default), *Strength* (25 in 5 groups, pick 4–6), *Advanced* (7, review first, nothing picked by default). Source: `Bees knees — combined knee exercise set for review` (Paul's saved reels, 2026-12-15). Its "Parked" items are left out.
+  - *Knees over toes*: from the ATG "Knee Ability" program. Waiting for Paul to provide the exercise list.
+- Not a medical prescription; the app says so.
 
 ## 8. Breathing
 Carried over as-is. Whether anything changes inside Work Ouch: TBD.
@@ -62,5 +67,5 @@ Carried over as-is. Whether anything changes inside Work Ouch: TBD.
 - UAP program content and preset structure (Paul to provide).
 - HIIT: how sessions are put together (Paul to provide), plus exercise library.
 - Strength: progression rules, plus exercise library and routines (Paul to provide).
-- PT: the Bees Knees workouts and any other routines (Paul to provide).
+- PT: the Knees over toes exercise list (Paul to provide); doses for the Bees knees items the source left blank.
 - Whether hub calendar entries open into details, and any other hub views.

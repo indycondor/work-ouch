@@ -8,7 +8,7 @@ Personal training app for Paul: a parent app (**Work Ouch**) that plans the week
 | High-intensity intervals | **HIIT** | Not started; large exercise library |
 | Ultimate Frisbee | **UAP** | Not started |
 | Strength training | **Strength** | Not started |
-| Physical therapy | **PT** | Starter screen; home for the Bees Knees workouts |
+| Physical therapy | **PT** | Bees knees sets with guided walkthrough; Knees over toes waiting for content |
 
 Requirements are being settled by interview in `work-ouch-brd.md` (read it before design decisions). Don't build new modules until their section is settled. `docs/breathing-brd.md` is the original Breathing BRD and is still valid for that module until the interview revisits it.
 

@@ -1,1 +1,1 @@
-export { PtHome } from './PtHome';
+export { PtHome } from './ui/PtHome';

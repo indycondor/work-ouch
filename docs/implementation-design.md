@@ -12,7 +12,7 @@ packages/shell      ✅ shared React: AuthGate + useSession, useCompletions, rem
 packages/hiit       ✅ starter: HiitHome (ModuleHome + log a workout + history)
 packages/uap        ✅ starter: UapHome
 packages/strength   ✅ starter: StrengthHome
-packages/pt         ✅ starter: PtHome (home for the Bees Knees workouts)
+packages/pt         ✅ domain/library.ts (sets, from Paul) + domain/walk.ts (pure walkthrough state, tested); ui/ sets → pick → walkthrough → log
 apps/hub            ✅ Work Ouch hub: Today view (design B), month calendar, routes to every module
 apps/hiit|uap|strength|pt ✅ standalone apps: AuthGate + the module package, nothing else
 apps/breathing      ✅ carried over, local-only, pre-pattern layout (CLAUDE.md deviation 4)
@@ -29,6 +29,7 @@ Hub (`apps/hub`):
 users/{uid}                     { groupId }
 groups/{gid}                    { name, createdBy, memberIds[], members{} }
 groups/{gid}/completions/{id}   WorkoutCompletion
+groups/{gid}/ptPicks/{setId}    { exerciseIds[], updatedAt }  last PT pick per set
 invites/{code}                  (pattern; unused in v1)
 ```
 Each person gets a personal group on first sign-in. Rules: `firestore.rules` (pattern §6), tests in `tests/rules.test.ts` ✅ (`npm run test:rules`).

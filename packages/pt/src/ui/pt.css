@@ -1,0 +1,45 @@
+/* PT screens. Shared tokens (--surface, --border, --muted …) come from the shell's base.css. */
+.pt-sets { display: grid; gap: 10px; }
+.pt-set { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%; text-align: left;
+  padding: 14px 16px; min-height: 64px; border: 1px solid var(--border); border-left: 6px solid #4D7C0F;
+  border-radius: 14px; background: var(--surface); color: var(--text); font: inherit; cursor: pointer; }
+.pt-set.waiting { border-left-color: var(--border); cursor: default; }
+.pt-set-title { font-size: 17px; font-weight: 700; }
+.pt-set-sub { font-size: 14px; color: var(--muted); }
+
+.pt-pick { padding-bottom: calc(env(safe-area-inset-bottom) + 110px); }
+.pt-caution { background: #fef3c7; color: #78350f; border-radius: 12px; padding: 10px 12px; font-size: 15px; }
+.pt-tools { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; font-weight: 600; }
+.pt-list { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+.pt-list .row { margin: 0; padding: 0 14px; background: none; border: 0; border-radius: 0; border-bottom: 1px solid var(--border); }
+.pt-list .row:last-child { border-bottom: 0; }
+.pt-ex { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-bottom: 1px solid var(--border); cursor: pointer; }
+.pt-ex:last-child { border-bottom: 0; }
+.pt-ex input { width: 24px; height: 24px; margin: 2px 0 0; flex: none; accent-color: #4D7C0F; }
+.pt-ex > span { display: flex; flex-direction: column; gap: 2px; }
+.pt-ex-name { font-size: 17px; }
+.pt-ex-dose { font-size: 14px; font-weight: 600; color: var(--text); }
+.pt-ex-note { font-size: 14px; color: var(--muted); }
+.pt-start-bar { position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 16px calc(env(safe-area-inset-bottom) + 12px);
+  background: var(--bg); border-top: 1px solid var(--border); }
+.pt-start-bar .btn { display: block; max-width: 688px; margin: 0 auto; }
+.pt-start-bar .btn:disabled { background: transparent !important; color: var(--muted); border: 1px solid var(--border); }
+
+.pt-walk-top { display: flex; align-items: center; justify-content: space-between; color: #fff; font-weight: 600;
+  padding: calc(env(safe-area-inset-top) + 10px) max(20px, calc((100% - 720px) / 2 + 16px)) 6px; }
+.pt-walk-top .mod-back { margin: 0; padding: 10px 0; }
+.pt-progress { height: 4px; background: var(--border); }
+.pt-progress i { display: block; height: 100%; transition: width .3s; }
+.pt-group { margin: 8px 0 0; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.pt-title { margin: 4px 0 4px; font-size: 28px; letter-spacing: -.01em; }
+.pt-dose { margin: 0 0 6px; font-size: 18px; font-weight: 600; }
+.pt-step { margin-top: 16px; text-align: center; }
+.pt-step-label { font-size: 17px; font-weight: 600; }
+.pt-big { padding: 18px; font-size: 20px; }
+.pt-timer { display: grid; gap: 8px; justify-items: center; }
+.pt-clock { font-size: clamp(64px, 18vw, 104px); font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.pt-next { margin-top: 14px; }
+.pt-nav { display: flex; justify-content: space-between; }
+.pt-nav .btn:disabled { color: var(--muted); opacity: .5; }
+.pt-summary { font-size: 18px; font-weight: 600; }
+.pt-finish { display: grid; gap: 8px; margin-top: 16px; }

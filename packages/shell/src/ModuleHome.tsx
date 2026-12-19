@@ -8,6 +8,7 @@ import { useSession } from './AuthGate';
 import { useCompletions } from './useCompletions';
 import { useRemoveWithUndo } from './useRemoveWithUndo';
 import { MODULES } from './modules';
+import { ModuleHeader } from './ModuleHeader';
 
 interface Props {
   module: ModuleId;
@@ -27,14 +28,7 @@ export function ModuleHome({ module, onBack, children }: Props) {
 
   return (
     <>
-      <header className="mod-header" style={{ background: meta.strong }}>
-        {onBack ? (
-          <button className="mod-back" onClick={onBack} aria-label="Back to Work Ouch">‹ Work Ouch</button>
-        ) : (
-          <p className="mod-kicker">Work Ouch</p>
-        )}
-        <h1>{meta.label}</h1>
-      </header>
+      <ModuleHeader module={module} onBack={onBack} />
       <main>
         <section className="card">{children}</section>
         <button
