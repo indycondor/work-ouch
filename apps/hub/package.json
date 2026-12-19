@@ -17,6 +17,7 @@
     "@work-ouch/hiit": "*",
     "@work-ouch/shell": "*",
     "@work-ouch/strength": "*",
+    "@work-ouch/pt": "*",
     "@work-ouch/uap": "*",
     "firebase": "^11.0.0",
     "react": "^18.3.1",

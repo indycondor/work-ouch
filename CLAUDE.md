@@ -8,6 +8,7 @@ Personal training app for Paul: a parent app (**Work Ouch**) that plans the week
 | High-intensity intervals | **HIIT** | Not started; large exercise library |
 | Ultimate Frisbee | **UAP** | Not started |
 | Strength training | **Strength** | Not started |
+| Physical therapy | **PT** | Starter screen; home for the Bees Knees workouts |
 
 Requirements are being settled by interview in `work-ouch-brd.md` (read it before design decisions). Don't build new modules until their section is settled. `docs/breathing-brd.md` is the original Breathing BRD and is still valid for that module until the interview revisits it.
 
@@ -17,7 +18,7 @@ Requirements are being settled by interview in `work-ouch-brd.md` (read it befor
 - **Sync in v1:** same data on phone and iPad, so Firebase (Variant S) is in v1. Every record follows the sync conventions in `packages/core` (UUID ids, `ownerId`, timestamps, soft deletes).
 - **Hub v1 is a tracker** (calendar of completed workouts), not a cross-module planner. Only UAP has a program, chosen by days per week.
 - **HIIT has a guided timer; Strength logs sets and suggests progression.** Both reverse old `trainer` out-of-scope items.
-- **Exercise content comes from Paul** for UAP, HIIT and Strength. Don't invent exercises or programs.
+- **Exercise content comes from Paul** for UAP, HIIT, Strength and PT. Don't invent exercises or programs.
 - **Orange Theory:** one tap marks a day as an OTF workout; counts as complete.
 - **Challenges** (people posting their times) are a possible future feature. Not in scope now; just don't design them out.
 - **Apple Health:** deferred. All completions go through one completion service per app.

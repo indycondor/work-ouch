@@ -6,6 +6,7 @@ import { AuthGate, ModuleHome } from '@work-ouch/shell';
 import { HiitHome } from '@work-ouch/hiit';
 import { UapHome } from '@work-ouch/uap';
 import { StrengthHome } from '@work-ouch/strength';
+import { PtHome } from '@work-ouch/pt';
 import { TodayHome } from './TodayHome';
 import { CalendarScreen } from './CalendarScreen';
 
@@ -19,6 +20,7 @@ function Modules() {
       <Route path="/hiit" element={<HiitHome onBack={back} />} />
       <Route path="/uap" element={<UapHome onBack={back} />} />
       <Route path="/strength" element={<StrengthHome onBack={back} />} />
+      <Route path="/pt" element={<PtHome onBack={back} />} />
       <Route
         path="/breathing"
         element={

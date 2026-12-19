@@ -3,7 +3,7 @@
 **Status:** draft, interview in progress (started 2026-12-17). Sections marked **TBD** are still open.
 
 ## 1. Overview
-Work Ouch is Paul's personal training app: a parent app (the **hub**) plus four modules that each also work as standalone apps.
+Work Ouch is Paul's personal training app: a parent app (the **hub**) plus five modules that each also work as standalone apps.
 
 | Module | What it is | Status |
 |---|---|---|
@@ -11,6 +11,7 @@ Work Ouch is Paul's personal training app: a parent app (the **hub**) plus four 
 | **HIIT** | High-intensity interval workouts with a large exercise library | TBD |
 | **UAP** | Ultimate Frisbee training program | Partly settled (§5) |
 | **Strength** | Strength training | TBD |
+| **PT** | Physical therapy routines, starting with the Bees Knees workouts | TBD (§8a) |
 
 ## 2. Platform and data
 - Phone and iPad PWA, installable and offline-capable.
@@ -41,6 +42,11 @@ Work Ouch is Paul's personal training app: a parent app (the **hub**) plus four 
 - **Progression rules:** TBD.
 - **Exercise library and routines:** Paul provides them.
 
+## 8a. PT (physical therapy)
+- Added 2026-12-19 at Paul's request: a home for physical therapy routines, starting with the **Bees Knees** workouts.
+- For now: log a PT session so it counts on the calendar.
+- **Workout content (exercises, sets/reps or holds, how often):** Paul provides it.
+
 ## 8. Breathing
 Carried over as-is. Whether anything changes inside Work Ouch: TBD.
 
@@ -50,10 +56,11 @@ Carried over as-is. Whether anything changes inside Work Ouch: TBD.
 - Orange Theory data integration.
 - Apple Health (deferred; completions go through one completion service per app).
 - Claiming to measure VO2max.
-- Claude-invented exercise content: all UAP, HIIT and Strength exercises come from Paul.
+- Claude-invented exercise content: all UAP, HIIT, Strength and PT exercises come from Paul.
 
 ## 10. Open questions
 - UAP program content and preset structure (Paul to provide).
 - HIIT: how sessions are put together (Paul to provide), plus exercise library.
 - Strength: progression rules, plus exercise library and routines (Paul to provide).
+- PT: the Bees Knees workouts and any other routines (Paul to provide).
 - Whether hub calendar entries open into details, and any other hub views.

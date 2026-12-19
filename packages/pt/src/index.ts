@@ -1,0 +1,1 @@
+export { PtHome } from './PtHome';
