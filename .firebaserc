@@ -1,9 +1,9 @@
 {
-  "projects": { "default": "REPLACE_ME" },
+  "projects": { "default": "work-ouch-2978a" },
   "targets": {
-    "REPLACE_ME": {
+    "work-ouch-2978a": {
       "hosting": {
-        "hub": ["REPLACE_ME"],
+        "hub": ["work-ouch-2978a"],
         "breathing": ["REPLACE_ME-breathing"]
       }
     }
