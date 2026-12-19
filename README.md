@@ -26,3 +26,7 @@ npm run test:rules      # security rules tests (starts the Firestore emulator)
 npm run build           # build every app
 npm run deploy          # build + deploy (needs `firebase login`)
 ```
+
+## Deploy
+
+Every push to `main` runs [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml): unit tests, rules tests, build, then deploy of the hub and Firestore rules to https://work-ouch-2978a.web.app. It needs the repo secret `FIREBASE_SERVICE_ACCOUNT` (a service account JSON key); without it the deploy step is skipped.

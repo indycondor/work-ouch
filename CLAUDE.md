@@ -39,4 +39,4 @@ Follows the Free-Tier Family PWA pattern (copy of `docs/pattern-free-tier-pwa.md
 4. **Temporary: `apps/breathing` predates the pattern** (it uses `src/lib/db.ts` and `src/features` rather than `src/data/repo.ts` and `src/ui`, and its records lack the sync fields). Reason: carried over as-is so it keeps working. Bring it in line during the restructure step.
 
 ## Working agreement
-- Commit and push directly to `main` (Paul's go-ahead, 2026-12-17). Use a short-lived branch only for big or risky changes (e.g. the Breathing restructure, experiments), and merge it into `main` once Paul has tried it.
+- Commit and push directly to `main` (Paul's go-ahead, 2026-12-17). Since 2026-12-19 every push to `main` deploys the hub automatically, so only push to `main` what builds and passes tests. Use a short-lived branch only for big or risky changes (e.g. the Breathing restructure, experiments), and merge it into `main` once Paul has tried it.
