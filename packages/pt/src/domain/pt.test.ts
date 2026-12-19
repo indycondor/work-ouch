@@ -58,7 +58,7 @@ describe('walk', () => {
 });
 
 import { allPictureKeys } from './library';
-import { DRAWINGS } from '../drawings.generated';
+import { PICTURES } from '../pictures';
 
 describe('pictures', () => {
   it('every Knees over toes exercise has drawings, and every drawing exists', () => {
@@ -66,6 +66,7 @@ describe('pictures', () => {
     expect(kot.exercises).toHaveLength(9);
     expect(kot.exercises.every((e) => (e.pictures ?? []).length > 0)).toBe(true);
     expect(allPictureKeys().size).toBe(28);
-    for (const key of allPictureKeys()) expect(DRAWINGS[key], key).toMatch(/^<svg /);
+    for (const key of allPictureKeys()) expect(PICTURES[key], key).toBeTruthy();
+    expect(Object.keys(PICTURES).sort()).toEqual([...allPictureKeys()].sort());
   });
 });

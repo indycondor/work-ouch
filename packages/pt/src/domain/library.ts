@@ -18,7 +18,7 @@ export interface Dose {
 }
 
 export interface Picture {
-  /** Key of one of our own drawings (drawings/make.mjs → src/drawings.generated.ts). */
+  /** Key of one of our own drawings (src/pictures/<key>.png, made by drawings/make.mjs). */
   key: string;
   caption: string;
 }

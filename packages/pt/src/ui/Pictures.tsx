@@ -1,17 +1,16 @@
 import { useState } from 'react';
 import type { Picture } from '../domain/library';
-import { DRAWINGS } from '../drawings.generated';
+import { PICTURES } from '../pictures';
 
-/** Our own drawings as image URLs (inline SVG, so they work offline with no extra files). */
+/** URL of one of our drawings (a PNG in src/pictures, cached for offline use). */
 export function pictureUrl(key: string): string | undefined {
-  const svg = DRAWINGS[key];
-  return svg ? `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}` : undefined;
+  return PICTURES[key];
 }
 
 /** A swipeable row of exercise drawings; tap one to see it full screen. */
 export function PictureStrip({ pictures }: { pictures: Picture[] }) {
   const [open, setOpen] = useState<number | null>(null);
-  const shown = pictures.filter((p) => DRAWINGS[p.key]);
+  const shown = pictures.filter((p) => PICTURES[p.key]);
   if (shown.length === 0) return null;
   const big = open === null ? null : shown[open];
 
