@@ -162,13 +162,13 @@ const DRAWINGS = {
       arms: { far: { wrist: [37, 130], hand: 95 }, near: { wrist: [37, 126], hand: 95 } } },
     props: [{ type: 'wall', x: 38, h: 160 }, { type: 'floor', from: -50, to: 38 }],
   },
-  'kot-ps-1': {
+  'kot-ps-2': {
     pose: { hip: [-4, 70], torso: 86, head: 75,
       legs: { far: { foot: flat(0) }, near: { foot: { heel: [46, 0], a: 25 }, knee: { y: 1 } } },
       arms: { far: { wrist: [-34, 100], hand: 90 }, near: { wrist: [6, 72], hand: -70, elbow: { x: 1 } } } },
     props: [{ type: 'pole', x: -38, h: 160 }, { type: 'floor', from: -48, to: 80 }],
   },
-  'kot-ps-2': {
+  'kot-ps-3': {
     pose: { hip: [-2, 58], torso: 82, head: 70,
       legs: { far: { foot: flat(0) }, near: { foot: { heel: [58, 0], a: 25 }, knee: { y: 1 } } },
       arms: { far: { wrist: [-34, 88], hand: 90 }, near: { wrist: [9, 60], hand: -70, elbow: { x: 1 } } } },

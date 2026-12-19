@@ -181,8 +181,8 @@ export const SETS: ExerciseSet[] = [
         how: ['Hold a wall or pole for balance if you need it.', 'Reach the free foot forward and slowly lower its heel to the floor. The standing knee bends over the toes.', 'Pause (no bounce), then rise back up.', 'The farther you reach, the more the knee bends: you control the load.'],
         note: 'Start on your weaker side. Optional: one extra set on the weaker side until the sides match.',
         pictures: [
-          { key: 'kot-ps-1', caption: 'Reach forward, slowly lower the heel' },
-          { key: 'kot-ps-2', caption: 'Reach farther for more knee bend' },
+          { key: 'kot-ps-2', caption: 'Reach forward, slowly lower the heel' },
+          { key: 'kot-ps-3', caption: 'Reach farther for more knee bend' },
         ],
       },
       {
