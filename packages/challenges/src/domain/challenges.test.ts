@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { CHALLENGES, challengeById } from './library';
+import { firstName, ordinal, placeOf, rank } from './rank';
 import { elapsed, formatDiff, formatTime, isDone, markStation, splits, startRun, undoMark } from './run';
 
 describe('library', () => {
@@ -42,5 +43,34 @@ describe('run', () => {
     expect(formatTime(3_723_000)).toBe('1:02:03');
     expect(formatDiff(42_000)).toBe('+0:42');
     expect(formatDiff(-42_000)).toBe('−0:42');
+  });
+});
+
+describe('medals', () => {
+  const time = { kind: 'time' } as const;
+  const count = { kind: 'count', unit: 'reps' } as const;
+  it('gives gold, silver, bronze to the lowest times', () => {
+    const r = rank([{ n: 'a', s: 600 }, { n: 'b', s: 500 }, { n: 'c', s: 700 }, { n: 'd', s: 800 }], time, (x) => x.s);
+    expect(r.map((x) => [x.item.n, x.place, x.medal])).toEqual([['b', 1, 'gold'], ['a', 2, 'silver'], ['c', 3, 'bronze'], ['d', 4, undefined]]);
+  });
+  it('gives medals to the highest counts', () => {
+    const r = rank([10, 30, 20], count, (x) => x);
+    expect(r.map((x) => [x.item, x.medal])).toEqual([[30, 'gold'], [20, 'silver'], [10, 'bronze']]);
+  });
+  it('shares a place on a tie', () => {
+    const r = rank([5, 5, 6, 7], time, (x) => x);
+    expect(r.map((x) => x.place)).toEqual([1, 1, 3, 4]);
+    expect(r.map((x) => x.medal)).toEqual(['gold', 'gold', 'bronze', undefined]);
+  });
+  it('places a new result', () => {
+    expect(placeOf(550, [500, 600], time)).toBe(2);
+    expect(placeOf(25, [20, 30], count)).toBe(2);
+    expect(placeOf(400, [], time)).toBe(1);
+  });
+  it('takes the first name from the login', () => {
+    expect(firstName('Paul Avilez', 'x@y.z')).toBe('Paul');
+    expect(firstName('', 'sam.smith@x.com')).toBe('Sam');
+    expect(firstName(null, null)).toBe('Me');
+    expect(ordinal(1) + ordinal(2) + ordinal(3) + ordinal(4) + ordinal(11) + ordinal(22)).toBe('1st2nd3rd4th11th22nd');
   });
 });

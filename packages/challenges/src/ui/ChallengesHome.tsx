@@ -6,6 +6,7 @@ import { localIsoDay } from '@work-ouch/core';
 import { MODULES, ModuleHeader, useCompletions, useRemoveWithUndo, useSession } from '@work-ouch/shell';
 import { CHALLENGES, challengeById, type Challenge } from '../domain/library';
 import { elapsed, formatTime, isDone, markStation, splits, startRun, undoMark } from '../domain/run';
+import { MEDAL_EMOJI, firstName, ordinal, rank, type Ranked } from '../domain/rank';
 import { useActiveRun } from './hooks';
 import { RunScreen } from './RunScreen';
 import { FinishScreen } from './FinishScreen';
@@ -19,12 +20,18 @@ export function ChallengesHome({ onBack }: { onBack?: () => void }) {
   useEffect(() => watchChallengeRuns(groupId, setAllRuns), [groupId]);
   useEffect(() => { window.scrollTo(0, 0); }, [open, active === null, active && isDone(active, challengeById(active.challengeId)?.stations.length ?? 0)]);
 
-  const items = useCompletions().filter((c) => c.module === 'challenges');
+  // Newest first, including several on the same day.
+  const items = useCompletions()
+    .filter((c) => c.module === 'challenges')
+    .sort((a, b) => b.date.localeCompare(a.date) || b.createdAt - a.createdAt);
   const { remove, toast } = useRemoveWithUndo();
   // Only attempts whose log entry still exists (removing it from history removes the attempt).
   const liveIds = useMemo(() => new Set(items.map((c) => c.id)), [items]);
   const runs = allRuns.filter((r) => liveIds.has(r.completionId));
   const runsFor = (id: string) => runs.filter((r) => r.challengeId === id);
+  const board = (c: Challenge) => rank(runsFor(c.id), c.scoring, (r) => scoreOf(c, r));
+  // Medal per saved attempt, for the history list.
+  const medalOf = new Map(CHALLENGES.flatMap((c) => board(c).map((x) => [x.item.completionId, x] as const)));
   const runByCompletion = new Map(runs.map((r) => [r.completionId, r]));
 
   const running = active ? challengeById(active.challengeId) : undefined;
@@ -52,7 +59,7 @@ export function ChallengesHome({ onBack }: { onBack?: () => void }) {
         detailRecordId: id,
       });
       saveChallengeRun(groupId, {
-        id, challengeId: running.id, startedAt: active.startAt, totalMs, splitsMs: splits(active), completionId: c.id, updatedAt: Date.now(),
+        id, challengeId: running.id, name: firstName(user.displayName, user.email), uid: user.uid, startedAt: active.startAt, totalMs, splitsMs: splits(active), completionId: c.id, updatedAt: Date.now(),
       });
       setActive(null);
       setOpen(running.id);
@@ -70,7 +77,7 @@ export function ChallengesHome({ onBack }: { onBack?: () => void }) {
   }
 
   const ch = open ? challengeById(open) : undefined;
-  if (ch) return <ChallengeScreen challenge={ch} runs={runsFor(ch.id)} onBack={() => setOpen(null)} onStart={() => setActive(startRun(ch.id, Date.now()))} />;
+  if (ch) return <ChallengeScreen challenge={ch} board={board(ch)} onBack={() => setOpen(null)} onStart={() => setActive(startRun(ch.id, Date.now()))} />;
 
   return (
     <>
@@ -78,13 +85,13 @@ export function ChallengesHome({ onBack }: { onBack?: () => void }) {
       <main>
         <div className="ch-list">
           {CHALLENGES.map((c) => {
-            const mine = runsFor(c.id);
-            const best = mine.length ? Math.min(...mine.map((r) => r.totalMs)) : null;
+            const b = board(c);
+            const top = b[0];
             return (
               <button className="ch-card" key={c.id} onClick={() => setOpen(c.id)}>
                 <span className="ch-card-title">{c.title} <small>{c.subtitle}</small></span>
                 <span className="ch-card-sub">
-                  {c.stations.length} stations{best !== null ? ` · best ${formatTime(best)} · ${mine.length} ${mine.length === 1 ? 'attempt' : 'attempts'}` : ''}
+                  {c.stations.length} stations{top ? ` · 🥇 ${top.item.name ?? '—'} ${showScore(c, top.item)} · ${b.length} ${b.length === 1 ? 'attempt' : 'attempts'}` : ''}
                 </span>
               </button>
             );
@@ -95,10 +102,11 @@ export function ChallengesHome({ onBack }: { onBack?: () => void }) {
         {items.length === 0 && <p className="muted">Nothing logged yet.</p>}
         {items.slice(0, 30).map((c) => {
           const r = runByCompletion.get(c.id);
+          const m = medalOf.get(c.id)?.medal;
           return (
             <div className="row" key={c.id}>
               <div>
-                <div className="title">{c.title}</div>
+                <div className="title">{m ? `${MEDAL_EMOJI[m]} ` : ''}{c.title}{r?.name ? ` · ${r.name}` : ''}</div>
                 <div className="sub">{c.date}{r ? ` · splits ${r.splitsMs.map((s) => formatTime(s)).join(' / ')}` : ''}</div>
               </div>
               <button className="btn secondary" aria-label={`Remove ${c.title} on ${c.date}`} onClick={() => remove(c)}>Remove</button>
@@ -118,8 +126,17 @@ export function ChallengesHome({ onBack }: { onBack?: () => void }) {
   );
 }
 
-function ChallengeScreen({ challenge, runs, onBack, onStart }: { challenge: Challenge; runs: ChallengeRun[]; onBack: () => void; onStart: () => void }) {
-  const best = runs.length ? runs.reduce((a, b) => (b.totalMs < a.totalMs ? b : a)) : null;
+/** The number a result is ranked by: total ms (lower wins) or the count (higher wins). */
+function scoreOf(c: Challenge, r: ChallengeRun): number {
+  return c.scoring.kind === 'time' ? r.totalMs : r.count ?? 0;
+}
+
+function showScore(c: Challenge, r: ChallengeRun): string {
+  return c.scoring.kind === 'time' ? formatTime(r.totalMs) : `${r.count ?? 0} ${c.scoring.unit}`;
+}
+
+function ChallengeScreen({ challenge, board, onBack, onStart }: { challenge: Challenge; board: Ranked<ChallengeRun>[]; onBack: () => void; onStart: () => void }) {
+  const best = board[0]?.item ?? null;
   return (
     <>
       <ModuleHeader module="challenges" onBack={onBack} backLabel="Challenges" title={challenge.title} />
@@ -128,31 +145,32 @@ function ChallengeScreen({ challenge, runs, onBack, onStart }: { challenge: Chal
         <p>{challenge.guidance}</p>
         <p className="muted ch-source">From the {challenge.source}</p>
 
+        {board.length > 0 && (
+          <>
+            <h2 className="section-label">Leaderboard · {challenge.scoring.kind === 'time' ? 'fastest' : 'most'} first</h2>
+            <ol className="ch-board">
+              {board.slice(0, 20).map(({ item: r, place, medal }) => (
+                <li key={r.id} className={medal ?? ''}>
+                  <span className="ch-medal" aria-label={medal ? `${medal}, ${ordinal(place)}` : ordinal(place)}>{medal ? MEDAL_EMOJI[medal] : place}</span>
+                  <span className="ch-name">{r.name ?? '—'}<small>{localIsoDay(new Date(r.startedAt))}{r.splitsMs.length ? ` · ${r.splitsMs.map((s) => formatTime(s)).join(' / ')}` : ''}</small></span>
+                  <span className="ch-time">{showScore(challenge, r)}</span>
+                </li>
+              ))}
+            </ol>
+          </>
+        )}
+
         <h2 className="section-label">Stations</h2>
         <ol className="ch-stations">
           {challenge.stations.map((s, k) => (
             <li key={k}>
               <span className="ch-n">{k + 1}</span>
               <span className="ch-name">{s.name}<small>{s.dose}</small></span>
-              <span className="ch-time">{best ? formatTime(best.splitsMs[k] ?? 0) : ''}</span>
+              <span className="ch-time">{best && challenge.scoring.kind === 'time' ? formatTime(best.splitsMs[k] ?? 0) : ''}</span>
             </li>
           ))}
         </ol>
-        {best && <p className="muted ch-note">Times shown are from your best attempt ({formatTime(best.totalMs)}, {localIsoDay(new Date(best.startedAt))}).</p>}
-
-        {runs.length > 0 && (
-          <>
-            <h2 className="section-label">Your attempts</h2>
-            {runs.slice(0, 10).map((r) => (
-              <div className="row" key={r.id}>
-                <div>
-                  <div className="title">{formatTime(r.totalMs)}{r === best ? ' · best' : ''}</div>
-                  <div className="sub">{localIsoDay(new Date(r.startedAt))} · {r.splitsMs.map((s) => formatTime(s)).join(' / ')}</div>
-                </div>
-              </div>
-            ))}
-          </>
-        )}
+        {best && challenge.scoring.kind === 'time' && <p className="muted ch-note">Station times are from the gold attempt ({best.name ?? '—'}, {formatTime(best.totalMs)}).</p>}
       </main>
       <div className="ch-start-bar">
         <button className="btn" style={{ background: MODULES.challenges.strong }} onClick={onStart}>Start challenge</button>

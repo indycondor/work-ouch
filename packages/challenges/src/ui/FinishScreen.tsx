@@ -4,6 +4,7 @@ import type { ChallengeRun } from '@work-ouch/cloud';
 import { MODULES, ModuleHeader, useWakeLock } from '@work-ouch/shell';
 import type { Challenge } from '../domain/library';
 import { elapsed, formatDiff, formatTime, splits, type ActiveRun } from '../domain/run';
+import { MEDAL_EMOJI, ordinal, placeOf, type Medal } from '../domain/rank';
 
 interface Props {
   challenge: Challenge;
@@ -22,6 +23,8 @@ export function FinishScreen({ challenge, run, past, onSave, onUndo, onDiscard }
   const total = elapsed(run, n, 0);
   const sp = splits(run);
   const best = past.length ? Math.min(...past.map((r) => r.totalMs)) : null;
+  const place = placeOf(total, past.map((r) => r.totalMs), challenge.scoring);
+  const medal = (['gold', 'silver', 'bronze'] as Medal[])[place - 1];
   const bestSplit = (k: number) => {
     const xs = past.map((r) => r.splitsMs[k]).filter((x): x is number => typeof x === 'number');
     return xs.length ? Math.min(...xs) : null;
@@ -34,6 +37,7 @@ export function FinishScreen({ challenge, run, past, onSave, onUndo, onDiscard }
         <div className="ch-final">
           <p className="muted">Total time</p>
           <p className="ch-final-time">{formatTime(total, true)}</p>
+          <p className="ch-final-place">{medal ? `${MEDAL_EMOJI[medal]} ` : ''}{ordinal(place)} of {past.length + 1}</p>
           {best === null ? (
             <p className="ch-final-cmp">Your first {challenge.title}: this is the time to beat.</p>
           ) : total < best ? (

@@ -95,10 +95,15 @@ export function savePtPick(gid: string, setId: string, exerciseIds: string[], no
 export interface ChallengeRun {
   id: string;
   challengeId: string;
+  /** Who did it: first name from their login, and their account. */
+  name: string;
+  uid: string;
   startedAt: number;
   totalMs: number;
   /** Time spent on each station, in order. */
   splitsMs: number[];
+  /** Result of a reps or distance challenge (highest wins). Not used by timed ones. */
+  count?: number;
   completionId: string;
   updatedAt: number;
 }

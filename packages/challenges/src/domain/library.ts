@@ -7,8 +7,15 @@ export interface Station {
   dose: string;
 }
 
+/**
+ * How attempts are ranked. 'time': lowest total time wins (stations done for time).
+ * 'count': highest result wins (reps or distance in a set time), entered at the end.
+ */
+export type Scoring = { kind: 'time' } | { kind: 'count'; unit: string };
+
 export interface Challenge {
   id: string;
+  scoring: Scoring;
   title: string;
   subtitle: string;
   source: string;
@@ -20,6 +27,7 @@ export interface Challenge {
 export const CHALLENGES: Challenge[] = [
   {
     id: 'pft',
+    scoring: { kind: 'time' },
     title: 'PFT',
     subtitle: 'Performance Fitness Test',
     source: 'Orangetheory PFT event card',

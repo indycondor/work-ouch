@@ -60,6 +60,8 @@ Work Ouch is Paul's personal training app: a parent app (the **hub**) plus six m
 - A challenge is a fixed list of stations done in order for one total time. First one: the **PFT** (Performance Fitness Test), from the Orangetheory event card Paul photographed: 0.65 mile tread at 2% incline; 50 burpee broad jumps over a floor mat; 100 alternating forward lunges; 1000 m row; 30 hand-release push-ups; 100 dumbbell neutral-grip thrusters.
 - **Start challenge** starts a total clock that runs the whole time. Tap when each station is done: the split shows large for a few seconds while the next station comes up. Undo for a mis-tap; Quit (confirmed). The clock is wall-clock based and the attempt is kept on the device, so a sleeping phone or a reload doesn't lose it.
 - At the end: total, splits, comparison with your best; Save (logs it to the calendar and keeps the splits) or Discard.
+- Each saved attempt records the person's **first name from their login**.
+- **Medals:** gold, silver and bronze go to the three best attempts at each challenge: lowest time for a timed challenge, highest reps or distance for one that counts them. Ties share a place (1, 1, 3). Shown on a leaderboard per challenge, on the finish screen (where this attempt places) and in the history. Entering reps or distance after a count challenge gets built with the first such challenge.
 - Still possible without timing: log a challenge so it counts on the calendar.
 - Related, from §4: sharing specific challenges that people post their times to is a later goal.
 

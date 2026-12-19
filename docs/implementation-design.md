@@ -31,7 +31,7 @@ users/{uid}                     { groupId }
 groups/{gid}                    { name, createdBy, memberIds[], members{} }
 groups/{gid}/completions/{id}   WorkoutCompletion
 groups/{gid}/ptPicks/{setId}    { exerciseIds[], updatedAt }  last PT pick per set
-groups/{gid}/challengeRuns/{id} { challengeId, startedAt, totalMs, splitsMs[], completionId, updatedAt }  saved challenge attempt; its completion has detailRecordId = id
+groups/{gid}/challengeRuns/{id} { challengeId, name, uid, startedAt, totalMs, splitsMs[], count?, completionId, updatedAt }  saved challenge attempt; its completion has detailRecordId = id
 groups/{gid}/ptPhotos/{key}     retired: held photos imported by an earlier version; no longer read or written
 invites/{code}                  (pattern; unused in v1)
 ```
