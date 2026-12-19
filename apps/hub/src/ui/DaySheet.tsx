@@ -1,5 +1,5 @@
 import type { WorkoutCompletion } from '@work-ouch/core';
-import { MODULES } from './modules';
+import { MODULES } from '@work-ouch/shell';
 
 interface Props {
   date: string;
@@ -30,7 +30,7 @@ export function DaySheet({ date, today, items, onClose, onRemove, onLogOtf }: Pr
               <i className="dot" style={{ background: MODULES[c.module].color }} aria-hidden="true" />
               <div>
                 <div className="title">{c.title}</div>
-                <div className="sub">{MODULES[c.module].label}</div>
+                {c.title !== MODULES[c.module].label && <div className="sub">{MODULES[c.module].label}</div>}
               </div>
             </div>
             <button className="btn secondary" aria-label={`Remove ${c.title}`} onClick={() => onRemove(c)}>Remove</button>

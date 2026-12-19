@@ -1,48 +1,44 @@
-import { useEffect, useState } from 'react';
-import { firebaseConfigured } from '@/data/firebase';
-import { ensurePersonalGroup, signIn, watchUser, type User } from '@/data/repo';
-import { Home } from './Home';
-import { useOnline } from './useOnline';
+// The Work Ouch hub: Today view, month calendar, and every module mounted at its own path.
+// Each module is the same package its standalone app uses (apps/<module>), so sharing
+// a module on its own later needs no changes here.
+import { BrowserRouter, Navigate, Route, Routes, useNavigate } from 'react-router-dom';
+import { AuthGate, ModuleHome } from '@work-ouch/shell';
+import { HiitHome } from '@work-ouch/hiit';
+import { UapHome } from '@work-ouch/uap';
+import { StrengthHome } from '@work-ouch/strength';
+import { TodayHome } from './TodayHome';
+import { CalendarScreen } from './CalendarScreen';
+
+function Modules() {
+  const navigate = useNavigate();
+  const back = () => navigate('/');
+  return (
+    <Routes>
+      <Route path="/" element={<TodayHome />} />
+      <Route path="/calendar" element={<CalendarScreen />} />
+      <Route path="/hiit" element={<HiitHome onBack={back} />} />
+      <Route path="/uap" element={<UapHome onBack={back} />} />
+      <Route path="/strength" element={<StrengthHome onBack={back} />} />
+      <Route
+        path="/breathing"
+        element={
+          <ModuleHome module="breathing" onBack={back}>
+            <p><strong>Coming next:</strong> the Breathing app (IMST sessions, PImax retests and history) moves into Work Ouch.</p>
+            <p className="muted">Until then, log your daily breathing session here so it shows on your calendar.</p>
+          </ModuleHome>
+        }
+      />
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
+  );
+}
 
 export function App() {
-  const [user, setUser] = useState<User | null | undefined>(undefined);
-  const [groupId, setGroupId] = useState<string | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  const online = useOnline();
-
-  useEffect(() => watchUser(setUser), []);
-
-  useEffect(() => {
-    setGroupId(null);
-    if (!user) return;
-    ensurePersonalGroup(user, () => crypto.randomUUID())
-      .then(setGroupId)
-      .catch((e: unknown) => setError(e instanceof Error ? e.message : String(e)));
-  }, [user]);
-
-  if (!firebaseConfigured) {
-    return <div className="center"><h1>Work Ouch</h1><p className="muted">Firebase isn't configured yet.</p></div>;
-  }
-  if (user === undefined) return <div className="center muted">Loading…</div>;
-  if (user === null) {
-    return (
-      <div className="center">
-        <h1>Work Ouch</h1>
-        <p className="muted">Sign in so your workouts sync between your phone and iPad.</p>
-        <button className="btn" onClick={() => void signIn()}>Sign in with Google</button>
-        <p className="muted" style={{ fontSize: 14 }}>
-          On iPhone or iPad, sign in from the app on your Home Screen, not from Safari.
-        </p>
-      </div>
-    );
-  }
-  if (error) return <div className="center"><p>Couldn't set up your account: {error}</p></div>;
-  if (!groupId) return <div className="center muted">Setting up…</div>;
-
   return (
-    <>
-      {!online && <div className="banner">Offline: changes will sync when you're back online.</div>}
-      <Home user={user} groupId={groupId} />
-    </>
+    <AuthGate appName="Work Ouch">
+      <BrowserRouter>
+        <Modules />
+      </BrowserRouter>
+    </AuthGate>
   );
 }

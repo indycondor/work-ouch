@@ -12,10 +12,16 @@
     "typecheck": "tsc -b --noEmit"
   },
   "dependencies": {
+    "@work-ouch/cloud": "*",
     "@work-ouch/core": "*",
+    "@work-ouch/hiit": "*",
+    "@work-ouch/shell": "*",
+    "@work-ouch/strength": "*",
+    "@work-ouch/uap": "*",
     "firebase": "^11.0.0",
     "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.26.2"
   },
   "devDependencies": {
     "@types/node": "^20.19.43",

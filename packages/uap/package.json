@@ -1,0 +1,10 @@
+{
+  "name": "@work-ouch/uap",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "UAP module: runs inside the Work Ouch hub and as its own app",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "dependencies": { "@work-ouch/shell": "*", "@work-ouch/core": "*", "react": "^18.3.1" }
+}

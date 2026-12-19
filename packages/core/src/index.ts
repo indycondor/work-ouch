@@ -97,3 +97,10 @@ export function restore<T extends SyncedRecord>(record: T, now: EpochMs): T {
 export function live<T extends SyncedRecord>(records: T[]): T[] {
   return records.filter((r) => r.deletedAt === undefined);
 }
+
+/** The local calendar day of a Date as 'YYYY-MM-DD'. Pure: the caller passes the Date. */
+export function localIsoDay(d: Date): string {
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${d.getFullYear()}-${m}-${day}`;
+}

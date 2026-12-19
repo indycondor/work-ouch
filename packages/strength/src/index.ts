@@ -1,0 +1,1 @@
+export { StrengthHome } from './StrengthHome';

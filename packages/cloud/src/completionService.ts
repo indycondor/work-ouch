@@ -2,7 +2,7 @@
 // Every "workout finished" event flows through complete(). A later Capacitor +
 // HealthKit wrap replaces syncToHealth() and nothing else.
 import { buildCompletion, type CompletionInput, type WorkoutCompletion } from '@work-ouch/core';
-import { saveCompletion } from '@/data/repo';
+import { saveCompletion } from './repo';
 
 async function syncToHealth(_c: WorkoutCompletion): Promise<void> {
   // No-op on the web: HealthKit isn't available to PWAs.

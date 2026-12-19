@@ -1,6 +1,6 @@
 :root {
   --bg: #f6f7f9; --surface: #ffffff; --text: #111827; --muted: #6b7280;
-  --accent: #e8590c; --border: #e5e7eb;
+  --accent: #c2410c; --btn: #c2410c; --border: #e5e7eb;
   color-scheme: light dark;
   font-family: system-ui, -apple-system, sans-serif;
 }
@@ -14,7 +14,7 @@ body { margin: 0; background: var(--bg); color: var(--text); min-height: 100dvh;
 .bar h1 { font-size: 20px; margin: 0; }
 main { padding: 16px; padding-bottom: calc(env(safe-area-inset-bottom) + 80px); max-width: 720px; margin: 0 auto; }
 .btn { border: 0; border-radius: 12px; padding: 14px 18px; font-size: 17px; font-weight: 600; cursor: pointer;
-  background: var(--accent); color: #fff; }
+  background: var(--btn); color: #fff; }
 .btn.secondary { background: transparent; color: var(--accent); padding: 8px 10px; font-size: 15px; }
 .btn.wide { width: 100%; }
 .center { min-height: 100dvh; display: grid; place-content: center; gap: 16px; padding: 24px; text-align: center; }
@@ -34,7 +34,7 @@ main { padding: 16px; padding-bottom: calc(env(safe-area-inset-bottom) + 80px); 
 @media (prefers-color-scheme: dark) {
   :root { --m-breathing: #2dd4bf; --m-hiit: #f472b6; --m-uap: #60a5fa; --m-strength: #a78bfa; --m-otf: #fb923c; }
 }
-.btn:disabled { opacity: .7; cursor: default; }
+.btn:disabled { background: transparent !important; color: var(--text); border: 1.5px solid var(--border); cursor: default; }
 
 .cal { margin-top: 20px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 12px; }
 .cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
@@ -63,3 +63,12 @@ main { padding: 16px; padding-bottom: calc(env(safe-area-inset-bottom) + 80px); 
 .row-main { display: flex; align-items: center; gap: 10px; }
 .dot { width: 10px; height: 10px; }
 .toast { z-index: 20; }
+
+/* Shared pieces for module screens and the hub's Today view */
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 16px; }
+.card p { margin: 0 0 8px; } .card p:last-child { margin-bottom: 0; }
+.section-label { margin: 22px 0 4px; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.mod-header { color: #fff; padding: calc(env(safe-area-inset-top) + 14px) 20px 20px; }
+.mod-header h1 { margin: 2px 0 0; font-size: 30px; letter-spacing: -.02em; }
+.mod-kicker { margin: 0; font-size: 14px; opacity: .9; }
+.mod-back { background: none; border: 0; color: #fff; font-size: 15px; padding: 10px 0; margin: -10px 0 0; min-height: 44px; cursor: pointer; opacity: .95; }

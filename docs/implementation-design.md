@@ -3,14 +3,25 @@
 Status markers: ✅ done · 🔜 next / not started.
 
 ## Layout
-- `packages/core` ✅: pure shared types and rules: sync-ready records (`SyncedRecord`), `WorkoutCompletion`, `buildCompletion`, soft delete / restore. Unit-tested (`npm test`).
-- `apps/hub` ✅ (foundation): Work Ouch hub, following the pattern's layering:
-  - `src/data/firebase.ts`: Firebase init, same-origin `authDomain` on `*.web.app`, persistent offline cache, emulator mode with `__devSignIn`.
-  - `src/data/repo.ts`: the only storage access: auth, personal group bootstrap, completions (watch, save, soft delete, undo).
-  - `src/services/completionService.ts`: the single completion path (HealthKit hook point).
-  - `src/domain/calendar.ts` ✅: pure month-grid (Monday first) and grouping helpers, unit-tested.
-  - `src/ui` ✅: sign-in gate, offline banner, home = one-tap Orange Theory + month calendar (colored dot per workout by module, legend, active-day count). Tapping a day opens a bottom sheet listing its workouts (Remove + Undo) and logging Orange Theory on a past day.
-- `apps/breathing` ✅ (carried over, local-only, pre-pattern layout; see CLAUDE.md deviation 4).
+Every module is written once, as a package, and shown in two places: inside the hub (at `/<module>`) and as its own standalone app. Both use the same sign-in and data, so a workout logged in either shows on the hub's calendar.
+
+```
+packages/core       ✅ pure shared types and rules (records, completions, soft delete, local day)
+packages/cloud      ✅ the only storage access: Firebase init, sign-in, personal group, completions, completion service
+packages/shell      ✅ shared React: AuthGate + useSession, useCompletions, remove-with-undo, base styles, module colors, ModuleHome starter screen
+packages/hiit       ✅ starter: HiitHome (ModuleHome + log a workout + history)
+packages/uap        ✅ starter: UapHome
+packages/strength   ✅ starter: StrengthHome
+apps/hub            ✅ Work Ouch hub: Today view (design B), month calendar, routes to every module
+apps/hiit|uap|strength ✅ standalone apps: AuthGate + the module package, nothing else
+apps/breathing      ✅ carried over, local-only, pre-pattern layout (CLAUDE.md deviation 4)
+```
+
+Hub (`apps/hub`):
+- `src/domain/calendar.ts`, `src/domain/today.ts` ✅: pure, unit-tested (month grid, week of a day, last done per module).
+- `src/ui/TodayHome.tsx` ✅: week strip (tap a day → its sheet in the calendar), Done today (remove + undo), a tile per module with when it was last done, one-tap Orange Theory.
+- `src/ui/CalendarScreen.tsx` ✅: month calendar; `?day=` opens a day's sheet (list, remove, log Orange Theory on a past day).
+- Breathing tile opens a ModuleHome starter until the Breathing app moves in.
 
 ## Data (Firestore)
 ```
@@ -21,8 +32,17 @@ invites/{code}                  (pattern; unused in v1)
 ```
 Each person gets a personal group on first sign-in. Rules: `firestore.rules` (pattern §6), tests in `tests/rules.test.ts` ✅ (`npm run test:rules`).
 
-## Hosting
-One Firebase project, one Hosting site per app. Hub first: only the `hub` target (site `work-ouch-2978a`) is configured. Each module gets its own site and target when it's ready to share.
+## Hosting and sharing a module (two-way door)
+One Firebase project. Only the hub is deployed (target `hub`, site `work-ouch-2978a`). Every standalone app is built in CI on every push, so it's always ready to share.
+
+**To share a module on its own** (e.g. HIIT):
+1. Firebase console → Hosting → Add another site (e.g. `work-ouch-hiit`).
+2. `.firebaserc`: add `"hiit": ["work-ouch-hiit"]` under the hosting targets.
+3. `firebase.json`: add a hosting entry with `"target": "hiit"`, `"public": "apps/hiit/dist"`, the same rewrites and `sw.js` header as the hub.
+4. Deploy step: `--only hosting:hub,hosting:hiit,firestore`.
+5. Google Cloud → Google Auth Platform → Clients → Web client: add `https://work-ouch-hiit.web.app` as an origin and `https://work-ouch-hiit.web.app/__/auth/handler` as a redirect URI.
+
+**To stop sharing:** remove the target from `firebase.json`, `.firebaserc` and the deploy step, then disable or delete the site in the Firebase console. No app code changes either way. People who used it keep their data (it's in their own account) and still see it in Work Ouch if they use the hub.
 
 ## Next
 - ✅ Firebase project `work-ouch-2978a`, OAuth redirects, deploy-on-push via GitHub Actions; signed in on iPhone (2026-12-19).

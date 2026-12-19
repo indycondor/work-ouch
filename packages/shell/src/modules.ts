@@ -1,0 +1,18 @@
+import type { WorkoutCompletion } from '@work-ouch/core';
+
+type Source = WorkoutCompletion['module'];
+
+/**
+ * Display name and colors for every completion source.
+ * `color`: dots and accents (CSS variable, light/dark aware, defined in base.css).
+ * `strong`: solid backgrounds behind white text (passes 4.5:1 in both themes).
+ */
+export const MODULES: Record<Source, { label: string; color: string; strong: string }> = {
+  breathing: { label: 'Breathing', color: 'var(--m-breathing)', strong: '#0F766E' },
+  hiit: { label: 'HIIT', color: 'var(--m-hiit)', strong: '#BE185D' },
+  uap: { label: 'UAP', color: 'var(--m-uap)', strong: '#1D4ED8' },
+  strength: { label: 'Strength', color: 'var(--m-strength)', strong: '#6D28D9' },
+  'orange-theory': { label: 'Orange Theory', color: 'var(--m-otf)', strong: '#C2410C' },
+};
+
+export const MODULE_ORDER: Source[] = ['breathing', 'hiit', 'uap', 'strength', 'orange-theory'];

@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import type { WorkoutCompletion } from '@work-ouch/core';
 import { activeDaysInMonth, addMonths, byDate, monthGrid, type YearMonth } from '@/domain/calendar';
-import { MODULES, MODULE_ORDER } from './modules';
+import { MODULES, MODULE_ORDER } from '@work-ouch/shell';
 
 const WEEKDAYS = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
 const MAX_DOTS = 4;

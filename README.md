@@ -7,9 +7,13 @@ See [`CLAUDE.md`](./CLAUDE.md) for settled decisions and [`docs/pattern-free-tie
 ## Layout
 
 ```
-packages/core/     shared, storage-agnostic types (sync-ready records, workout completions)
-apps/hub/          Work Ouch hub (Firebase sign-in + sync)
-apps/breathing/    Breathing (IMST) app
+packages/core/     shared pure types and rules (sync-ready records, workout completions)
+packages/cloud/    Firebase sign-in + sync: the only storage access
+packages/shell/    shared React pieces (sign-in gate, styles, module colors)
+packages/hiit|uap|strength/   each module, written once
+apps/hub/          Work Ouch hub: Today view, calendar, every module inside
+apps/hiit|uap|strength/       each module as its own app (for sharing later)
+apps/breathing/    Breathing (IMST) app, not yet moved in
 docs/              pattern, requirements, implementation design
 firestore.rules    security rules (tests in tests/)
 ```

@@ -33,8 +33,8 @@ Follows the Free-Tier Family PWA pattern (copy of `docs/pattern-free-tier-pwa.md
 - Deviations from the pattern must be written here with a reason.
 
 ## Deviations from the pattern
-1. **Monorepo (npm workspaces).** Reason: one parent app plus four standalone module apps that share code. Layout: `packages/core` (shared pure types), `apps/<module>` (each app). The pattern's layering applies inside each app.
-2. **Several Firebase Hosting sites in one project** (hub plus each standalone module). Reason: modules are shareable on their own. Still to verify: same-origin sign-in works on every site.
+1. **Monorepo (npm workspaces).** Reason: one parent app plus standalone module apps that share code. Shared layers are packages: `packages/core` (pure domain), `packages/cloud` (the only storage access, i.e. the pattern's `data/repo.ts` + completion service), `packages/shell` (shared UI). Each module is a package (`packages/<module>`) mounted by the hub and wrapped by its standalone app (`apps/<module>`). Keep modules self-contained (no imports from `apps/`) so either way of running them keeps working.
+2. **Several Firebase Hosting sites in one project** (hub now; a module's own site only when Paul shares it). Reason: modules are shareable on their own. Steps to share or un-share: `docs/implementation-design.md` → Hosting. Still to verify: same-origin sign-in on a second site.
 3. **Public challenge results (future) need non-membership rules:** any signed-in user reads, only the author writes their own result. Reason: challenges are open beyond one group. With no Cloud Functions, results can't be verified server-side; leaderboards work on trust.
 4. **Temporary: `apps/breathing` predates the pattern** (it uses `src/lib/db.ts` and `src/features` rather than `src/data/repo.ts` and `src/ui`, and its records lack the sync fields). Reason: carried over as-is so it keeps working. Bring it in line during the restructure step.
 

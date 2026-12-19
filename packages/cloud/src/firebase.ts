@@ -1,4 +1,4 @@
-// Firebase init (pattern §8). Only src/data imports this file.
+// Firebase init (pattern §8). Only this package imports this file.
 import { initializeApp } from 'firebase/app';
 import {
   connectAuthEmulator, getAuth, GoogleAuthProvider, signInWithCredential,
@@ -7,7 +7,7 @@ import {
   connectFirestoreEmulator, initializeFirestore, memoryLocalCache,
   persistentLocalCache, persistentMultipleTabManager,
 } from 'firebase/firestore';
-import { EMULATOR_PROJECT_ID, firebaseConfig } from '@/lib/firebaseConfig';
+import { EMULATOR_PROJECT_ID, firebaseConfig } from './config';
 
 const useEmulators = import.meta.env.VITE_USE_EMULATORS === '1';
 
