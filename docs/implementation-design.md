@@ -13,7 +13,7 @@ packages/hiit       ✅ starter: HiitHome (ModuleHome + log a workout + history)
 packages/uap        ✅ starter: UapHome
 packages/strength   ✅ starter: StrengthHome
 packages/challenges ✅ domain/library.ts (challenges, from Paul) + run.ts (pure timing and splits), tested; ui/ list → challenge → run (total clock, split banner) → finish/save. The attempt in progress is kept in localStorage
-packages/pt         ✅ domain/library.ts (sets, from Paul) + walk.ts (pure walkthrough state) all tested; drawings/make.mjs draws our own exercise pictures as src/pictures/<key>.png; ui/ sets → pick → walkthrough → log
+packages/pt         ✅ domain/library.ts (sets, from Paul) + walk.ts (pure walkthrough state) all tested; pictures in src/pictures/{real,cartoon}/<key>.png, one switched in by src/pictures/style.ts (drawings/make.mjs makes the cartoons); ui/ sets → pick → walkthrough → log
 apps/hub            ✅ Work Ouch hub: Today view (design B), month calendar, routes to every module
 apps/hiit|uap|strength|pt|challenges ✅ standalone apps: AuthGate + the module package, nothing else
 apps/breathing      ✅ carried over, local-only, pre-pattern layout (CLAUDE.md deviation 4)

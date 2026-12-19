@@ -69,4 +69,11 @@ describe('pictures', () => {
     for (const key of allPictureKeys()) expect(PICTURES[key], key).toBeTruthy();
     expect(Object.keys(PICTURES).sort()).toEqual([...allPictureKeys()].sort());
   });
+  it('the photo and cartoon sets have exactly the same file names, so the switch can flip', () => {
+    const names = (paths: string[]) => paths.map((p) => p.slice(p.lastIndexOf('/') + 1)).sort();
+    const real = names(Object.keys(import.meta.glob('../pictures/real/*.png')));
+    const cartoon = names(Object.keys(import.meta.glob('../pictures/cartoon/*.png')));
+    expect(real).toEqual(cartoon);
+    expect(real.map((n) => n.slice(0, -4))).toEqual([...allPictureKeys()].sort());
+  });
 });

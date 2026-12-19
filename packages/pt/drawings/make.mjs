@@ -1,5 +1,5 @@
 // Generates our own cartoon drawings of the PT exercise positions (no third-party art).
-// Run: npm run drawings -w @work-ouch/pt   → writes src/pictures/<key>.png (+ preview.html here).
+// Run: npm run drawings -w @work-ouch/pt   → writes src/pictures/cartoon/<key>.png (+ preview.html here).
 // Rendering the PNGs needs Playwright's Chromium (preinstalled in cloud sessions; else `npx playwright install chromium`).
 // A pose is a few joint targets (hips, ankles, wrists); knees and elbows are solved with 2-bone IK.
 // Units are roughly centimetres, y up, floor at y = 0, figure facing right.
@@ -312,7 +312,7 @@ const browser = await chromium.launch();
 const page = await browser.newPage({ deviceScaleFactor: 3 });
 for (const [key, svg] of Object.entries(out)) {
   await page.setContent(`<body style="margin:0">${svg}</body>`);
-  await page.locator('svg').screenshot({ path: join(here, '..', 'src', 'pictures', `${key}.png`) });
+  await page.locator('svg').screenshot({ path: join(here, '..', 'src', 'pictures', 'cartoon', `${key}.png`) });
 }
 await browser.close();
-console.log(`wrote ${Object.keys(out).length} drawings to src/pictures`);
+console.log(`wrote ${Object.keys(out).length} drawings to src/pictures/cartoon`);

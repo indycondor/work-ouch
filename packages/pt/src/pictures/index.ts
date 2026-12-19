@@ -1,8 +1,11 @@
-// Our own cartoon drawings as PNG files, one per picture key (kot-tib-1.png …).
-// Made by drawings/make.mjs; never third-party photos (this repo and the site are public).
-const files = import.meta.glob('./*.png', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
+// Exercise pictures, one PNG per picture key (kot-tib-1.png …). Which set (photos or
+// cartoons) is decided by the one-line switch in style.ts.
+import { files } from './style';
 
-/** Picture key → URL of its PNG. */
+/** Which set the switch picked: 'real' or 'cartoon'. */
+export const PICTURE_STYLE = Object.keys(files)[0]?.split('/')[1] ?? 'none';
+
+/** Picture key → URL of its PNG in the chosen set. */
 export const PICTURES: Record<string, string> = Object.fromEntries(
-  Object.entries(files).map(([path, url]) => [path.slice(2, -4), url]),
+  Object.entries(files).map(([path, url]) => [path.slice(path.lastIndexOf('/') + 1, -4), url]),
 );
