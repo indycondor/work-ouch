@@ -31,7 +31,8 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run test:rules
-      - run: npm run build -w @work-ouch/hub
+      # Build every app (hub, Breathing, standalone modules) so none breaks unnoticed.
+      - run: npm run build
 
       - name: Note missing deploy key
         if: env.HAS_DEPLOY_KEY != 'true'
