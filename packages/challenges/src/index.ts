@@ -1,1 +1,1 @@
-export { ChallengesHome } from './ChallengesHome';
+export { ChallengesHome } from './ui/ChallengesHome';

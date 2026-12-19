@@ -88,3 +88,28 @@ export function savePtPick(gid: string, setId: string, exerciseIds: string[], no
   void setDoc(doc(db, 'groups', gid, 'ptPicks', setId), { exerciseIds, updatedAt: now } satisfies PtPick);
 }
 
+
+// --- Challenges: timed attempts with splits --------------------------------------
+// groups/{gid}/challengeRuns/{id}. The completion (calendar, history) links to it with
+// detailRecordId; a run whose completion was removed is no longer shown.
+export interface ChallengeRun {
+  id: string;
+  challengeId: string;
+  startedAt: number;
+  totalMs: number;
+  /** Time spent on each station, in order. */
+  splitsMs: number[];
+  completionId: string;
+  updatedAt: number;
+}
+
+export function watchChallengeRuns(gid: string, cb: (runs: ChallengeRun[]) => void): () => void {
+  return onSnapshot(collection(db, 'groups', gid, 'challengeRuns'), (snap) => {
+    cb(snap.docs.map((d) => d.data() as ChallengeRun).sort((a, b) => b.startedAt - a.startedAt));
+  });
+}
+
+/** Fire-and-forget, like every other write (pattern §5). */
+export function saveChallengeRun(gid: string, run: ChallengeRun): void {
+  void setDoc(doc(db, 'groups', gid, 'challengeRuns', run.id), run);
+}

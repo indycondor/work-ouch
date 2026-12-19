@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 
-/** Keeps the screen on during a walkthrough, where the browser supports it. */
+/** Keeps the screen on during a walkthrough or timed challenge, where the browser supports it. */
 export function useWakeLock(): void {
   useEffect(() => {
     let lock: WakeLockSentinel | null = null;

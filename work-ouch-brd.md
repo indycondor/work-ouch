@@ -12,7 +12,7 @@ Work Ouch is Paul's personal training app: a parent app (the **hub**) plus six m
 | **UAP** | Ultimate Frisbee training program | Partly settled (§5) |
 | **Strength** | Strength training | TBD |
 | **PT** | Physical therapy: pick exercises from a set, guided walkthrough | Bees knees and Knees over toes built (§8a) |
-| **Challenges** | Challenges (details from Paul to come) | Starter screen (§8b) |
+| **Challenges** | Timed challenges with splits, starting with the PFT | Built (§8b) |
 
 ## 2. Platform and data
 - Phone and iPad PWA, installable and offline-capable.
@@ -56,8 +56,11 @@ Work Ouch is Paul's personal training app: a parent app (the **hub**) plus six m
 - Not a medical prescription; the app says so.
 
 ## 8b. Challenges
-- Added 2026-12-19 at Paul's request as its own module. What a challenge is, and how it works: Paul to provide.
-- For now: log a challenge so it counts on the calendar.
+- Added 2026-12-19 at Paul's request as its own module.
+- A challenge is a fixed list of stations done in order for one total time. First one: the **PFT** (Performance Fitness Test), from the Orangetheory event card Paul photographed: 0.65 mile tread at 2% incline; 50 burpee broad jumps over a floor mat; 100 alternating forward lunges; 1000 m row; 30 hand-release push-ups; 100 dumbbell neutral-grip thrusters.
+- **Start challenge** starts a total clock that runs the whole time. Tap when each station is done: the split shows large for a few seconds while the next station comes up. Undo for a mis-tap; Quit (confirmed). The clock is wall-clock based and the attempt is kept on the device, so a sleeping phone or a reload doesn't lose it.
+- At the end: total, splits, comparison with your best; Save (logs it to the calendar and keeps the splits) or Discard.
+- Still possible without timing: log a challenge so it counts on the calendar.
 - Related, from §4: sharing specific challenges that people post their times to is a later goal.
 
 ## 8. Breathing
@@ -76,5 +79,5 @@ Carried over as-is. Whether anything changes inside Work Ouch: TBD.
 - HIIT: how sessions are put together (Paul to provide), plus exercise library.
 - Strength: progression rules, plus exercise library and routines (Paul to provide).
 - PT: doses for the Bees knees items the source left blank.
-- Challenges: what they are and how they work (Paul to provide).
+- Challenges: more challenges beyond the PFT (Paul to provide).
 - Whether hub calendar entries open into details, and any other hub views.

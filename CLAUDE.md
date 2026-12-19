@@ -9,7 +9,7 @@ Personal training app for Paul: a parent app (**Work Ouch**) that plans the week
 | Ultimate Frisbee | **UAP** | Not started |
 | Strength training | **Strength** | Not started |
 | Physical therapy | **PT** | Bees knees and Knees over toes sets with guided walkthrough and drawings |
-| Challenges | **Challenges** | Starter screen; details from Paul to come |
+| Challenges | **Challenges** | Timed challenges with a running total clock and splits (PFT first) |
 
 Requirements are being settled by interview in `work-ouch-brd.md` (read it before design decisions). Don't build new modules until their section is settled. `docs/breathing-brd.md` is the original Breathing BRD and is still valid for that module until the interview revisits it.
 

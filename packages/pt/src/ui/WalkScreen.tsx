@@ -1,13 +1,12 @@
 import { useState } from 'react';
 import { complete } from '@work-ouch/cloud';
 import { localIsoDay } from '@work-ouch/core';
-import { ModuleHeader, MODULES, useSession } from '@work-ouch/shell';
+import { ModuleHeader, MODULES, useSession, useWakeLock } from '@work-ouch/shell';
 import { formatDose, picked, type ExerciseSet } from '../domain/library';
 import { completeStep, current, endWalk, isFinished, previousExercise, skipExercise, startWalk, stepLabel, type Step, type Walk } from '../domain/walk';
 import { PictureStrip } from './Pictures';
 import { RestCountdown } from './RestCountdown';
 import { Timer } from './Timer';
-import { useWakeLock } from './useWakeLock';
 
 interface Props {
   set: ExerciseSet;

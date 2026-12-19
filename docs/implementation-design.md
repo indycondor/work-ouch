@@ -12,7 +12,7 @@ packages/shell      ✅ shared React: AuthGate + useSession, useCompletions, rem
 packages/hiit       ✅ starter: HiitHome (ModuleHome + log a workout + history)
 packages/uap        ✅ starter: UapHome
 packages/strength   ✅ starter: StrengthHome
-packages/challenges ✅ starter: ChallengesHome (waiting on Paul's details)
+packages/challenges ✅ domain/library.ts (challenges, from Paul) + run.ts (pure timing and splits), tested; ui/ list → challenge → run (total clock, split banner) → finish/save. The attempt in progress is kept in localStorage
 packages/pt         ✅ domain/library.ts (sets, from Paul) + walk.ts (pure walkthrough state) all tested; drawings/make.mjs draws our own exercise pictures as src/pictures/<key>.png; ui/ sets → pick → walkthrough → log
 apps/hub            ✅ Work Ouch hub: Today view (design B), month calendar, routes to every module
 apps/hiit|uap|strength|pt|challenges ✅ standalone apps: AuthGate + the module package, nothing else
@@ -31,6 +31,7 @@ users/{uid}                     { groupId }
 groups/{gid}                    { name, createdBy, memberIds[], members{} }
 groups/{gid}/completions/{id}   WorkoutCompletion
 groups/{gid}/ptPicks/{setId}    { exerciseIds[], updatedAt }  last PT pick per set
+groups/{gid}/challengeRuns/{id} { challengeId, startedAt, totalMs, splitsMs[], completionId, updatedAt }  saved challenge attempt; its completion has detailRecordId = id
 groups/{gid}/ptPhotos/{key}     retired: held photos imported by an earlier version; no longer read or written
 invites/{code}                  (pattern; unused in v1)
 ```

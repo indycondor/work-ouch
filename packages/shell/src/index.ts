@@ -8,3 +8,4 @@ export { useRemoveWithUndo } from './useRemoveWithUndo';
 export { MODULES, MODULE_ORDER } from './modules';
 export { ModuleHome } from './ModuleHome';
 export { ModuleHeader } from './ModuleHeader';
+export { useWakeLock } from './useWakeLock';
