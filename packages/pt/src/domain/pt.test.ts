@@ -65,7 +65,7 @@ describe('pictures', () => {
     const kot = SETS.find((s) => s.id === 'knees-over-toes')!;
     expect(kot.exercises).toHaveLength(9);
     expect(kot.exercises.every((e) => (e.pictures ?? []).length > 0)).toBe(true);
-    expect(allPictureKeys().size).toBe(18);
+    expect(allPictureKeys().size).toBe(28);
     for (const key of allPictureKeys()) expect(DRAWINGS[key], key).toMatch(/^<svg /);
   });
 });

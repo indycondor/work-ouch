@@ -64,7 +64,7 @@ function figure(pose, warn) {
 }
 
 // ---- SVG -----------------------------------------------------------------------------
-function draw(fig, props) {
+function draw(fig, props, mark) {
   const pts = [];
   const P = (p) => { pts.push(p); return `${p[0].toFixed(1)},${(-p[1]).toFixed(1)}`; };
   const seg = (a, b, w, color, outline = true) =>
@@ -93,7 +93,7 @@ function draw(fig, props) {
     seg(fig.shoulder, fig.neckTop, W.neck, C.skin) +
     `<circle cx="${nose[0].toFixed(1)}" cy="${(-nose[1]).toFixed(1)}" r="3" fill="${C.skin}" stroke="${C.line}" stroke-width="1.3"/>` +
     `<circle cx="${fig.head[0].toFixed(1)}" cy="${(-fig.head[1]).toFixed(1)}" r="${L.head}" fill="${C.skin}" stroke="${C.line}" stroke-width="1.3"/>` +
-    leg('near', false) + arm('near', false);
+    leg('near', false) + arm('near', false) + ring(fig, mark, P);
   pts.push(add(fig.head, [L.head, L.head]), add(fig.head, [-L.head, -L.head]));
   const propSvg = props.map((p) => prop(p, P)).join('');
   const xs = pts.map((p) => p[0]), ys = pts.map((p) => -p[1]);
@@ -101,6 +101,16 @@ function draw(fig, props) {
   const x0 = Math.min(...xs) - pad, y0 = Math.min(...ys) - pad, w = Math.max(...xs) + pad - x0, h = Math.max(...ys) + pad - y0;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x0.toFixed(0)} ${y0.toFixed(0)} ${w.toFixed(0)} ${h.toFixed(0)}" width="${(w * 2).toFixed(0)}" height="${(h * 2).toFixed(0)}">` +
     `<rect x="${x0.toFixed(0)}" y="${y0.toFixed(0)}" width="${w.toFixed(0)}" height="${h.toFixed(0)}" fill="${C.bg}"/>` + propSvg + body + '</svg>';
+}
+
+/** A circle that points out one spot, e.g. { at: 'far.toe' } ("look here"). */
+function ring(fig, mark, P) {
+  if (!mark) return '';
+  const [side, part] = mark.at.split('.');
+  const c = fig.legs[side][part];
+  const r = mark.r ?? 12;
+  P([c[0] - r - 2, c[1] - r - 2]); P([c[0] + r + 2, c[1] + r + 2]);
+  return `<circle cx="${c[0].toFixed(1)}" cy="${(-c[1]).toFixed(1)}" r="${r}" fill="none" stroke="#EA580C" stroke-width="2.5" stroke-dasharray="5 3"/>`;
 }
 
 function prop(p, P) {
@@ -125,6 +135,9 @@ function prop(p, P) {
 
 // ---- Poses ---------------------------------------------------------------------------
 const flat = (x) => ({ heel: [x, 0], a: 0 });
+const ATG = { hip: [36, 29], torso: 90, head: 90,
+      legs: { far: { foot: { toe: [-32, 0], a: -35 }, knee: { y: 1 } }, near: { foot: flat(40) } },
+      arms: { far: { wrist: [40, 34], hand: -90 }, near: { wrist: [42, 31], hand: -80, elbow: { x: -1 } } } };
 const DRAWINGS = {
   'kot-tib-1': {
     pose: { hip: [13, 80], torso: 97, head: 85, legs: { far: { foot: flat(44) }, near: { foot: flat(41) } },
@@ -175,9 +188,7 @@ const DRAWINGS = {
     props: [{ type: 'pole', x: -38, h: 160 }, { type: 'floor', from: -48, to: 90 }],
   },
   'kot-atg-1': {
-    pose: { hip: [36, 29], torso: 90, head: 90,
-      legs: { far: { foot: { toe: [-32, 0], a: -35 }, knee: { y: 1 } }, near: { foot: flat(40) } },
-      arms: { far: { wrist: [40, 34], hand: -90 }, near: { wrist: [42, 31], hand: -80, elbow: { x: -1 } } } },
+    pose: ATG,
     props: [{ type: 'floor', from: -60, to: 80 }],
   },
   'kot-atg-easier': {
@@ -223,16 +234,72 @@ const DRAWINGS = {
     props: [{ type: 'pad', x: 0, w: 22 }, { type: 'chair', x: -48, w: 40, h: 30 }, { type: 'floor', from: -55, to: 85 }],
   },
   'kot-cs-goal': {
-    pose: { hip: [27, 37], torso: 104, head: 92,
+    pose: { hip: [27, 37], torso: 110, head: 95,
       legs: { far: { foot: flat(62), knee: { y: 1 } }, near: { foot: { ankle: [5, 45], a: 92 }, knee: { y: -1 } } },
-      arms: { far: { wrist: [44, 42], hand: -60 }, near: { wrist: [41, 40], hand: -60 } } },
+      arms: { far: { wrist: [40, 44], hand: -50 }, near: { wrist: [37, 42], hand: -50 } } },
     props: [{ type: 'wall', x: -10, h: 150 }, { type: 'pad', x: 0, w: 24 }, { type: 'floor', from: -10, to: 90 }],
+  },
+  // ---- the poses for the rest of the book's pictures ----
+  'kot-tib-easier': {
+    pose: { hip: [13, 86], torso: 96, head: 80, legs: { far: { foot: { heel: [29, 0], a: 30 } }, near: { foot: { heel: [26, 0], a: 30 } } },
+      arms: { far: { wrist: [20, 86] }, near: { wrist: [18, 84], hand: -60 } } },
+    props: [{ type: 'wall', x: -10 }, { type: 'floor', from: -10, to: 75 }],
+  },
+  'kot-tib-harder': {
+    pose: { hip: [13, 70], torso: 97, head: 80, legs: { far: { foot: { heel: [59, 0], a: 30 } }, near: { foot: { heel: [56, 0], a: 30 } } },
+      arms: { far: { wrist: [24, 72] }, near: { wrist: [22, 70], hand: -60 } } },
+    props: [{ type: 'wall', x: -10 }, { type: 'floor', from: -10, to: 95 }],
+  },
+  'kot-fhl-easier': {
+    pose: { hip: [42, 98], torso: 80, head: 80, legs: { far: { foot: { toe: [35, 0], a: -55 } }, near: { foot: { toe: [32, 0], a: -55 } } },
+      arms: { far: { wrist: [79, 152], hand: 95 }, near: { wrist: [79, 148], hand: 95 } } },
+    props: [{ type: 'wall', x: 80, h: 175 }, { type: 'floor', from: 0, to: 80 }],
+  },
+  'kot-kcr-harder': {
+    pose: { hip: [-20, 80], torso: 78, head: 80,
+      legs: { far: { foot: { ankle: [-45, 26], a: -100 }, knee: { x: 1 } }, near: { foot: { toe: [-1, 0], a: -40 } } },
+      arms: { far: { wrist: [37, 130], hand: 95 }, near: { wrist: [37, 126], hand: 95 } } },
+    props: [{ type: 'wall', x: 38, h: 160 }, { type: 'floor', from: -60, to: 38 }],
+  },
+  'kot-ps-1': {
+    pose: { hip: [0, 86], torso: 90, head: 88,
+      legs: { far: { foot: flat(-6) }, near: { foot: flat(8) } },
+      arms: { far: { wrist: [-34, 112], hand: 90 }, near: { wrist: [5, 84], hand: -85, elbow: { x: -1 } } } },
+    props: [{ type: 'pole', x: -38, h: 160 }, { type: 'floor', from: -48, to: 50 }],
+  },
+  'kot-ps-goal': {
+    pose: { hip: [-2, 52], torso: 80, head: 68,
+      legs: { far: { foot: flat(0) }, near: { foot: { heel: [62, 7], a: 22 }, knee: { y: 1 } } },
+      arms: { far: { wrist: [-34, 84], hand: 90 }, near: { wrist: [11, 55], hand: -70, elbow: { x: 1 } } } },
+    props: [{ type: 'pole', x: -38, h: 160 }, { type: 'floor', from: -48, to: 95 }],
+  },
+  'kot-atg-toes': {
+    pose: ATG,
+    props: [{ type: 'floor', from: -60, to: 80 }],
+    mark: { at: 'far.toe', r: 10 },
+  },
+  'kot-atg-knee': {
+    pose: ATG,
+    props: [{ type: 'floor', from: -60, to: 80 }],
+    mark: { at: 'far.knee', r: 11 },
+  },
+  'kot-ew-2': {
+    pose: { hip: [10, 86], torso: -45, head: -60,
+      legs: { far: { foot: flat(3) }, near: { foot: { toe: [24, 0], a: -30 } } },
+      arms: { far: { wrist: [63, 6], hand: 0 }, near: { wrist: [60, 6], hand: 0 } } },
+    props: [{ type: 'mat', from: -10, to: 85 }, { type: 'floor', from: -15, to: 90 }],
+  },
+  'kot-cs-2': {
+    pose: { hip: [32, 39], torso: 22, head: 0,
+      legs: { far: { foot: flat(62), knee: { y: 1 } }, near: { foot: { ankle: [5, 45], a: 92 }, knee: { y: -1 } } },
+      arms: { far: { wrist: [86, 5], hand: 0 }, near: { wrist: [83, 5], hand: 0 } } },
+    props: [{ type: 'wall', x: -10, h: 150 }, { type: 'pad', x: 0, w: 24 }, { type: 'floor', from: -10, to: 105 }],
   },
 };
 
 const out = {};
-for (const [key, { pose, props }] of Object.entries(DRAWINGS)) {
-  out[key] = draw(figure(pose, (m) => console.warn(`${key}: ${m}`)), props);
+for (const [key, { pose, props, mark }] of Object.entries(DRAWINGS)) {
+  out[key] = draw(figure(pose, (m) => console.warn(`${key}: ${m}`)), props, mark);
 }
 const ts = `// GENERATED by drawings/make.mjs — our own drawings, safe to publish. Do not edit by hand.\n` +
   `export const DRAWINGS: Record<string, string> = ${JSON.stringify(out, null, 0).replace(/","/g, '",\n  "')};\n`;

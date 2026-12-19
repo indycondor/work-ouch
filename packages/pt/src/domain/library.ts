@@ -147,6 +147,8 @@ export const SETS: ExerciseSet[] = [
         pictures: [
           { key: 'kot-tib-1', caption: 'Butt on the wall, legs straight' },
           { key: 'kot-tib-2', caption: 'Pull the toes up, hold 2 sec' },
+          { key: 'kot-tib-easier', caption: 'Easier: feet closer to the wall' },
+          { key: 'kot-tib-harder', caption: 'Harder: feet farther out' },
         ],
       },
       {
@@ -156,6 +158,7 @@ export const SETS: ExerciseSet[] = [
         pictures: [
           { key: 'kot-fhl-1', caption: 'Lean in until the heels just lift' },
           { key: 'kot-fhl-2', caption: 'Up onto the big toes' },
+          { key: 'kot-fhl-easier', caption: 'Easier: stand closer to the wall' },
           { key: 'kot-fhl-harder', caption: 'Harder: one leg, the other wrapped behind' },
         ],
       },
@@ -174,6 +177,7 @@ export const SETS: ExerciseSet[] = [
         pictures: [
           { key: 'kot-kcr-1', caption: 'Knees forward over the toes' },
           { key: 'kot-kcr-2', caption: 'Hold the bend; only the ankles lift' },
+          { key: 'kot-kcr-harder', caption: 'Harder: one leg' },
         ],
       },
       {
@@ -181,8 +185,10 @@ export const SETS: ExerciseSet[] = [
         how: ['Hold a wall or pole for balance if you need it.', 'Reach the free foot forward and slowly lower its heel to the floor. The standing knee bends over the toes.', 'Pause (no bounce), then rise back up.', 'The farther you reach, the more the knee bends: you control the load.'],
         note: 'Start on your weaker side. Optional: one extra set on the weaker side until the sides match.',
         pictures: [
+          { key: 'kot-ps-1', caption: 'Hold something for balance' },
           { key: 'kot-ps-2', caption: 'Reach forward, slowly lower the heel' },
           { key: 'kot-ps-3', caption: 'Reach farther for more knee bend' },
+          { key: 'kot-ps-goal', caption: 'Long-term: full ankle bend, heel never touches' },
         ],
       },
       {
@@ -192,13 +198,16 @@ export const SETS: ExerciseSet[] = [
         pictures: [
           { key: 'kot-atg-1', caption: 'Bottom: knee past toes, torso upright, back knee up' },
           { key: 'kot-atg-easier', caption: 'Easier: front foot on a step, hands on a stool' },
+          { key: 'kot-atg-toes', caption: 'Back toes pressed down, not rolled over' },
+          { key: 'kot-atg-knee', caption: 'Back knee stays off the floor' },
         ],
       },
       {
         id: 'kot-elephant-walk', name: 'Elephant walk', dose: { reps: 30, perSide: true },
         how: ['Hands on the floor in front (or fingertips, or on a box), knees bent.', 'Straighten one leg, bend it, then straighten the other.', 'Keep breathing. Bring the hands closer as it gets easier.'],
         pictures: [
-          { key: 'kot-ew-1', caption: 'Hands out front, straighten one leg at a time' },
+          { key: 'kot-ew-1', caption: 'Hands out front, straighten one leg' },
+          { key: 'kot-ew-2', caption: 'Bend it, then straighten the other' },
           { key: 'kot-ew-goal', caption: 'Over time: hands closer, both legs straight' },
         ],
       },
@@ -218,7 +227,8 @@ export const SETS: ExerciseSet[] = [
         note: 'Once at the wall, squeeze the glute on the stretched side.',
         pictures: [
           { key: 'kot-cs-1', caption: 'Easier: back foot on a low chair' },
-          { key: 'kot-cs-goal', caption: 'Then: back shin up the wall, hands on the front thigh' },
+          { key: 'kot-cs-2', caption: 'Back shin up the wall, hands down' },
+          { key: 'kot-cs-goal', caption: 'Goal: torso up, shoulders back toward the wall' },
         ],
       },
     ],
