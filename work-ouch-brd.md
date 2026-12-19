@@ -3,7 +3,7 @@
 **Status:** draft, interview in progress (started 2026-12-17). Sections marked **TBD** are still open.
 
 ## 1. Overview
-Work Ouch is Paul's personal training app: a parent app (the **hub**) plus five modules that each also work as standalone apps.
+Work Ouch is Paul's personal training app: a parent app (the **hub**) plus six modules that each also work as standalone apps.
 
 | Module | What it is | Status |
 |---|---|---|
@@ -12,6 +12,7 @@ Work Ouch is Paul's personal training app: a parent app (the **hub**) plus five 
 | **UAP** | Ultimate Frisbee training program | Partly settled (§5) |
 | **Strength** | Strength training | TBD |
 | **PT** | Physical therapy: pick exercises from a set, guided walkthrough | Bees knees and Knees over toes built (§8a) |
+| **Challenges** | Challenges (details from Paul to come) | Starter screen (§8b) |
 
 ## 2. Platform and data
 - Phone and iPad PWA, installable and offline-capable.
@@ -54,6 +55,11 @@ Work Ouch is Paul's personal training app: a parent app (the **hub**) plus five 
 - **Rest:** where the source gives a rest (ATG split squat), an "up to N sec" countdown runs between sides and beeps; it doesn't block.
 - Not a medical prescription; the app says so.
 
+## 8b. Challenges
+- Added 2026-12-19 at Paul's request as its own module. What a challenge is, and how it works: Paul to provide.
+- For now: log a challenge so it counts on the calendar.
+- Related, from §4: sharing specific challenges that people post their times to is a later goal.
+
 ## 8. Breathing
 Carried over as-is. Whether anything changes inside Work Ouch: TBD.
 
@@ -70,4 +76,5 @@ Carried over as-is. Whether anything changes inside Work Ouch: TBD.
 - HIIT: how sessions are put together (Paul to provide), plus exercise library.
 - Strength: progression rules, plus exercise library and routines (Paul to provide).
 - PT: doses for the Bees knees items the source left blank.
+- Challenges: what they are and how they work (Paul to provide).
 - Whether hub calendar entries open into details, and any other hub views.

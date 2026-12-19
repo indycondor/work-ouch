@@ -14,6 +14,7 @@ const TILES: { id: ModuleId; path: string }[] = [
   { id: 'uap', path: '/uap' },
   { id: 'strength', path: '/strength' },
   { id: 'pt', path: '/pt' },
+  { id: 'challenges', path: '/challenges' },
 ];
 const WD = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
 

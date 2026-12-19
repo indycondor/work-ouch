@@ -1,6 +1,6 @@
 # Work Ouch
 
-A parent training app that plans your week and tracks workouts across five modules: **Breathing**, **HIIT**, **UAP** (Ultimate Frisbee), **Strength** and **PT** (physical therapy). Each module also works as a standalone app.
+A parent training app that plans your week and tracks workouts across six modules: **Breathing**, **HIIT**, **UAP** (Ultimate Frisbee), **Strength**, **PT** (physical therapy) and **Challenges**. Each module also works as a standalone app.
 
 See [`CLAUDE.md`](./CLAUDE.md) for settled decisions and [`docs/pattern-free-tier-pwa.md`](./docs/pattern-free-tier-pwa.md) for the architecture pattern.
 
@@ -10,9 +10,9 @@ See [`CLAUDE.md`](./CLAUDE.md) for settled decisions and [`docs/pattern-free-tie
 packages/core/     shared pure types and rules (sync-ready records, workout completions)
 packages/cloud/    Firebase sign-in + sync: the only storage access
 packages/shell/    shared React pieces (sign-in gate, styles, module colors)
-packages/hiit|uap|strength|pt/  each module, written once
+packages/hiit|uap|strength|pt|challenges/  each module, written once
 apps/hub/          Work Ouch hub: Today view, calendar, every module inside
-apps/hiit|uap|strength|pt/      each module as its own app (for sharing later)
+apps/hiit|uap|strength|pt|challenges/      each module as its own app (for sharing later)
 apps/breathing/    Breathing (IMST) app, not yet moved in
 docs/              pattern, requirements, implementation design
 firestore.rules    security rules (tests in tests/)

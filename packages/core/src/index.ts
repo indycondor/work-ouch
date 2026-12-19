@@ -8,7 +8,7 @@
 export type EpochMs = number;
 
 /** The modules that make up Work Ouch. The hub plans and tracks across all of them. */
-export type ModuleId = 'breathing' | 'hiit' | 'uap' | 'strength' | 'pt';
+export type ModuleId = 'breathing' | 'hiit' | 'uap' | 'strength' | 'pt' | 'challenges';
 
 /**
  * Fields every stored record carries so it can sync later:

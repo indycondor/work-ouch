@@ -12,9 +12,10 @@ packages/shell      ✅ shared React: AuthGate + useSession, useCompletions, rem
 packages/hiit       ✅ starter: HiitHome (ModuleHome + log a workout + history)
 packages/uap        ✅ starter: UapHome
 packages/strength   ✅ starter: StrengthHome
+packages/challenges ✅ starter: ChallengesHome (waiting on Paul's details)
 packages/pt         ✅ domain/library.ts (sets, from Paul) + walk.ts (pure walkthrough state) + photos.ts (photo pack checks), all tested; ui/ sets → pick → walkthrough → log
 apps/hub            ✅ Work Ouch hub: Today view (design B), month calendar, routes to every module
-apps/hiit|uap|strength|pt ✅ standalone apps: AuthGate + the module package, nothing else
+apps/hiit|uap|strength|pt|challenges ✅ standalone apps: AuthGate + the module package, nothing else
 apps/breathing      ✅ carried over, local-only, pre-pattern layout (CLAUDE.md deviation 4)
 ```
 

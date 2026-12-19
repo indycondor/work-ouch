@@ -16,9 +16,12 @@ interface Props {
   onBack?: () => void;
   /** What this module will do once built. */
   children?: ReactNode;
+  /** Log button wording; defaults to "Log a <Module> workout today" / "<Module> logged today ✓". */
+  logText?: string;
+  loggedText?: string;
 }
 
-export function ModuleHome({ module, onBack, children }: Props) {
+export function ModuleHome({ module, onBack, children, logText, loggedText }: Props) {
   const { user, groupId } = useSession();
   const items = useCompletions().filter((c) => c.module === module);
   const { remove, toast } = useRemoveWithUndo();
@@ -37,7 +40,7 @@ export function ModuleHome({ module, onBack, children }: Props) {
           disabled={doneToday}
           onClick={() => complete(groupId, user.uid, { module, date: today, title: meta.label })}
         >
-          {doneToday ? `${meta.label} logged today ✓` : `Log a ${meta.label} workout today`}
+          {doneToday ? (loggedText ?? `${meta.label} logged today ✓`) : (logText ?? `Log a ${meta.label} workout today`)}
         </button>
         <h2 className="section-label">History</h2>
         {items.length === 0 && <p className="muted">Nothing logged yet.</p>}
