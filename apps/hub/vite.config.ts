@@ -2,9 +2,11 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 import { fileURLToPath, URL } from 'node:url';
+import { buildDefine } from '../../build-info';
 
 // Work Ouch hub. Hosted at the root of its own Firebase Hosting site.
 export default defineConfig({
+  define: buildDefine(),
   plugins: [
     react(),
     VitePWA({

@@ -4,6 +4,7 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import { ensurePersonalGroup, firebaseConfigured, signIn, watchUser, type User } from '@work-ouch/cloud';
 import { useOnline } from './useOnline';
+import { BuildFooter } from './BuildFooter';
 
 export interface Session {
   user: User;
@@ -19,7 +20,16 @@ export function useSession(): Session {
   return s;
 }
 
-export function AuthGate({ appName, children }: { appName: string; children: ReactNode }) {
+export function AuthGate(props: { appName: string; children: ReactNode }) {
+  return (
+    <>
+      <Gate {...props} />
+      <BuildFooter />
+    </>
+  );
+}
+
+function Gate({ appName, children }: { appName: string; children: ReactNode }) {
   const [user, setUser] = useState<User | null | undefined>(undefined);
   const [groupId, setGroupId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);

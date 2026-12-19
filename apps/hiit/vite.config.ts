@@ -2,9 +2,11 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 import { fileURLToPath, URL } from 'node:url';
+import { buildDefine } from '../../build-info';
 
 // Standalone HIIT app: the same module the hub shows at /hiit, for sharing on its own.
 export default defineConfig({
+  define: buildDefine(),
   plugins: [
     react(),
     VitePWA({

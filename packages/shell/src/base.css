@@ -81,3 +81,16 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .cal-day { aspect-ratio: auto; height: clamp(48px, 12vw, 76px); }
 /* Line the module header up with the centered content column */
 .mod-header { padding-inline: max(20px, calc((100% - 720px) / 2 + 16px)); }
+
+/* Build stamp + Refresh, at the very bottom of every app */
+.build-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 12px; max-width: 720px; margin: 0 auto;
+  padding: 12px 16px calc(env(safe-area-inset-bottom) + 16px); font-size: 12px; color: var(--muted); text-align: center; }
+.build-footer em { font-style: italic; }
+.build-footer button { background: none; border: 1px solid var(--border); border-radius: 999px; color: var(--muted); font: inherit; font-size: 12px;
+  padding: 6px 12px; min-height: 32px; cursor: pointer; }
+.center + .build-footer { margin-top: -96px; }
+/* Clear fixed bottom bars (Breathing's tabs, Start bars) and match Breathing's dark page. */
+body:has(.br-app) { background: #0b1220; }
+body:has(.br-app) .build-footer { color: #93a1b8; padding-bottom: calc(env(safe-area-inset-bottom) + 84px); }
+body:has(.br-app) .build-footer button { border-color: #263349; color: #93a1b8; }
+body:has(.pt-start-bar, .ch-start-bar) .build-footer { padding-bottom: calc(env(safe-area-inset-bottom) + 96px); }
