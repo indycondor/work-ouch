@@ -39,6 +39,14 @@ describe('personal group', () => {
     await assertSucceeds(setDoc(doc(as('paul'), 'groups/g1/completions/c2'), { id: 'c2', title: 'UAP' }));
   });
 
+  it('Strength maxes, logs and settings are members-only', async () => {
+    await assertSucceeds(setDoc(doc(as('paul'), 'groups/g1/strengthMaxes/U-PUSH-05'), { exerciseId: 'U-PUSH-05', lb: 40 }));
+    await assertSucceeds(setDoc(doc(as('paul'), 'groups/g1/strengthLogs/l1'), { id: 'l1' }));
+    await assertSucceeds(setDoc(doc(as('paul'), 'groups/g1/strength/settings'), { focus: 'upper' }));
+    await assertFails(getDoc(doc(as('bob'), 'groups/g1/strengthMaxes/U-PUSH-05')));
+    await assertFails(setDoc(doc(as('bob'), 'groups/g1/strengthLogs/x'), { id: 'x' }));
+  });
+
   it('strangers and signed-out users cannot read or write', async () => {
     await assertFails(getDoc(doc(as('bob'), 'groups/g1')));
     await assertFails(getDoc(doc(as('bob'), 'groups/g1/completions/c1')));

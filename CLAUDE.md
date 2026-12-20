@@ -7,7 +7,7 @@ Personal training app for Paul: a parent app (**Work Ouch**) that plans the week
 | Breathing (IMST) | **Breathing** | The original `indycondor/trainer` app (dashboard, guided session, PImax, devices, weekly plan), moved into `packages/breathing` and synced; plus EMST, warm-up, Downshift, box breathing and a breath-hold test (BRD §8: 5-7 min a day; Downshift only after HIIT/UAP, never OTF) |
 | High-intensity intervals | **HIIT** | Library of block workouts (Tread + Floor, Tread, Strength) from Paul's file, no brand names, run with a block timer; logs as HIIT (BRD §6) |
 | Ultimate Frisbee | **UAP** | The Ultimate Athlete Project (2017 edition): 13 phases run in order with weekly day picks, Restart/Pause/Override, guided walkthrough with weights and rest timer (`docs/uap-brd.md`; six open questions built with defaults, §9) |
-| Strength training | **Strength** | Not started |
+| Strength training | **Strength** | Pick Upper/Lower/Core/Full body, length (Short/Long/Extra long for Full only), level (Bodyweight/Medium/Heavy) and Home/Gym; the app builds the workout from the approved library (`docs/strength-exercises.md`, built into `src/data/library.json` by `npm run library -w @work-ouch/strength`) and walks through it block by block with sets, rest timer, GIFs (online), Swap and synced current maxes (`docs/strength-brd.md`) |
 | Physical therapy | **PT** | Bees knees and Knees over toes sets with guided walkthrough and drawings |
 | Challenges | **Challenges** | Timed challenges with a running total clock and splits (PFT first) |
 
@@ -20,7 +20,7 @@ Requirements are being settled by interview in `work-ouch-brd.md` (read it befor
 - **Hub v1 is a tracker** (calendar of completed workouts), not a cross-module planner. Only UAP has a program, chosen by days per week.
 - **HIIT has a guided timer; Strength logs sets and suggests progression.** Both reverse old `trainer` out-of-scope items.
 - **PT pictures come in two sets with the same file names**: `packages/pt/src/pictures/real/` (the Knee Ability Zero photos, which Paul chose on 2026-12-19 to keep in this public repo) and `packages/pt/src/pictures/cartoon/` (our own drawings, made from scratch by `packages/pt/drawings/make.mjs`; `npm run drawings -w @work-ouch/pt` re-renders them). The one-line switch in `packages/pt/src/pictures/style.ts` picks which set is built into the app; only that set ships. Don't add other third-party photos or text without Paul asking; for exercise text, store names, doses and our own short cues. Never trace, filter or "cartoonize" someone else's photos.
-- **Exercise content comes from Paul** for UAP, HIIT, Strength and PT. Don't invent exercises or programs.
+- **Exercise content comes from Paul** for UAP, HIIT, Strength and PT. Don't invent exercises or programs. Exception: Strength's library is Claude's recommendation, approved by Paul exercise by exercise (2026-12-20); any change goes through `docs/strength-exercises.md` and Paul's review.
 - **Orange Theory:** one tap marks a day as an OTF workout; counts as complete.
 - **Challenges** (people posting their times) are a possible future feature. Not in scope now; just don't design them out.
 - **Apple Health:** deferred. All completions go through one completion service per app.

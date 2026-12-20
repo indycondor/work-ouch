@@ -1,0 +1,1052 @@
+[
+ {
+  "id": "U-PUSH-01",
+  "name": "Push-up",
+  "focus": "U",
+  "group": "PUSH",
+  "level": "bodyweight",
+  "where": "both",
+  "equipment": "Push-up board (grip changes)",
+  "dose": "reps"
+ },
+ {
+  "id": "U-PUSH-02",
+  "name": "Feet-on-bench push-up",
+  "focus": "U",
+  "group": "PUSH",
+  "level": "bodyweight",
+  "where": "both",
+  "equipment": "Bench",
+  "dose": "reps"
+ },
+ {
+  "id": "U-PUSH-03",
+  "name": "Bench dip",
+  "focus": "U",
+  "group": "PUSH",
+  "level": "bodyweight",
+  "where": "both",
+  "equipment": "Bench",
+  "dose": "reps"
+ },
+ {
+  "id": "U-PUSH-04",
+  "name": "TRX chest press",
+  "focus": "U",
+  "group": "PUSH",
+  "level": "bodyweight",
+  "where": "home",
+  "equipment": "TRX",
+  "dose": "reps"
+ },
+ {
+  "id": "U-PUSH-05",
+  "name": "DB bench press",
+  "focus": "U",
+  "group": "PUSH",
+  "level": "medium",
+  "where": "both",
+  "equipment": "Dumbbells, bench",
+  "dose": "reps"
+ },
+ {
+  "id": "U-PUSH-06",
+  "name": "DB incline press",
+  "focus": "U",
+  "group": "PUSH",
+  "level": "medium",
+  "where": "both",
+  "equipment": "Dumbbells, bench",
+  "dose": "reps"
+ },
+ {
+  "id": "U-PUSH-07",
+  "name": "Seated DB shoulder press",
+  "focus": "U",
+  "group": "PUSH",
+  "level": "medium",
+  "where": "both",
+  "equipment": "Dumbbells, bench",
+  "dose": "reps"
+ },
+ {
+  "id": "U-PUSH-08",
+  "name": "Half-kneeling 1-arm KB press",
+  "focus": "U",
+  "group": "PUSH",
+  "level": "medium",
+  "where": "home",
+  "equipment": "Kettlebell",
+  "dose": "reps/side"
+ },
+ {
+  "id": "U-PUSH-09",
+  "name": "Barbell bench press",
+  "focus": "U",
+  "group": "PUSH",
+  "level": "heavy",
+  "where": "home",
+  "equipment": "Barbell, cage, bench",
+  "dose": "reps"
+ },
+ {
+  "id": "U-PUSH-10",
+  "name": "Barbell overhead press",
+  "focus": "U",
+  "group": "PUSH",
+  "level": "heavy",
+  "where": "home",
+  "equipment": "Barbell, cage",
+  "dose": "reps"
+ },
+ {
+  "id": "U-PUSH-11",
+  "name": "Machine chest press",
+  "focus": "U",
+  "group": "PUSH",
+  "level": "medium",
+  "where": "gym",
+  "equipment": "chest press machine",
+  "dose": "reps"
+ },
+ {
+  "id": "U-PUSH-12",
+  "name": "Machine incline press",
+  "focus": "U",
+  "group": "PUSH",
+  "level": "medium",
+  "where": "gym",
+  "equipment": "incline press machine",
+  "dose": "reps"
+ },
+ {
+  "id": "U-PUSH-13",
+  "name": "Machine shoulder press",
+  "focus": "U",
+  "group": "PUSH",
+  "level": "medium",
+  "where": "gym",
+  "equipment": "shoulder press machine",
+  "dose": "reps"
+ },
+ {
+  "id": "U-PUSH-14",
+  "name": "Pec deck fly",
+  "focus": "U",
+  "group": "PUSH",
+  "level": "medium",
+  "where": "gym",
+  "equipment": "pec deck",
+  "dose": "reps"
+ },
+ {
+  "id": "U-PUSH-15",
+  "name": "Cable crossover fly",
+  "focus": "U",
+  "group": "PUSH",
+  "level": "medium",
+  "where": "gym",
+  "equipment": "cable tower",
+  "dose": "reps"
+ },
+ {
+  "id": "U-PUSH-16",
+  "name": "Smith machine bench press",
+  "focus": "U",
+  "group": "PUSH",
+  "level": "heavy",
+  "where": "gym",
+  "equipment": "Smith machine, bench",
+  "dose": "reps"
+ },
+ {
+  "id": "U-PUSH-17",
+  "name": "Smith machine incline press",
+  "focus": "U",
+  "group": "PUSH",
+  "level": "heavy",
+  "where": "gym",
+  "equipment": "Smith machine, bench",
+  "dose": "reps"
+ },
+ {
+  "id": "U-PULL-01",
+  "name": "Pull-up",
+  "focus": "U",
+  "group": "PULL",
+  "level": "bodyweight",
+  "where": "home",
+  "equipment": "Pull-up bar",
+  "dose": "max reps"
+ },
+ {
+  "id": "U-PULL-02",
+  "name": "Chin-up",
+  "focus": "U",
+  "group": "PULL",
+  "level": "bodyweight",
+  "where": "home",
+  "equipment": "Pull-up bar",
+  "dose": "max reps"
+ },
+ {
+  "id": "U-PULL-03",
+  "name": "TRX row",
+  "focus": "U",
+  "group": "PULL",
+  "level": "bodyweight",
+  "where": "home",
+  "equipment": "TRX",
+  "dose": "reps"
+ },
+ {
+  "id": "U-PULL-04",
+  "name": "Inverted row",
+  "focus": "U",
+  "group": "PULL",
+  "level": "bodyweight",
+  "where": "home",
+  "equipment": "Empty barbell in cage",
+  "dose": "reps"
+ },
+ {
+  "id": "U-PULL-05",
+  "name": "Band pull-apart",
+  "focus": "U",
+  "group": "PULL",
+  "level": "bodyweight",
+  "where": "home",
+  "equipment": "Band",
+  "dose": "reps"
+ },
+ {
+  "id": "U-PULL-06",
+  "name": "1-arm DB row",
+  "focus": "U",
+  "group": "PULL",
+  "level": "medium",
+  "where": "both",
+  "equipment": "Dumbbell, bench",
+  "dose": "reps/side"
+ },
+ {
+  "id": "U-PULL-07",
+  "name": "Chest-supported DB row",
+  "focus": "U",
+  "group": "PULL",
+  "level": "medium",
+  "where": "both",
+  "equipment": "Dumbbells, bench",
+  "dose": "reps"
+ },
+ {
+  "id": "U-PULL-08",
+  "name": "Cable seated row",
+  "focus": "U",
+  "group": "PULL",
+  "level": "medium",
+  "where": "both",
+  "equipment": "Cable",
+  "dose": "reps"
+ },
+ {
+  "id": "U-PULL-09",
+  "name": "Cable lat pulldown",
+  "focus": "U",
+  "group": "PULL",
+  "level": "medium",
+  "where": "both",
+  "equipment": "Cable (high pulley, to confirm)",
+  "dose": "reps"
+ },
+ {
+  "id": "U-PULL-10",
+  "name": "Cable face pull",
+  "focus": "U",
+  "group": "PULL",
+  "level": "medium",
+  "where": "both",
+  "equipment": "Cable",
+  "dose": "reps"
+ },
+ {
+  "id": "U-PULL-11",
+  "name": "Barbell bent-over row",
+  "focus": "U",
+  "group": "PULL",
+  "level": "heavy",
+  "where": "home",
+  "equipment": "Barbell",
+  "dose": "reps"
+ },
+ {
+  "id": "U-PULL-12",
+  "name": "Machine lat pulldown",
+  "focus": "U",
+  "group": "PULL",
+  "level": "medium",
+  "where": "gym",
+  "equipment": "lat pulldown",
+  "dose": "reps"
+ },
+ {
+  "id": "U-PULL-13",
+  "name": "Machine low row",
+  "focus": "U",
+  "group": "PULL",
+  "level": "medium",
+  "where": "gym",
+  "equipment": "low row",
+  "dose": "reps"
+ },
+ {
+  "id": "U-PULL-14",
+  "name": "Reverse pec deck",
+  "focus": "U",
+  "group": "PULL",
+  "level": "medium",
+  "where": "gym",
+  "equipment": "pec deck",
+  "dose": "reps"
+ },
+ {
+  "id": "U-PULL-15",
+  "name": "Smith machine bent-over row",
+  "focus": "U",
+  "group": "PULL",
+  "level": "heavy",
+  "where": "gym",
+  "equipment": "Smith machine",
+  "dose": "reps"
+ },
+ {
+  "id": "U-ARMS-01",
+  "name": "TRX biceps curl",
+  "focus": "U",
+  "group": "ARMS",
+  "level": "bodyweight",
+  "where": "home",
+  "equipment": "TRX",
+  "dose": "reps"
+ },
+ {
+  "id": "U-ARMS-02",
+  "name": "TRX triceps extension",
+  "focus": "U",
+  "group": "ARMS",
+  "level": "bodyweight",
+  "where": "home",
+  "equipment": "TRX",
+  "dose": "reps"
+ },
+ {
+  "id": "U-ARMS-03",
+  "name": "DB curl",
+  "focus": "U",
+  "group": "ARMS",
+  "level": "medium",
+  "where": "both",
+  "equipment": "Dumbbells",
+  "dose": "reps"
+ },
+ {
+  "id": "U-ARMS-04",
+  "name": "DB hammer curl",
+  "focus": "U",
+  "group": "ARMS",
+  "level": "medium",
+  "where": "both",
+  "equipment": "Dumbbells",
+  "dose": "reps"
+ },
+ {
+  "id": "U-ARMS-05",
+  "name": "DB lateral raise",
+  "focus": "U",
+  "group": "ARMS",
+  "level": "medium",
+  "where": "both",
+  "equipment": "Dumbbells",
+  "dose": "reps"
+ },
+ {
+  "id": "U-ARMS-06",
+  "name": "DB rear-delt fly",
+  "focus": "U",
+  "group": "ARMS",
+  "level": "medium",
+  "where": "both",
+  "equipment": "Dumbbells, bench",
+  "dose": "reps"
+ },
+ {
+  "id": "U-ARMS-07",
+  "name": "Cable triceps pushdown",
+  "focus": "U",
+  "group": "ARMS",
+  "level": "medium",
+  "where": "both",
+  "equipment": "Cable",
+  "dose": "reps"
+ },
+ {
+  "id": "U-ARMS-08",
+  "name": "Machine biceps curl",
+  "focus": "U",
+  "group": "ARMS",
+  "level": "medium",
+  "where": "gym",
+  "equipment": "biceps curl station",
+  "dose": "reps"
+ },
+ {
+  "id": "U-ARMS-09",
+  "name": "Machine triceps extension",
+  "focus": "U",
+  "group": "ARMS",
+  "level": "medium",
+  "where": "gym",
+  "equipment": "triceps extension machine",
+  "dose": "reps"
+ },
+ {
+  "id": "U-ARMS-10",
+  "name": "Machine lateral raise",
+  "focus": "U",
+  "group": "ARMS",
+  "level": "medium",
+  "where": "gym",
+  "equipment": "lateral raise machine",
+  "dose": "reps"
+ },
+ {
+  "id": "L-SQUAT-01",
+  "name": "Bodyweight squat",
+  "focus": "L",
+  "group": "SQUAT",
+  "level": "bodyweight",
+  "where": "both",
+  "equipment": "None",
+  "dose": "reps"
+ },
+ {
+  "id": "L-SQUAT-02",
+  "name": "Reverse lunge",
+  "focus": "L",
+  "group": "SQUAT",
+  "level": "bodyweight",
+  "where": "both",
+  "equipment": "None",
+  "dose": "reps/side"
+ },
+ {
+  "id": "L-SQUAT-03",
+  "name": "Split squat",
+  "focus": "L",
+  "group": "SQUAT",
+  "level": "bodyweight",
+  "where": "both",
+  "equipment": "None",
+  "dose": "reps/side"
+ },
+ {
+  "id": "L-SQUAT-04",
+  "name": "Box step-up",
+  "focus": "L",
+  "group": "SQUAT",
+  "level": "bodyweight",
+  "where": "home",
+  "equipment": "Plyo box (18 in)",
+  "dose": "reps/side"
+ },
+ {
+  "id": "L-SQUAT-05",
+  "name": "Wall sit",
+  "focus": "L",
+  "group": "SQUAT",
+  "level": "bodyweight",
+  "where": "both",
+  "equipment": "None",
+  "dose": "hold"
+ },
+ {
+  "id": "L-SQUAT-06",
+  "name": "Goblet squat",
+  "focus": "L",
+  "group": "SQUAT",
+  "level": "medium",
+  "where": "both",
+  "equipment": "Dumbbell or kettlebell",
+  "dose": "reps"
+ },
+ {
+  "id": "L-SQUAT-07",
+  "name": "DB Bulgarian split squat",
+  "focus": "L",
+  "group": "SQUAT",
+  "level": "medium",
+  "where": "both",
+  "equipment": "Dumbbells, bench",
+  "dose": "reps/side"
+ },
+ {
+  "id": "L-SQUAT-08",
+  "name": "DB reverse lunge",
+  "focus": "L",
+  "group": "SQUAT",
+  "level": "medium",
+  "where": "both",
+  "equipment": "Dumbbells",
+  "dose": "reps/side"
+ },
+ {
+  "id": "L-SQUAT-09",
+  "name": "DB step-up",
+  "focus": "L",
+  "group": "SQUAT",
+  "level": "medium",
+  "where": "home",
+  "equipment": "Dumbbells, plyo box",
+  "dose": "reps/side"
+ },
+ {
+  "id": "L-SQUAT-10",
+  "name": "DB lateral lunge",
+  "focus": "L",
+  "group": "SQUAT",
+  "level": "medium",
+  "where": "both",
+  "equipment": "Dumbbell",
+  "dose": "reps/side"
+ },
+ {
+  "id": "L-SQUAT-11",
+  "name": "Barbell back squat",
+  "focus": "L",
+  "group": "SQUAT",
+  "level": "heavy",
+  "where": "home",
+  "equipment": "Barbell, cage",
+  "dose": "reps"
+ },
+ {
+  "id": "L-SQUAT-12",
+  "name": "Barbell front squat",
+  "focus": "L",
+  "group": "SQUAT",
+  "level": "heavy",
+  "where": "home",
+  "equipment": "Barbell, cage",
+  "dose": "reps"
+ },
+ {
+  "id": "L-SQUAT-13",
+  "name": "Seated leg press",
+  "focus": "L",
+  "group": "SQUAT",
+  "level": "medium",
+  "where": "gym",
+  "equipment": "leg press",
+  "dose": "reps"
+ },
+ {
+  "id": "L-SQUAT-14",
+  "name": "Hack squat",
+  "focus": "L",
+  "group": "SQUAT",
+  "level": "medium",
+  "where": "gym",
+  "equipment": "hack squat",
+  "dose": "reps"
+ },
+ {
+  "id": "L-SQUAT-15",
+  "name": "Leg extension",
+  "focus": "L",
+  "group": "SQUAT",
+  "level": "medium",
+  "where": "gym",
+  "equipment": "leg extension",
+  "dose": "reps"
+ },
+ {
+  "id": "L-SQUAT-16",
+  "name": "Hip adduction machine",
+  "focus": "L",
+  "group": "SQUAT",
+  "level": "medium",
+  "where": "gym",
+  "equipment": "adductor machine",
+  "dose": "reps"
+ },
+ {
+  "id": "L-SQUAT-17",
+  "name": "Smith machine squat",
+  "focus": "L",
+  "group": "SQUAT",
+  "level": "heavy",
+  "where": "gym",
+  "equipment": "Smith machine",
+  "dose": "reps"
+ },
+ {
+  "id": "L-SQUAT-18",
+  "name": "Smith machine split squat",
+  "focus": "L",
+  "group": "SQUAT",
+  "level": "heavy",
+  "where": "gym",
+  "equipment": "Smith machine",
+  "dose": "reps/side"
+ },
+ {
+  "id": "L-HINGE-01",
+  "name": "Glute bridge",
+  "focus": "L",
+  "group": "HINGE",
+  "level": "bodyweight",
+  "where": "both",
+  "equipment": "None",
+  "dose": "reps"
+ },
+ {
+  "id": "L-HINGE-02",
+  "name": "Single-leg glute bridge",
+  "focus": "L",
+  "group": "HINGE",
+  "level": "bodyweight",
+  "where": "both",
+  "equipment": "None",
+  "dose": "reps/side"
+ },
+ {
+  "id": "L-HINGE-03",
+  "name": "Roman chair back extension",
+  "focus": "L",
+  "group": "HINGE",
+  "level": "bodyweight",
+  "where": "home",
+  "equipment": "Roman chair",
+  "dose": "reps"
+ },
+ {
+  "id": "L-HINGE-04",
+  "name": "Single-leg RDL",
+  "focus": "L",
+  "group": "HINGE",
+  "level": "bodyweight",
+  "where": "both",
+  "equipment": "None",
+  "dose": "reps/side"
+ },
+ {
+  "id": "L-HINGE-05",
+  "name": "DB Romanian deadlift",
+  "focus": "L",
+  "group": "HINGE",
+  "level": "medium",
+  "where": "both",
+  "equipment": "Dumbbells",
+  "dose": "reps"
+ },
+ {
+  "id": "L-HINGE-06",
+  "name": "KB swing",
+  "focus": "L",
+  "group": "HINGE",
+  "level": "medium",
+  "where": "home",
+  "equipment": "Kettlebell",
+  "dose": "reps"
+ },
+ {
+  "id": "L-HINGE-07",
+  "name": "Cable pull-through",
+  "focus": "L",
+  "group": "HINGE",
+  "level": "medium",
+  "where": "both",
+  "equipment": "Cable",
+  "dose": "reps"
+ },
+ {
+  "id": "L-HINGE-08",
+  "name": "Weighted back extension",
+  "focus": "L",
+  "group": "HINGE",
+  "level": "medium",
+  "where": "home",
+  "equipment": "Roman chair, plate",
+  "dose": "reps"
+ },
+ {
+  "id": "L-HINGE-09",
+  "name": "DB hip thrust",
+  "focus": "L",
+  "group": "HINGE",
+  "level": "medium",
+  "where": "both",
+  "equipment": "Dumbbell, bench",
+  "dose": "reps"
+ },
+ {
+  "id": "L-HINGE-10",
+  "name": "Barbell deadlift",
+  "focus": "L",
+  "group": "HINGE",
+  "level": "heavy",
+  "where": "home",
+  "equipment": "Barbell",
+  "dose": "reps"
+ },
+ {
+  "id": "L-HINGE-11",
+  "name": "Barbell Romanian deadlift",
+  "focus": "L",
+  "group": "HINGE",
+  "level": "heavy",
+  "where": "home",
+  "equipment": "Barbell",
+  "dose": "reps"
+ },
+ {
+  "id": "L-HINGE-12",
+  "name": "Barbell hip thrust",
+  "focus": "L",
+  "group": "HINGE",
+  "level": "heavy",
+  "where": "home",
+  "equipment": "Barbell, bench",
+  "dose": "reps"
+ },
+ {
+  "id": "L-HINGE-13",
+  "name": "Leg curl (lying or seated)",
+  "focus": "L",
+  "group": "HINGE",
+  "level": "medium",
+  "where": "gym",
+  "equipment": "leg curl",
+  "dose": "reps"
+ },
+ {
+  "id": "L-HINGE-14",
+  "name": "Back extension machine",
+  "focus": "L",
+  "group": "HINGE",
+  "level": "medium",
+  "where": "gym",
+  "equipment": "lower back extension",
+  "dose": "reps"
+ },
+ {
+  "id": "L-HINGE-15",
+  "name": "Glute kickback machine",
+  "focus": "L",
+  "group": "HINGE",
+  "level": "medium",
+  "where": "gym",
+  "equipment": "glute kickback",
+  "dose": "reps/side"
+ },
+ {
+  "id": "L-HINGE-16",
+  "name": "Hip abduction machine",
+  "focus": "L",
+  "group": "HINGE",
+  "level": "medium",
+  "where": "gym",
+  "equipment": "abductor machine",
+  "dose": "reps"
+ },
+ {
+  "id": "L-HINGE-17",
+  "name": "Smith machine Romanian deadlift",
+  "focus": "L",
+  "group": "HINGE",
+  "level": "heavy",
+  "where": "gym",
+  "equipment": "Smith machine",
+  "dose": "reps"
+ },
+ {
+  "id": "L-CALF-01",
+  "name": "Calf raise on the step",
+  "focus": "L",
+  "group": "CALF",
+  "level": "bodyweight",
+  "where": "home",
+  "equipment": "Aerobic step",
+  "dose": "reps"
+ },
+ {
+  "id": "L-CALF-02",
+  "name": "DB single-leg calf raise",
+  "focus": "L",
+  "group": "CALF",
+  "level": "medium",
+  "where": "home",
+  "equipment": "Dumbbell, aerobic step",
+  "dose": "reps/side"
+ },
+ {
+  "id": "L-CALF-03",
+  "name": "Seated calf raise machine",
+  "focus": "L",
+  "group": "CALF",
+  "level": "medium",
+  "where": "gym",
+  "equipment": "seated calf raise",
+  "dose": "reps"
+ },
+ {
+  "id": "C-BRACE-01",
+  "name": "Plank",
+  "focus": "C",
+  "group": "BRACE",
+  "level": "bodyweight",
+  "where": "both",
+  "equipment": "None",
+  "dose": "hold"
+ },
+ {
+  "id": "C-BRACE-02",
+  "name": "Side plank",
+  "focus": "C",
+  "group": "BRACE",
+  "level": "bodyweight",
+  "where": "both",
+  "equipment": "None",
+  "dose": "hold/side"
+ },
+ {
+  "id": "C-BRACE-03",
+  "name": "Hollow hold",
+  "focus": "C",
+  "group": "BRACE",
+  "level": "bodyweight",
+  "where": "both",
+  "equipment": "None",
+  "dose": "hold"
+ },
+ {
+  "id": "C-BRACE-04",
+  "name": "Half-ball plank",
+  "focus": "C",
+  "group": "BRACE",
+  "level": "bodyweight",
+  "where": "home",
+  "equipment": "Half ball",
+  "dose": "hold"
+ },
+ {
+  "id": "C-BRACE-05",
+  "name": "Dead bug",
+  "focus": "C",
+  "group": "BRACE",
+  "level": "bodyweight",
+  "where": "both",
+  "equipment": "None",
+  "dose": "reps/side"
+ },
+ {
+  "id": "C-BRACE-06",
+  "name": "Bird dog",
+  "focus": "C",
+  "group": "BRACE",
+  "level": "bodyweight",
+  "where": "both",
+  "equipment": "None",
+  "dose": "reps/side"
+ },
+ {
+  "id": "C-FLEX-01",
+  "name": "Reverse crunch",
+  "focus": "C",
+  "group": "FLEX",
+  "level": "bodyweight",
+  "where": "both",
+  "equipment": "None",
+  "dose": "reps"
+ },
+ {
+  "id": "C-FLEX-02",
+  "name": "Hanging knee raise",
+  "focus": "C",
+  "group": "FLEX",
+  "level": "bodyweight",
+  "where": "home",
+  "equipment": "Pull-up bar",
+  "dose": "reps"
+ },
+ {
+  "id": "C-FLEX-03",
+  "name": "TRX knee tuck",
+  "focus": "C",
+  "group": "FLEX",
+  "level": "bodyweight",
+  "where": "home",
+  "equipment": "TRX",
+  "dose": "reps"
+ },
+ {
+  "id": "C-FLEX-04",
+  "name": "Mountain climber",
+  "focus": "C",
+  "group": "FLEX",
+  "level": "bodyweight",
+  "where": "both",
+  "equipment": "None",
+  "dose": "timed"
+ },
+ {
+  "id": "C-FLEX-05",
+  "name": "Roman chair sit-up",
+  "focus": "C",
+  "group": "FLEX",
+  "level": "bodyweight",
+  "where": "home",
+  "equipment": "Roman chair",
+  "dose": "reps"
+ },
+ {
+  "id": "C-FLEX-06",
+  "name": "Ab crunch machine",
+  "focus": "C",
+  "group": "FLEX",
+  "level": "medium",
+  "where": "gym",
+  "equipment": "ab crunch machine",
+  "dose": "reps"
+ },
+ {
+  "id": "C-ROTATE-01",
+  "name": "Band Pallof press",
+  "focus": "C",
+  "group": "ROTATE",
+  "level": "bodyweight",
+  "where": "home",
+  "equipment": "Band, cage",
+  "dose": "reps/side"
+ },
+ {
+  "id": "C-ROTATE-02",
+  "name": "Cable Pallof press",
+  "focus": "C",
+  "group": "ROTATE",
+  "level": "medium",
+  "where": "both",
+  "equipment": "Cable",
+  "dose": "reps/side"
+ },
+ {
+  "id": "C-ROTATE-03",
+  "name": "Cable woodchop (high to low)",
+  "focus": "C",
+  "group": "ROTATE",
+  "level": "medium",
+  "where": "both",
+  "equipment": "Cable",
+  "dose": "reps/side"
+ },
+ {
+  "id": "C-ROTATE-04",
+  "name": "Cable reverse woodchop (low to high)",
+  "focus": "C",
+  "group": "ROTATE",
+  "level": "medium",
+  "where": "both",
+  "equipment": "Cable",
+  "dose": "reps/side"
+ },
+ {
+  "id": "C-ROTATE-05",
+  "name": "Russian twist",
+  "focus": "C",
+  "group": "ROTATE",
+  "level": "medium",
+  "where": "both",
+  "equipment": "Plate or dumbbell",
+  "dose": "reps/side"
+ },
+ {
+  "id": "C-ROTATE-06",
+  "name": "KB halo",
+  "focus": "C",
+  "group": "ROTATE",
+  "level": "medium",
+  "where": "home",
+  "equipment": "Kettlebell",
+  "dose": "reps/side"
+ },
+ {
+  "id": "C-ROTATE-07",
+  "name": "Renegade row",
+  "focus": "C",
+  "group": "ROTATE",
+  "level": "medium",
+  "where": "both",
+  "equipment": "Dumbbells",
+  "dose": "reps/side"
+ },
+ {
+  "id": "C-CARRY-01",
+  "name": "Suitcase carry",
+  "focus": "C",
+  "group": "CARRY",
+  "level": "medium",
+  "where": "both",
+  "equipment": "Dumbbell or kettlebell",
+  "dose": "carry/side"
+ },
+ {
+  "id": "C-CARRY-02",
+  "name": "Farmer carry",
+  "focus": "C",
+  "group": "CARRY",
+  "level": "medium",
+  "where": "both",
+  "equipment": "Dumbbells or kettlebells",
+  "dose": "carry"
+ },
+ {
+  "id": "C-CARRY-03",
+  "name": "Roman chair side bend",
+  "focus": "C",
+  "group": "CARRY",
+  "level": "medium",
+  "where": "home",
+  "equipment": "Roman chair, plate",
+  "dose": "reps/side"
+ },
+ {
+  "id": "F-FINISH-01",
+  "name": "Battle rope waves",
+  "focus": "F",
+  "group": "FINISH",
+  "level": "bodyweight",
+  "where": "home",
+  "equipment": "Battle ropes",
+  "dose": "30 s on / 30 s off"
+ },
+ {
+  "id": "F-FINISH-02",
+  "name": "Battle rope slams",
+  "focus": "F",
+  "group": "FINISH",
+  "level": "bodyweight",
+  "where": "home",
+  "equipment": "Battle ropes",
+  "dose": "20 s on / 40 s off"
+ },
+ {
+  "id": "F-FINISH-03",
+  "name": "Box jump (step down)",
+  "focus": "F",
+  "group": "FINISH",
+  "level": "bodyweight",
+  "where": "home",
+  "equipment": "Plyo box (18 or 24 in)",
+  "dose": "3 × 5"
+ }
+]
