@@ -145,3 +145,24 @@ export function watchBreathingSettings<T>(gid: string, cb: (s: T | null) => void
 export function saveBreathingSettings(gid: string, settings: object): void {
   void setDoc(doc(db, 'groups', gid, 'breathing', 'settings'), plain(settings));
 }
+
+// --- UAP: where Paul is in the program, and what he lifted ---------------------------
+// groups/{gid}/uap/program = { state, updatedAt } (one document, so phone and iPad agree on the week)
+// groups/{gid}/uapLogs/{id} = one finished workout's sets. Shapes belong to the UAP module.
+export function watchUapProgram<T>(gid: string, cb: (state: T | null) => void): () => void {
+  return onSnapshot(doc(db, 'groups', gid, 'uap', 'program'), (snap) =>
+    cb(snap.exists() ? ((snap.data() as { state: T | null }).state ?? null) : null));
+}
+
+/** Fire-and-forget, like every other write (pattern §5). null clears the program. */
+export function saveUapProgram(gid: string, state: object | null, now: number): void {
+  void setDoc(doc(db, 'groups', gid, 'uap', 'program'), plain({ state, updatedAt: now }));
+}
+
+export function watchUapLogs<T>(gid: string, cb: (logs: T[]) => void): () => void {
+  return onSnapshot(collection(db, 'groups', gid, 'uapLogs'), (snap) => cb(snap.docs.map((d) => d.data() as T)));
+}
+
+export function saveUapLog(gid: string, log: { id: string }): void {
+  void setDoc(doc(db, 'groups', gid, 'uapLogs', log.id), plain(log));
+}
