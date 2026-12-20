@@ -101,6 +101,14 @@ export const GIFS: Record<string, [file: string, match: 'same' | 'close', shows:
   'F-FINISH-01': ['0128-RJa4tCo.gif', 'same', "battling ropes"],
   'F-FINISH-02': ['0128-RJa4tCo.gif', 'close', "battling ropes"],
   'F-FINISH-03': ['1374-iPm26QU.gif', 'close', "box jump down with one leg stabilization"],
+  'U-ARMS-01': ['0808-4OaumBr.gif', 'close', "suspended row"],
+  'U-ARMS-02': ['1771-s0HKO2I.gif', 'close', "bodyweight kneeling triceps extension"],
+  'L-SQUAT-01': ['1760-yn8yg1r.gif', 'close', "dumbbell goblet squat"],
+  'L-SQUAT-04': ['0431-aXtJhlg.gif', 'close', "dumbbell step-up"],
+  'L-SQUAT-05': ['0624-sVQCCeG.gif', 'close', "march sit (wall)"],
+  'C-BRACE-03': ['0507-mbkgB44.gif', 'close', "jackknife sit-up"],
+  'C-BRACE-04': ['2135-VBAWRPG.gif', 'close', "weighted front plank"],
+  'C-ROTATE-06': ['2143-RSOsp5d.gif', 'close', "dumbbell standing around world"],
 };
 
 export const CUES: Record<string, string> = {

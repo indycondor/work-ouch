@@ -48,7 +48,8 @@ describe('library', () => {
 
   it('links GIFs online from the dataset', () => {
     expect(gifFor('U-PUSH-01')?.url).toMatch(/^https:\/\/raw\.githubusercontent\.com\/.+\.gif$/);
-    expect(gifFor('C-BRACE-03')).toBeUndefined();
+    expect(gifFor('C-BRACE-06')).toBeUndefined(); // Bird dog: no close match yet
+    expect(gifFor('C-BRACE-03')?.match).toBe('close');
   });
 });
 
