@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200" role="img" aria-label="Bird dog: on hands and knees, reach one arm forward and the opposite leg back, then return">
+  <!-- Our own drawing (Strength BRD §8), made from scratch. Side view, on hands and knees. -->
+  <rect width="240" height="200" fill="#ffffff"/>
+  <line x1="10" y1="172" x2="230" y2="172" stroke="#d1d5db" stroke-width="4" stroke-linecap="round"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- far side: supporting arm and leg (stay put) -->
+    <g stroke="#c4b5fd" stroke-width="11">
+      <line x1="78" y1="104" x2="78" y2="168"/>
+      <polyline points="158,104 160,168 206,168"/>
+    </g>
+    <!-- torso and head -->
+    <line x1="78" y1="104" x2="158" y2="104" stroke="#6d28d9" stroke-width="16"/>
+    <circle cx="58" cy="82" r="13" fill="#6d28d9" stroke="none"/>
+    <!-- near side: the arm reaches forward, the opposite leg reaches back -->
+    <g stroke="#7c3aed" stroke-width="12">
+      <line x1="78" y1="104" x2="80" y2="168">
+        <animate attributeName="x2" dur="4s" repeatCount="indefinite" keyTimes="0;0.15;0.4;0.65;0.9;1" values="80;80;14;14;80;80"/>
+        <animate attributeName="y2" dur="4s" repeatCount="indefinite" keyTimes="0;0.15;0.4;0.65;0.9;1" values="168;168;96;96;168;168"/>
+      </line>
+      <polyline points="158,104 162,168 204,168">
+        <animate attributeName="points" dur="4s" repeatCount="indefinite" keyTimes="0;0.15;0.4;0.65;0.9;1"
+          values="158,104 162,168 204,168;158,104 162,168 204,168;158,104 194,104 232,104;158,104 194,104 232,104;158,104 162,168 204,168;158,104 162,168 204,168"/>
+      </polyline>
+    </g>
+  </g>
+</svg>

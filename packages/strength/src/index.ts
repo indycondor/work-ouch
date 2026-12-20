@@ -1,1 +1,1 @@
-export { StrengthHome } from './StrengthHome';
+export { StrengthHome } from './ui/StrengthHome';
