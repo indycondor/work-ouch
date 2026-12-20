@@ -236,11 +236,26 @@ function readGuide(b: Block): Guide | null {
   }
   if (timed(steps)) {
     if (secs(steps) === b.seconds) return { steps, loop: false, tail: [], notes };
-    // Paul (2026-12-20): when the parts run over by exactly the last walk recovery, drop it;
-    // the block ends on the effort.
-    const lastPart = steps.at(-1)!;
-    if (lastPart.effort === 'walk' && secs(steps) - lastPart.seconds! === b.seconds) {
-      return { steps: steps.slice(0, -1), loop: false, tail: [], notes };
+    // Paul (2026-12-20), rules for parts that run over the block:
+    // - "Anything where removing the last walking recovery fixes it, do it": drop the final walk
+    //   recovery, so the block ends on the effort.
+    // - "Drop last base, as a rule": drop the last base (e.g. the 4th push goes straight into
+    //   the closing all out).
+    // - "Make it a rule" (all outs written back to back, "3x 1m all out"): when the block is
+    //   short by a time that splits evenly between them, put that walk recovery between each.
+    const spaced = recoverBetween(steps, b.seconds);
+    if (spaced) return { steps: spaced, loop: false, tail: [], notes };
+    const fixed = dropToFit(steps, b.seconds);
+    if (fixed) return { steps: fixed, loop: false, tail: [], notes };
+    // A lone pattern with no count ("30s push / 30s all out / 30s walk recovery") repeats in
+    // whole rounds when that, less the last walk recovery or base, fills the block exactly.
+    const one = secs(pattern);
+    if (phrases.length === 1 && !reps && one > 0) {
+      for (let rounds = 2; rounds * one <= b.seconds + one; rounds++) {
+        const all = Array.from({ length: rounds }, () => pattern.map((s) => ({ ...s }))).flat();
+        const fit = dropToFit(all, b.seconds);
+        if (fit) return { steps: fit, loop: false, tail: [], notes };
+      }
     }
     return null;
   }
@@ -249,6 +264,41 @@ function readGuide(b: Block): Guide | null {
   if (reps && !repeat) return { steps, loop: false, tail: [], notes };
   if (!timed(tail) || secs(tail) >= b.seconds) return null;
   return { steps: pattern, loop: true, tail, notes };
+}
+
+/** Puts an even walk recovery between back-to-back all outs when that fills the block exactly. */
+function recoverBetween(steps: Step[], seconds: number): Step[] | null {
+  const short = seconds - secs(steps);
+  if (short <= 0) return null;
+  // The one run of 2+ all outs in a row.
+  const runs: [number, number][] = [];
+  for (let i = 0; i < steps.length; i++) {
+    let j = i;
+    while (j + 1 < steps.length && steps[j + 1].effort === 'allout' && steps[i].effort === 'allout') j++;
+    if (j > i) runs.push([i, j]);
+    i = j;
+  }
+  if (runs.length !== 1) return null;
+  const [from, to] = runs[0];
+  const gaps = to - from;
+  if (short % gaps !== 0) return null;
+  const out: Step[] = [];
+  steps.forEach((s, i) => {
+    out.push(s);
+    if (i >= from && i < to) out.push({ effort: 'walk', seconds: short / gaps });
+  });
+  return out;
+}
+
+/** Drops the final walk recovery, or else the last base, when that makes the parts fit exactly. */
+function dropToFit(steps: Step[], seconds: number): Step[] | null {
+  const over = secs(steps) - seconds;
+  if (over <= 0) return null;
+  const last = steps.at(-1)!;
+  if (last.effort === 'walk' && last.seconds === over) return steps.slice(0, -1);
+  const i = steps.map((s) => s.effort).lastIndexOf('base');
+  if (i >= 0 && steps[i].seconds === over) return [...steps.slice(0, i), ...steps.slice(i + 1)];
+  return null;
 }
 
 // ---- Running a guided block -------------------------------------------------------------

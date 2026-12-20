@@ -35,6 +35,23 @@ describe('reading a tread block into parts', () => {
     expect(blockGuide(tread(120, '2x (30s walk recovery / 45s push)'))).toBeNull();
   });
 
+  it('repeats a lone pattern in whole rounds when dropping the last walk recovery fills the block', () => {
+    expect(sizes(tread(220, '20s push / 40s all out / 20s walk recovery'))).toEqual(
+      ['push 20', 'allout 40', 'walk 20', 'push 20', 'allout 40', 'walk 20', 'push 20', 'allout 40']);
+    expect(blockGuide(tread(210, '20s push / 40s all out / 20s walk recovery'))).toBeNull();
+    expect(blockGuide(tread(220, '2x (20s push / 40s all out / 20s walk recovery)'))).toBeNull();
+  });
+
+  it('drops the last base when that is exactly the overrun (Paul\'s rule)', () => {
+    expect(sizes(tread(180, '2x (1m push / 30s base) + 30s all out'))).toEqual(['push 60', 'base 30', 'push 60', 'allout 30']);
+    expect(sizes(tread(150, '1m push / 30s base'))).toEqual(['push 60', 'base 30', 'push 60']);
+  });
+
+  it('puts an even walk recovery between back-to-back all outs (Paul\'s rule)', () => {
+    expect(sizes(tread(240, '1m push, 3x 30s all out'))).toEqual(['push 60', 'allout 30', 'walk 45', 'allout 30', 'walk 45', 'allout 30']);
+    expect(blockGuide(tread(241, '1m push, 3x 30s all out'))).toBeNull();
+  });
+
   it("every one of Paul's block fixes still matches its block and reads exactly", () => {
     for (const f of FIXES) {
       const b = LIBRARY.find((w) => w.id === f.id)?.blocks[f.block];
