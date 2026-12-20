@@ -10,7 +10,7 @@ import { KIND_LABEL, type Kind, type Workout } from '../domain/parse';
 import {
   COMPLETE, KINDS, LIBRARY, blocksLabel, byId, dayLabel, forDay, isComplete, minutesLabel, mmdd, title,
 } from '../domain/library';
-import { active, back, isDone, next, pause, resume, settle, startRun } from '../domain/run';
+import { active, back, isDone, next, nextPart, pause, resume, settle, startRun } from '../domain/run';
 import { useActiveRun, useNow } from './hooks';
 import { unlockSound } from './sound';
 import { WorkoutScreen } from './WorkoutScreen';
@@ -46,6 +46,7 @@ export function HiitHome({ onBack, onCooldown }: Props) {
           workout={workout}
           run={run}
           onNext={() => setRun(next(run, Date.now()))}
+          onNextPart={() => setRun(nextPart(run, Date.now()))}
           onBack={() => setRun(back(run))}
           onPause={() => setRun(pause(run, Date.now()))}
           onResume={() => setRun(resume(run, Date.now()))}

@@ -9,11 +9,11 @@ type Source = WorkoutCompletion['module'];
  */
 export const MODULES: Record<Source, { label: string; color: string; strong: string }> = {
   breathing: { label: 'Breathing', color: 'var(--m-breathing)', strong: '#0F766E' },
-  hiit: { label: 'HIIT', color: 'var(--m-hiit)', strong: '#BE185D' },
+  hiit: { label: 'HIIT', color: 'var(--m-hiit)', strong: '#A16207' },
   uap: { label: 'UAP', color: 'var(--m-uap)', strong: '#1D4ED8' },
   strength: { label: 'Strength', color: 'var(--m-strength)', strong: '#6D28D9' },
   pt: { label: 'PT', color: 'var(--m-pt)', strong: '#4D7C0F' },
-  challenges: { label: 'Challenges', color: 'var(--m-challenges)', strong: '#A16207' },
+  challenges: { label: 'Challenges', color: 'var(--m-challenges)', strong: '#BE185D' },
   'orange-theory': { label: 'Orange Theory', color: 'var(--m-otf)', strong: '#C2410C' },
   cardio: { label: 'Cardio', color: 'var(--m-cardio)', strong: '#0369A1' },
 };

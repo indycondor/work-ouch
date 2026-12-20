@@ -8,7 +8,7 @@
 .hi-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 10px; }
 .hi-chips button { border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 999px;
   padding: 8px 14px; font: inherit; font-size: 15px; min-height: 40px; cursor: pointer; }
-.hi-chips button.on { background: var(--m-hiit); border-color: var(--m-hiit); color: #fff; }
+.hi-chips button.on { background: #A16207; border-color: #A16207; color: #fff; }
 .hi-rows { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
 .hi-row { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 14px; min-height: 60px; border: 0;
   border-bottom: 1px solid var(--border); background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
@@ -44,7 +44,7 @@ body:has(.hi-start-bar) .build-footer { padding-bottom: calc(env(safe-area-inset
 .hi-quit button { background: rgb(255 255 255 / .18); color: inherit; border: 0; border-radius: 10px; padding: 10px 14px; font: inherit; font-weight: 700; cursor: pointer; }
 .hi-total { color: #fff; text-align: center; font-size: clamp(44px, 13vw, 72px); font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.05; padding: 0 0 10px; }
 .hi-progress { height: 5px; background: rgb(0 0 0 / .2); }
-.hi-progress i { display: block; height: 100%; background: #fbcfe8; transition: width .3s; }
+.hi-progress i { display: block; height: 100%; background: #fde68a; transition: width .3s; }
 .hi-page { display: grid; animation: hi-in .28s ease-out; }
 @keyframes hi-in { from { transform: translateX(24px); opacity: 0; } to { transform: none; opacity: 1; } }
 .hi-no { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
@@ -65,3 +65,48 @@ body:has(.hi-start-bar) .build-footer { padding-bottom: calc(env(safe-area-inset
 .hi-actions { display: grid; gap: 8px; margin-top: 18px; }
 .hi-confirm { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .hi-incomplete { color: var(--m-hiit); font-weight: 600; }
+
+/* Guided tread blocks. Effort colors: walk recovery blue, base green, push orange, all out red;
+   the in-between efforts blend their two colors, and tread at your own pace is purple. */
+.ef-walk { --ef: #2563eb; --ef-bg: #2563eb; }
+.ef-base { --ef: #16a34a; --ef-bg: #16a34a; }
+.ef-push { --ef: #ea580c; --ef-bg: #ea580c; }
+.ef-allout { --ef: #dc2626; --ef-bg: #dc2626; }
+.ef-base-push { --ef: #ca8a04; --ef-bg: linear-gradient(90deg, #16a34a, #ea580c); }
+.ef-push-allout { --ef: #e2410f; --ef-bg: linear-gradient(90deg, #ea580c, #dc2626); }
+.ef-tread { --ef: #7c3aed; --ef-bg: #7c3aed; }
+
+.hi-total.small { font-size: clamp(28px, 8vw, 40px); padding-bottom: 6px; }
+.hi-guided { padding-bottom: calc(env(safe-area-inset-bottom) + 150px); }
+.hi-now { background: var(--ef-bg); color: #fff; border-radius: 18px; padding: 14px 16px 16px; text-align: center; margin: 8px 0 12px;
+  animation: hi-in .28s ease-out; }
+.hi-now.paused { opacity: .55; }
+.hi-now.done { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+.hi-now-name { font-size: 22px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+.hi-now-clock { font-size: clamp(80px, 24vw, 140px); font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.05; }
+.hi-now-sub { font-size: 16px; font-weight: 600; opacity: .95; }
+.hi-part-btn { background: var(--text); color: var(--bg); }
+.hi-loop { margin: 10px 0 6px; font-size: 14px; font-weight: 700; color: var(--muted); }
+.hi-parts { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.hi-part { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border);
+  background: var(--surface); font-size: 17px; transition: background .2s, transform .2s; }
+.hi-part > i { flex: none; width: 10px; align-self: stretch; min-height: 26px; border-radius: 5px; background: var(--ef-bg); }
+.hi-part-name { flex: 1; display: flex; flex-direction: column; font-weight: 600; }
+.hi-part-name small { font-weight: 400; color: var(--muted); font-size: 13px; }
+.hi-part-size { font-variant-numeric: tabular-nums; font-weight: 700; }
+.hi-part.done { opacity: .45; }
+.hi-part.now { background: var(--ef-bg); border-color: transparent; color: #fff; transform: scale(1.02); }
+.hi-part.now .hi-part-name small { color: rgb(255 255 255 / .9); }
+.hi-part.now > i { background: #fff; }
+.hi-blocks .hi-parts { margin: 8px 0 6px; }
+.hi-blocks .hi-part { font-size: 15px; padding: 7px 10px; }
+.hi-block-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: var(--bg); border-top: 1px solid var(--border);
+  padding: 10px 16px calc(env(safe-area-inset-bottom) + 10px); }
+.hi-block-bar-in { display: flex; align-items: center; justify-content: space-between; gap: 12px; max-width: 688px; margin: 0 auto; }
+.hi-block-bar-label { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.hi-block-bar-clock { font-size: 40px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.05; }
+.hi-block-bar-clock.paused { opacity: .45; }
+.hi-block-bar-btns { display: flex; gap: 8px; }
+.hi-block-bar-btns .btn { padding: 14px 16px; font-size: 17px; margin: 0; }
+.hi-block-bar-next { max-width: 688px; margin: 4px auto 0; font-size: 14px; }
+body:has(.hi-block-bar) .build-footer { padding-bottom: calc(env(safe-area-inset-bottom) + 140px); }

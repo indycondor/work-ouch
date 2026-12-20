@@ -2,6 +2,7 @@
 // (pauses don't count). A timed block ends by itself when its time is up; any block can be
 // ended early with Next. Pure functions over a plain object, saved on the device.
 import type { Workout } from './parse';
+import { advanceParts, blockGuide, type PartsRun } from './steps';
 
 export interface ActiveRun {
   workoutId: string;
@@ -11,6 +12,8 @@ export interface ActiveRun {
   pausedAt: number | null;
   /** Active time (ms) at which each finished block ended. */
   marks: number[];
+  /** The current block's parts (guided tread blocks); reset when the block changes. */
+  parts?: PartsRun;
 }
 
 export function startRun(workoutId: string, now: number): ActiveRun {
@@ -32,11 +35,17 @@ export function resume(run: ActiveRun, now: number): ActiveRun {
 
 /** End the current block now. */
 export function next(run: ActiveRun, now: number): ActiveRun {
-  return { ...run, marks: [...run.marks, active(run, now)] };
+  return { ...run, marks: [...run.marks, active(run, now)], parts: undefined };
 }
 
 export function back(run: ActiveRun): ActiveRun {
-  return { ...run, marks: run.marks.slice(0, -1) };
+  return { ...run, marks: run.marks.slice(0, -1), parts: undefined };
+}
+
+/** End the current part of a guided block now (a distance part, or cutting one short). */
+export function nextPart(run: ActiveRun, now: number): ActiveRun {
+  const p = run.parts ?? { marks: [] };
+  return { ...run, parts: { ...p, marks: [...p.marks, active(run, now)] } };
 }
 
 /**
@@ -52,7 +61,15 @@ export function settle(run: ActiveRun, w: Workout, now: number): ActiveRun {
     if (b.seconds === null || t < start + b.seconds * 1000) break;
     marks = [...marks, start + b.seconds * 1000];
   }
-  return marks === run.marks ? run : { ...run, marks };
+  let parts = marks === run.marks ? run.parts : undefined;
+  const b = w.blocks[marks.length];
+  const g = b && blockGuide(b);
+  if (g && b.seconds !== null) {
+    const before = parts ?? { marks: [] };
+    const after = advanceParts(g, before, marks.at(-1) ?? 0, b.seconds, t);
+    parts = after === before ? parts : after;
+  }
+  return marks === run.marks && parts === run.parts ? run : { ...run, marks, parts };
 }
 
 export function isDone(run: ActiveRun, w: Workout): boolean {
