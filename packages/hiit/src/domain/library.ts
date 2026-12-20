@@ -1,8 +1,24 @@
 // The workout library: src/data/workouts.json, built from Paul's file by scripts/build-library.ts.
 import data from '../data/workouts.json';
+import { FIXES, type BlockFix } from '../data/fixes';
 import { KIND_LABEL, workoutSeconds, type Kind, type Workout } from './parse';
 
-export const LIBRARY = data as Workout[];
+/** Paul's block corrections, applied where the block still reads as it did. */
+export function applyFixes(lib: Workout[], fixes: BlockFix[] = FIXES): Workout[] {
+  return lib.map((w) => {
+    const mine = fixes.filter((f) => f.id === w.id);
+    if (!mine.length) return w;
+    return {
+      ...w,
+      blocks: w.blocks.map((b, i) => {
+        const f = mine.find((x) => x.block === i && JSON.stringify(x.was) === JSON.stringify(b.lines));
+        return f ? { ...b, lines: f.lines, seconds: f.seconds ?? b.seconds } : b;
+      }),
+    };
+  });
+}
+
+export const LIBRARY = applyFixes(data as Workout[]);
 export const KINDS: Kind[] = ['tread-floor', 'tread', 'strength'];
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];

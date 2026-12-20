@@ -234,7 +234,16 @@ function readGuide(b: Block): Guide | null {
     const rounds = Array.from({ length: room / one }, () => pattern.map((s) => ({ ...s }))).flat();
     return { steps: [...rounds, ...tail], loop: false, tail: [], notes };
   }
-  if (timed(steps)) return secs(steps) === b.seconds ? { steps, loop: false, tail: [], notes } : null;
+  if (timed(steps)) {
+    if (secs(steps) === b.seconds) return { steps, loop: false, tail: [], notes };
+    // Paul (2026-12-20): when the parts run over by exactly the last walk recovery, drop it;
+    // the block ends on the effort.
+    const lastPart = steps.at(-1)!;
+    if (lastPart.effort === 'walk' && secs(steps) - lastPart.seconds! === b.seconds) {
+      return { steps: steps.slice(0, -1), loop: false, tail: [], notes };
+    }
+    return null;
+  }
   // Distance parts. With a count ("3x (0.4 mi push / …)") they run as written; otherwise the
   // first phrase repeats to fill the block and timed parts after it close the block.
   if (reps && !repeat) return { steps, loop: false, tail: [], notes };

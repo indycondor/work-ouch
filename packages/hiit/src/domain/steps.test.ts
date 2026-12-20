@@ -3,6 +3,8 @@ import { describe, expect, it } from 'vitest';
 import type { Block, Workout } from './parse';
 import { advanceParts, blockGuide, partNow, readSteps } from './steps';
 import { nextPart, settle, startRun, next } from './run';
+import { LIBRARY } from './library';
+import { FIXES } from '../data/fixes';
 
 const tread = (seconds: number | null, ...lines: string[]): Block => ({ name: 'Block 1', station: 'tread', seconds, lines });
 const sizes = (b: Block) => blockGuide(b)?.steps.map((s) => `${s.effort} ${s.seconds ?? `${s.miles}mi`}`);
@@ -25,6 +27,20 @@ describe('reading a tread block into parts', () => {
     expect(blockGuide(tread(240, '2x (1m push / 1m base) with a smile'))).toBeNull();
     expect(blockGuide(tread(null, '1m push / 1m base'))).toBeNull();
     expect(blockGuide({ ...tread(120, '1m push / 1m base'), station: 'floor' })).toBeNull();
+  });
+
+  it('drops the last walk recovery when that is exactly the overrun (Paul\'s rule)', () => {
+    expect(sizes(tread(120, '2x (45s push / 30s walk recovery)'))).toEqual(['push 45', 'walk 30', 'push 45']);
+    expect(blockGuide(tread(130, '2x (45s push / 30s walk recovery)'))).toBeNull();
+    expect(blockGuide(tread(120, '2x (30s walk recovery / 45s push)'))).toBeNull();
+  });
+
+  it("every one of Paul's block fixes still matches its block and reads exactly", () => {
+    for (const f of FIXES) {
+      const b = LIBRARY.find((w) => w.id === f.id)?.blocks[f.block];
+      expect(b?.lines, f.id).toEqual(f.lines);
+      expect(blockGuide(b!), f.id).not.toBeNull();
+    }
   });
 
   it('a lone "tread for distance" is the whole block', () => {
