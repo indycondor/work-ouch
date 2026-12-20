@@ -1,4 +1,4 @@
-// Breathing (IMST) module: the original Breathing app, now synced through the signed-in
+// Breathing module (IMST + EMST, warm-up, downshift, box, breath-hold test): the original Breathing app, now synced through the signed-in
 // account. Runs inside the hub at /breathing/* (with onBack) and as its own app at /*.
 import { useEffect } from 'react';
 import { Route, Routes, useResolvedPath } from 'react-router-dom';
@@ -6,7 +6,9 @@ import { useCompletions, useSession } from '@work-ouch/shell';
 import { AppLayout } from './components/AppLayout';
 import { DashboardPage } from './features/dashboard/DashboardPage';
 import { ImstSessionPage } from './features/imst/ImstSessionPage';
-import { PimaxPage } from './features/pimax/PimaxPage';
+import { TestsPage } from './features/tests/TestsPage';
+import { BreathePage } from './features/breathe/BreathePage';
+import { GuidedSessionPage } from './features/session/GuidedSessionPage';
 import { PlanPage } from './features/plan/PlanPage';
 import { DevicesPage } from './features/devices/DevicesPage';
 import { BaseContext } from './lib/nav';
@@ -31,7 +33,10 @@ export function BreathingHome({ onBack }: { onBack?: () => void }) {
           <Route index element={<DashboardPage />} />
           <Route path="imst" element={<ImstSessionPage />} />
           <Route path="plan" element={<PlanPage />} />
-          <Route path="pimax" element={<PimaxPage />} />
+          <Route path="breathe" element={<BreathePage />} />
+          <Route path="do/:kind" element={<GuidedSessionPage />} />
+          <Route path="tests" element={<TestsPage />} />
+          <Route path="pimax" element={<TestsPage />} />
           <Route path="devices" element={<DevicesPage />} />
         </Route>
       </Routes>

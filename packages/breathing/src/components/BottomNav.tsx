@@ -3,9 +3,9 @@ import { useTo } from '../lib/nav';
 
 const TABS = [
   { to: '/', label: 'Home', icon: '🏠', end: true },
-  { to: '/imst', label: 'Breathe', icon: '🫁' },
+  { to: '/breathe', label: 'Breathe', icon: '🫁' },
   { to: '/plan', label: 'Plan', icon: '📋' },
-  { to: '/pimax', label: 'PImax', icon: '📈' },
+  { to: '/tests', label: 'Tests', icon: '📈' },
   { to: '/devices', label: 'Devices', icon: '🛒' },
 ];
 

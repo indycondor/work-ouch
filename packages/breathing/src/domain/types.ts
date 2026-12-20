@@ -38,10 +38,16 @@ export interface PimaxTest {
   savedAt?: number;
 }
 
-/** A completed IMST training session (FR-4). */
+/**
+ * A completed breathing session (FR-4). Originally IMST only; `kind` says which of the
+ * six exercises it was (missing = IMST, for records saved before the others existed).
+ */
 export interface ImstSession {
   id: string;
   date: IsoDate;
+  kind?: 'imst' | 'emst' | 'warmup' | 'downshift' | 'box';
+  /** Timed exercises (downshift, box): seconds actually done. */
+  durationSec?: number;
   breathsCompleted: number;
   breathsTarget: number;
   /** Resistance actually used, in the device's own scale. */
@@ -51,6 +57,15 @@ export interface ImstSession {
   targetPercent: number;
   /** The hub calendar entry for it; removing that entry removes the session. */
   completionId?: string;
+  savedAt?: number;
+}
+
+/** PEmax (breathe-out strength, cmH2O) or breath-hold (seconds to first urge). */
+export interface BreathingTest {
+  id: string;
+  date: IsoDate;
+  kind: 'pemax' | 'hold';
+  value: number;
   savedAt?: number;
 }
 

@@ -15,12 +15,14 @@ import { CalendarScreen } from './CalendarScreen';
 function Modules() {
   const navigate = useNavigate();
   const back = () => navigate('/');
+  // The optional Downshift after a HIIT or UAP workout lives in Breathing.
+  const cooldown = () => navigate('/breathing/do/downshift');
   return (
     <Routes>
       <Route path="/" element={<TodayHome />} />
       <Route path="/calendar" element={<CalendarScreen />} />
-      <Route path="/hiit" element={<HiitHome onBack={back} />} />
-      <Route path="/uap" element={<UapHome onBack={back} />} />
+      <Route path="/hiit" element={<HiitHome onBack={back} onCooldown={cooldown} />} />
+      <Route path="/uap" element={<UapHome onBack={back} onCooldown={cooldown} />} />
       <Route path="/strength" element={<StrengthHome onBack={back} />} />
       <Route path="/pt" element={<PtHome onBack={back} />} />
       <Route path="/challenges" element={<ChallengesHome onBack={back} />} />

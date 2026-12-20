@@ -33,7 +33,7 @@ groups/{gid}                    { name, createdBy, memberIds[], members{} }
 groups/{gid}/completions/{id}   WorkoutCompletion
 groups/{gid}/ptPicks/{setId}    { exerciseIds[], updatedAt }  last PT pick per set
 groups/{gid}/challengeRuns/{id} { challengeId, name, uid, startedAt, totalMs, splitsMs[], count?, completionId, updatedAt }  saved challenge attempt; its completion has detailRecordId = id
-groups/{gid}/breathingSessions|breathingPimax|breathingDays/{id}  Breathing records (sessions and plan days carry completionId)
+groups/{gid}/breathingSessions|breathingPimax|breathingDays|breathingTests/{id}  Breathing records (sessions carry kind: imst/emst/warmup/downshift/box, missing = imst; tests are PEmax and breath-hold; sessions and plan days carry completionId)
 groups/{gid}/breathing/settings  Breathing settings (device, targets)
 groups/{gid}/ptPhotos/{key}     retired: held photos imported by an earlier version; no longer read or written
 invites/{code}                  (pattern; unused in v1)
@@ -57,3 +57,4 @@ One Firebase project. Only the hub is deployed (target `hub`, site `work-ouch-29
 - 🔜 Commit an e2e smoke test (two users against emulators). A manual run passed on 2026-12-17.
 - 🔜 Content Security Policy for the hub via `firebase.json` headers (must allow Firebase Auth and Firestore hosts).
 - ✅ Breathing: moved in, synced, reports completions to the hub.
+- ✅ Breathing: six exercises (domain/exercises.ts: catalog, guided scripts, dailyBreathing budget), Tests tab, Downshift offer after HIIT/UAP (shell DownshiftOffer via ModuleHome afterLog; the hub passes onCooldown).

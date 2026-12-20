@@ -16,6 +16,8 @@ export interface DeviceGuideEntry {
   cons: string[];
   /** Good fit for the IMST "Colorado" high-resistance protocol? */
   imstFit: 'strong' | 'workable' | 'weak';
+  /** Resists breathing out too, so it also does EMST. */
+  resists: 'inhale' | 'both';
   note?: string;
 }
 
@@ -33,6 +35,7 @@ export const DEVICE_GUIDE: DeviceGuideEntry[] = [
     ],
     cons: ['Most expensive option.', 'Needs charging.'],
     imstFit: 'strong',
+    resists: 'inhale',
     note: 'Best match for the biweekly-retest + 75%-of-PImax math.',
   },
   {
@@ -48,6 +51,7 @@ export const DEVICE_GUIDE: DeviceGuideEntry[] = [
       'No PImax readout; retest is manual.',
     ],
     imstFit: 'workable',
+    resists: 'inhale',
     note: 'Use the app dial-calibration to map steps to % of max.',
   },
   {
@@ -63,6 +67,7 @@ export const DEVICE_GUIDE: DeviceGuideEntry[] = [
       'Dial is arbitrary; needs calibration.',
     ],
     imstFit: 'weak',
+    resists: 'both',
     note: 'May not reach true high-resistance loads for the Colorado protocol.',
   },
   {
@@ -74,5 +79,6 @@ export const DEVICE_GUIDE: DeviceGuideEntry[] = [
     pros: ['Pressure-aware.', 'Guided sessions in their own app.'],
     cons: ['Overlaps with this app.', 'Ecosystem lock-in.'],
     imstFit: 'workable',
+    resists: 'both',
   },
 ];

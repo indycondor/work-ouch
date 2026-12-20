@@ -237,3 +237,32 @@
 .br-app a { color: var(--accent); }
 .br-app a.btn { text-decoration: none; }
 .br-app .app-shell > .app-main:first-child { padding-top: calc(env(safe-area-inset-top) + 20px); }
+
+/* --- Six exercises: Breathe list, today's list, guided screens, tests --- */
+.br-app .stat-row .stat-label { font-size: 0.68rem; }
+.br-app .stat-row .stat-value { font-size: 1.5rem; }
+.br-app .stat-row { gap: 8px; }
+.br-app .br-group { color: var(--muted); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin: 18px 2px 8px; }
+.br-app a.br-ex { display: flex; gap: 12px; color: var(--text); text-decoration: none; }
+.br-app .br-ex-icon { width: 38px; height: 38px; flex: none; border-radius: 11px; background: var(--surface-2); display: grid; place-items: center; font-size: 19px; }
+.br-app .br-ex-why { display: block; color: var(--muted); font-size: 0.82rem; margin-top: 3px; line-height: 1.4; }
+.br-app .br-ex-dose { display: block; font-size: 0.82rem; margin-top: 5px; }
+.br-app .br-list { margin-top: 4px; }
+.br-app a.br-row { display: flex; align-items: center; gap: 12px; padding: 11px 0; border-top: 1px solid var(--border); color: var(--text); text-decoration: none; }
+.br-app a.br-row:first-child { border-top: 0; }
+.br-app .br-row-t { flex: 1; min-width: 0; }
+.br-app .br-nudge { background: linear-gradient(135deg, #0f3a2d, var(--surface)); border-color: #1f5c48; }
+.br-app .br-nudge .btn { display: block; text-align: center; text-decoration: none; }
+.br-app .br-prog { height: 6px; background: var(--surface-2); border-radius: 99px; overflow: hidden; margin-top: 14px; }
+.br-app .br-prog i { display: block; height: 100%; background: var(--accent); border-radius: 99px; }
+.br-app .br-cues { color: var(--muted); font-size: 0.86rem; line-height: 1.5; padding-left: 18px; margin: 16px 0 0; }
+.br-app .box-track { position: relative; width: 180px; height: 180px; margin: 10px auto 30px; border: 3px solid #3a2c10; border-radius: 14px; }
+.br-app .box-dot { position: absolute; width: 22px; height: 22px; border-radius: 50%; background: var(--warn); box-shadow: 0 0 16px var(--warn); }
+.br-app .box-label { position: absolute; inset: 0; display: grid; place-items: center; font-weight: 700; font-size: 1.2rem; }
+.br-app .hold-btn { width: 200px; height: 200px; border-radius: 50%; border: 0; font: inherit; font-weight: 800; font-size: 1.6rem; color: var(--text);
+  background: radial-gradient(circle, #3a1420, #1a0b12); box-shadow: 0 0 0 3px var(--danger) inset; cursor: pointer; }
+.br-app .hold-btn small { display: block; font-size: 0.8rem; font-weight: 600; color: var(--muted); margin-top: 4px; min-height: 1em; }
+.br-app .br-safety { background: #2b1418; border: 1px solid #5a2430; color: #f3b0bc; border-radius: 12px; padding: 10px 12px; font-size: 0.82rem; }
+.br-app .br-seg { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--surface-2); border-radius: 10px; padding: 3px; margin-bottom: 16px; }
+.br-app .br-seg button { background: none; border: 0; color: var(--muted); font: inherit; font-size: 0.85rem; padding: 8px; border-radius: 8px; cursor: pointer; }
+.br-app .br-seg button.on { background: var(--surface); color: var(--text); }

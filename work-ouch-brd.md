@@ -70,6 +70,15 @@ Work Ouch is Paul's personal training app: a parent app (the **hub**) plus six m
 - Now part of Work Ouch: runs in the hub at /breathing and as its own app, signed in, synced between phone and iPad.
 - Calendar: a breathing session logs as Breathing; a planned day logs as its kind (Strength, HIIT, Cardio) or Orange Theory. Removing an entry from the calendar removes it from Breathing too.
 - Old history from the original app is not brought over (Paul doesn't need it).
+- **Six exercises** (Paul, 2026-12-19/20: "Keep all six, those are fine"; reviewed as a clickable prototype first). Doses as approved:
+  - IMST: 30 breaths at ~75% of PImax, 6 days/week (unchanged).
+  - EMST (breathe-out strength): 25 breaths (5 × 5) at ~75% of PEmax, 5 days/week; 25-second rests between sets. Needs a trainer that resists breathing out; the device guide marks "Inhale + exhale" vs "Inhale only".
+  - Warm-up set: 15 breaths at ~40% of PImax, before HIIT. Doesn't count toward the IMST streak.
+  - Downshift (cyclic sighing): 5 minutes. **Offered only right after a HIIT or UAP workout is completed** (on the HIIT/UAP page and Breathing's Home), planned or not. **Never for Orange Theory.**
+  - Box breathing: 4-4-4-4 for 4 minutes.
+  - Breath-hold test: weekly, seconds to the first urge to breathe; a comfort marker, never a fitness or VO2max score. Safety note shown (no water, driving or standing).
+- **Daily budget 5-7 minutes** (Paul: "5-7 minutes is better"). Planned breathing per day: workout days IMST + EMST (~7 min); HIIT days warm-up + IMST (~4.5 min, Downshift offered after); rest days box + breath-hold test (~6 min). Downshift is optional and not counted.
+- Tests tab: PImax, PEmax (retest every 2 weeks; sets EMST resistance) and breath-hold, each with a trend.
 
 ## 9. Out of scope (v1)
 - Cross-module weekly planner in the hub.

@@ -11,6 +11,8 @@ import { MODULES } from './modules';
 import { ModuleHeader } from './ModuleHeader';
 
 interface Props {
+  /** Shown under the log button once today's workout is logged (e.g. the Downshift offer). */
+  afterLog?: ReactNode;
   module: ModuleId;
   /** Shown inside the hub: returns to the hub's home. Left out in the standalone app. */
   onBack?: () => void;
@@ -21,7 +23,7 @@ interface Props {
   loggedText?: string;
 }
 
-export function ModuleHome({ module, onBack, children, logText, loggedText }: Props) {
+export function ModuleHome({ module, onBack, children, logText, loggedText, afterLog }: Props) {
   const { user, groupId } = useSession();
   const items = useCompletions().filter((c) => c.module === module);
   const { remove, toast } = useRemoveWithUndo();
@@ -42,6 +44,7 @@ export function ModuleHome({ module, onBack, children, logText, loggedText }: Pr
         >
           {doneToday ? (loggedText ?? `${meta.label} logged today ✓`) : (logText ?? `Log a ${meta.label} workout today`)}
         </button>
+        {doneToday && afterLog}
         <h2 className="section-label">History</h2>
         {items.length === 0 && <p className="muted">Nothing logged yet.</p>}
         {items.slice(0, 20).map((c) => (

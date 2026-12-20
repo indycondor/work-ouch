@@ -7,7 +7,7 @@ import { create } from 'zustand';
 import {
   saveBreathing, saveBreathingSettings, watchBreathing, watchBreathingSettings,
 } from '@work-ouch/cloud';
-import type { DayCompletion, ImstSession, PimaxTest, Settings, WeeklyPlan } from '../domain/types';
+import type { BreathingTest, DayCompletion, ImstSession, PimaxTest, Settings, WeeklyPlan } from '../domain/types';
 import { DEFAULT_PLAN } from '../domain/plan/defaultPlan';
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -32,7 +32,12 @@ interface StoreState {
   settings: Settings;
   plan: WeeklyPlan;
   pimaxTests: PimaxTest[];
+  /** IMST sessions only (streak and adherence count these). */
   imstSessions: ImstSession[];
+  /** Every breathing session, all six exercises. */
+  allSessions: ImstSession[];
+  /** PEmax and breath-hold results. */
+  tests: BreathingTest[];
   dayCompletions: DayCompletion[];
   raw: Raw;
 
@@ -44,7 +49,11 @@ interface StoreState {
   refresh: () => Promise<void>;
   saveSettings: (patch: Partial<Settings>) => Promise<void>;
   addPimaxTest: (t: PimaxTest) => Promise<void>;
+  addTest: (t: BreathingTest) => void;
 }
+
+/** Sessions saved before the other exercises existed have no kind: they are IMST. */
+export const isImst = (s: ImstSession) => !s.kind || s.kind === 'imst';
 
 const bySaved = <T extends { date: string; savedAt?: number }>(a: T, b: T) =>
   a.date.localeCompare(b.date) || (a.savedAt ?? 0) - (b.savedAt ?? 0);
@@ -61,7 +70,8 @@ function visible<T extends { completionId?: string; savedAt?: number }>(items: T
 export const useStore = create<StoreState>((set, get) => {
   const derive = (raw: Raw) => ({
     raw,
-    imstSessions: visible(raw.sessions, raw.live),
+    allSessions: visible(raw.sessions, raw.live),
+    imstSessions: visible(raw.sessions, raw.live).filter(isImst),
     dayCompletions: visible(raw.days, raw.live),
   });
 
@@ -73,6 +83,8 @@ export const useStore = create<StoreState>((set, get) => {
     plan: DEFAULT_PLAN,
     pimaxTests: [],
     imstSessions: [],
+    allSessions: [],
+    tests: [],
     dayCompletions: [],
     raw: { sessions: [], days: [], live: null },
 
@@ -81,7 +93,7 @@ export const useStore = create<StoreState>((set, get) => {
       const loaded = new Set<string>();
       const mark = (k: string) => {
         loaded.add(k);
-        if (loaded.size === 4) set({ ready: true });
+        if (loaded.size === 5) set({ ready: true });
       };
       const offs = [
         watchBreathingSettings<Settings>(groupId, (s) => {
@@ -95,6 +107,10 @@ export const useStore = create<StoreState>((set, get) => {
         watchBreathing<ImstSession>(groupId, 'sessions', (items) => {
           set(derive({ ...get().raw, sessions: [...items].sort(bySaved) }));
           mark('sessions');
+        }),
+        watchBreathing<BreathingTest>(groupId, 'tests', (items) => {
+          set({ tests: [...items].sort(bySaved) });
+          mark('tests');
         }),
         watchBreathing<DayCompletion>(groupId, 'days', (items) => {
           set(derive({ ...get().raw, days: [...items].sort(bySaved) }));
@@ -113,6 +129,12 @@ export const useStore = create<StoreState>((set, get) => {
       set({ settings: next });
       const gid = get().groupId;
       if (gid) saveBreathingSettings(gid, next);
+    },
+
+    addTest: (t) => {
+      const gid = get().groupId;
+      const test: BreathingTest = { ...t, savedAt: t.savedAt ?? Date.now() };
+      if (gid) saveBreathing(gid, 'tests', test);
     },
 
     addPimaxTest: async (t) => {

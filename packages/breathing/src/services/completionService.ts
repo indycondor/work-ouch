@@ -11,6 +11,7 @@ import { todayIso } from '../lib/date';
 import { useStore } from '../store/useStore';
 import type { DayCompletion, ImstSession } from '../domain/types';
 import { hubEntryForDay, type CompleteDayInput } from '../domain/hubEntry';
+import { hubTitle } from '../domain/exercises';
 export type { CompleteDayInput };
 
 function session(): { gid: string; uid: string } {
@@ -33,7 +34,7 @@ export async function completeImst(input: CompleteImstInput): Promise<ImstSessio
   const date = input.date ?? todayIso();
   const id = nanoId();
   const c = complete(gid, uid, {
-    module: 'breathing', date, title: `Breathing · ${input.breathsCompleted} breaths`, detailRecordId: id,
+    module: 'breathing', date, title: hubTitle('imst', { breaths: input.breathsCompleted }), detailRecordId: id,
   });
   const s: ImstSession = {
     id,
@@ -61,4 +62,38 @@ export async function completeDay(input: CompleteDayInput): Promise<DayCompletio
   };
   saveBreathing(gid, 'days', d);
   return d;
+}
+
+export interface CompleteExerciseInput {
+  kind: 'emst' | 'warmup' | 'downshift' | 'box';
+  breathsCompleted: number;
+  breathsTarget: number;
+  durationSec: number;
+  resistanceValue?: number;
+  resistanceScale?: ImstSession['resistanceScale'];
+  targetPercent?: number;
+}
+
+/** EMST, warm-up, downshift and box: same path as IMST (hub entry + module record). */
+export function completeExercise(input: CompleteExerciseInput): ImstSession {
+  const { gid, uid } = session();
+  const date = todayIso();
+  const id = nanoId();
+  const minutes = Math.max(1, Math.round(input.durationSec / 60));
+  const c = complete(gid, uid, {
+    module: 'breathing', date, title: hubTitle(input.kind, { breaths: input.breathsCompleted, minutes }), detailRecordId: id,
+  });
+  const s: ImstSession = {
+    id, date, kind: input.kind,
+    breathsCompleted: input.breathsCompleted,
+    breathsTarget: input.breathsTarget,
+    durationSec: input.durationSec,
+    resistanceValue: input.resistanceValue ?? 0,
+    resistanceScale: input.resistanceScale ?? 'pressure',
+    targetPercent: input.targetPercent ?? 0,
+    completionId: c.id,
+    savedAt: Date.now(),
+  };
+  saveBreathing(gid, 'sessions', s);
+  return s;
 }

@@ -86,3 +86,21 @@ export function resistanceTarget(
 function clamp(n: number, lo: number, hi: number): number {
   return Math.max(lo, Math.min(hi, n));
 }
+
+/**
+ * EMST: what to set for breathing OUT at targetPercent of PEmax. Dial devices reuse the
+ * inhale calibration as an estimate (exhale dials are usually separate and uncalibrated).
+ */
+export function exhaleTarget(
+  pemaxCmH2O: number,
+  targetPercent: number,
+  device: DeviceProfile | null,
+): ResistanceTarget {
+  const t = resistanceTarget(pemaxCmH2O, targetPercent, device);
+  return {
+    ...t,
+    instruction: t.unit === 'dial'
+      ? `Set the exhale dial to about ${t.deviceValue} (≈${targetPercent}% of your PEmax).`
+      : `Set exhale resistance to ${t.pressureCmH2O} cmH₂O (≈${targetPercent}% of your PEmax).`,
+  };
+}

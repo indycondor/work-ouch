@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { EMST } from '../../domain/exercises';
 import { useStore } from '../../store/useStore';
 import { useTo } from '../../lib/nav';
 import {
@@ -7,22 +8,20 @@ import {
   weeklyPlanAdherence,
   pimaxSeries,
 } from '../../domain/metrics';
-import { resistanceTarget } from '../../domain/imst/protocol';
 import { WEEKDAY_LABELS, mondayIndex, currentWeekDates } from '../../lib/date';
 import { PimaxChart } from '../pimax/PimaxChart';
+import { TodayBreathing } from './TodayBreathing';
 
 export function DashboardPage() {
   const to = useTo();
-  const { settings, plan, pimaxTests, imstSessions, dayCompletions } = useStore();
+  const { settings, plan, pimaxTests, imstSessions, allSessions, dayCompletions } = useStore();
 
   const streak = imstStreak(imstSessions);
   const imstWeek = weeklyImstAdherence(imstSessions, settings.imstTargetDaysPerWeek);
   const planWeek = weeklyPlanAdherence(dayCompletions);
   const series = pimaxSeries(pimaxTests);
-  const latest = pimaxTests[pimaxTests.length - 1];
-  const target = latest
-    ? resistanceTarget(latest.pimaxCmH2O, settings.imstTargetPercent, settings.device)
-    : null;
+  const week = new Set(currentWeekDates());
+  const emstDays = new Set(allSessions.filter((s) => s.kind === 'emst' && week.has(s.date)).map((s) => s.date)).size;
 
   const today = mondayIndex();
   const weekDates = currentWeekDates();
@@ -31,7 +30,7 @@ export function DashboardPage() {
   return (
     <>
       <h1>Today</h1>
-      <p className="page-sub">IMST + your weekly plan, at a glance.</p>
+      <p className="page-sub">Your breathing + weekly plan, at a glance.</p>
 
       <div className="stat-row" style={{ marginBottom: 14 }}>
         <div className="stat">
@@ -42,7 +41,13 @@ export function DashboardPage() {
           <div className="stat-value">
             {imstWeek.completed}/{imstWeek.target}
           </div>
-          <div className="stat-label">IMST this week</div>
+          <div className="stat-label">IMST week</div>
+        </div>
+        <div className="stat">
+          <div className="stat-value">
+            {emstDays}/{EMST.daysPerWeek}
+          </div>
+          <div className="stat-label">EMST week</div>
         </div>
         <div className="stat">
           <div className="stat-value">
@@ -52,21 +57,7 @@ export function DashboardPage() {
         </div>
       </div>
 
-      <div className="card">
-        <h2>Today's IMST</h2>
-        {target ? (
-          <p className="page-sub" style={{ margin: '0 0 12px' }}>
-            {target.instruction} — {settings.imstBreathsPerSession} breaths.
-          </p>
-        ) : (
-          <p className="page-sub" style={{ margin: '0 0 12px' }}>
-            Log a PImax test first to set your resistance target.
-          </p>
-        )}
-        <Link className="btn btn-primary" to={to('/imst')}>
-          Start breathing session
-        </Link>
-      </div>
+      <TodayBreathing type={plan.days[today].type} date={weekDates[today]} />
 
       <div className="card">
         <h2>This week's IMST</h2>

@@ -1,9 +1,15 @@
-import { Outlet } from 'react-router-dom';
+import { useEffect } from 'react';
+import { Outlet, useLocation } from 'react-router-dom';
 import { useStore } from '../store/useStore';
 import { BottomNav } from './BottomNav';
 
 export function AppLayout({ onBack }: { onBack?: () => void }) {
   const ready = useStore((s) => s.ready);
+  // Each screen opens at its top, even when tapped from far down a list.
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
 
   return (
     <div className="br-app">

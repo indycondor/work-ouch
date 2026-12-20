@@ -4,9 +4,10 @@ import { useStore } from '../../store/useStore';
 import { useTo } from '../../lib/nav';
 import { completeDay } from '../../services/completionService';
 import { weeklyPlanAdherence } from '../../domain/metrics';
-import { resistanceTarget } from '../../domain/imst/protocol';
 import { currentWeekDates, mondayIndex } from '../../lib/date';
 import type { PlannedDay } from '../../domain/types';
+import { dailyBreathing, plannedMinutes } from '../../domain/exercises';
+import { BreathingList } from '../dashboard/TodayBreathing';
 
 const FULL_LABEL: Record<number, string> = {
   0: 'Monday',
@@ -20,18 +21,11 @@ const FULL_LABEL: Record<number, string> = {
 
 export function PlanPage() {
   const to = useTo();
-  const { plan, dayCompletions, imstSessions, pimaxTests, settings, refresh } =
-    useStore();
+  const { plan, dayCompletions, refresh } = useStore();
   const adherence = weeklyPlanAdherence(dayCompletions);
   const weekDates = currentWeekDates();
   const today = mondayIndex();
 
-  // IMST is a daily part of the plan; the resistance target is the same every
-  // day (driven by latest PImax), independent of the workout focus.
-  const latestPimax = pimaxTests[pimaxTests.length - 1];
-  const imstTarget = latestPimax
-    ? resistanceTarget(latestPimax.pimaxCmH2O, settings.imstTargetPercent, settings.device)
-    : null;
 
   // Default to the current day, like the breathing week strip.
   const [selected, setSelected] = useState(today);
@@ -54,14 +48,14 @@ export function PlanPage() {
   const selectedDate = weekDates[selected];
   const selectedCompletion = completionByDate.get(selectedDate);
   const selectedDone = adherence.completedDates.has(selectedDate);
-  const imstDoneOnSelected = imstSessions.some((s) => s.date === selectedDate);
+  const breathing = dailyBreathing(day.type);
   const isRest = day.type === 'rest';
 
   return (
     <>
       <h1>Weekly Plan</h1>
       <p className="page-sub">
-        IMST is daily. Pick a day to see its workout, mark it done, or swap it for
+        Breathing is planned every day. Pick a day to see its workout, mark it done, or swap it for
         Orange Theory.
       </p>
 
@@ -154,32 +148,19 @@ export function PlanPage() {
         )}
       </div>
 
-      {/* Daily breathing (IMST) — part of every day, per the protocol. */}
+      {/* Daily breathing: the day's planned exercises (5-7 minutes). */}
       <div className="card">
-        <div
-          style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            marginBottom: 12,
-          }}
-        >
-          <div>
-            <h2 style={{ margin: 0 }}>Daily Breathing</h2>
-            <span className="page-sub" style={{ margin: 0 }}>
-              IMST · {settings.imstBreathsPerSession} breaths
-            </span>
-          </div>
-          {imstDoneOnSelected && <span className="pill strong">✓ Done</span>}
-        </div>
-        <p className="page-sub" style={{ margin: '0 0 12px' }}>
-          {imstTarget
-            ? imstTarget.instruction
-            : 'Record a PImax test to set your resistance target.'}
-        </p>
-        <Link className="btn btn-primary" to={to('/imst?start=1')}>
-          Start breathing session
-        </Link>
+        <h2 style={{ margin: 0 }}>Daily Breathing</h2>
+        <span className="page-sub" style={{ margin: 0 }}>
+          About {Math.round(plannedMinutes(breathing))} minutes
+          {day.type === 'hiit' && ' · Downshift offered after'}
+        </span>
+        <BreathingList ids={breathing} date={selectedDate} />
+        {breathing.includes('imst') && (
+          <Link className="btn btn-primary" style={{ marginTop: 12 }} to={to('/imst?start=1')}>
+            Start breathing session
+          </Link>
+        )}
       </div>
     </>
   );

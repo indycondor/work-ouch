@@ -61,7 +61,8 @@ export function DevicesPage() {
       <h2 style={{ margin: '24px 0 4px' }}>Compare devices</h2>
       <p className="page-sub">
         Don't own one yet? The high-resistance protocol needs a trainer that can
-        reach ~75% of your PImax. Prices are indicative.
+        reach ~75% of your PImax. For EMST it must also resist breathing out:
+        look for "Inhale + exhale". Prices are indicative.
       </p>
 
       {DEVICE_GUIDE.map((d) => (
@@ -75,7 +76,10 @@ export function DevicesPage() {
             }}
           >
             <h2 style={{ margin: 0 }}>{d.name}</h2>
-            <span className={`pill ${d.imstFit}`}>{FIT_LABEL[d.imstFit]}</span>
+            <span style={{ display: 'flex', gap: 6, flexWrap: 'wrap', justifyContent: 'flex-end' }}>
+              <span className={`pill ${d.imstFit}`}>{FIT_LABEL[d.imstFit]}</span>
+              <span className={`pill${d.resists === 'both' ? ' strong' : ''}`}>{d.resists === 'both' ? 'Inhale + exhale' : 'Inhale only'}</span>
+            </span>
           </div>
           <p className="page-sub" style={{ margin: '0 0 8px' }}>
             {d.resistanceMechanism} · {d.approxPriceUsd} ·{' '}

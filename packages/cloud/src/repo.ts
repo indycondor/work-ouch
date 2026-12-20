@@ -120,12 +120,12 @@ export function saveChallengeRun(gid: string, run: ChallengeRun): void {
 }
 
 // --- Breathing: IMST sessions, PImax tests, weekly-plan days, settings ----------
-// groups/{gid}/breathingSessions|breathingPimax|breathingDays/{id} and
+// groups/{gid}/breathingSessions|breathingPimax|breathingDays|breathingTests/{id} and
 // groups/{gid}/breathing/settings. The record shapes belong to the Breathing module;
 // this layer only stores them. Firestore refuses undefined values, so they are dropped.
-export type BreathingKind = 'sessions' | 'pimax' | 'days';
+export type BreathingKind = 'sessions' | 'pimax' | 'days' | 'tests';
 const BREATHING_COLS: Record<BreathingKind, string> = {
-  sessions: 'breathingSessions', pimax: 'breathingPimax', days: 'breathingDays',
+  sessions: 'breathingSessions', pimax: 'breathingPimax', days: 'breathingDays', tests: 'breathingTests',
 };
 const plain = <T>(v: T): T => JSON.parse(JSON.stringify(v)) as T;
 
