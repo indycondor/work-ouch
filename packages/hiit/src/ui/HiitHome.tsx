@@ -7,7 +7,9 @@ import {
   DownshiftOffer, MODULES, ModuleHeader, useCompletions, useRemoveWithUndo, useSession,
 } from '@work-ouch/shell';
 import { KIND_LABEL, type Kind, type Workout } from '../domain/parse';
-import { KINDS, LIBRARY, blocksLabel, byId, dayLabel, forDay, minutesLabel, mmdd, title } from '../domain/library';
+import {
+  COMPLETE, KINDS, LIBRARY, blocksLabel, byId, dayLabel, forDay, isComplete, minutesLabel, mmdd, title,
+} from '../domain/library';
 import { active, back, isDone, next, pause, resume, settle, startRun } from '../domain/run';
 import { useActiveRun, useNow } from './hooks';
 import { unlockSound } from './sound';
@@ -86,14 +88,16 @@ function Library({ onBack, onCooldown, onOpen }: { onBack?: () => void; onCooldo
   const day = mmdd(new Date());
   const [kind, setKind] = useState<Kind | 'all'>('all');
   const [shown, setShown] = useState(PAGE);
+  const [showAll, setShowAll] = useShowIncomplete();
+  const lib = showAll ? LIBRARY : COMPLETE;
   useEffect(() => { window.scrollTo(0, 0); }, []);
 
   const list = useMemo(() => {
-    const l = LIBRARY.filter((w) => kind === 'all' || w.kind === kind);
+    const l = lib.filter((w) => kind === 'all' || w.kind === kind);
     // From today onward through the year, then wrap around.
     return [...l.filter((w) => w.day >= day), ...l.filter((w) => w.day < day)]
       .sort((a, b) => (a.day >= day) === (b.day >= day) ? a.day.localeCompare(b.day) || a.kind.localeCompare(b.kind) : a.day >= day ? -1 : 1);
-  }, [kind, day]);
+  }, [lib, kind, day]);
 
   return (
     <>
@@ -102,12 +106,12 @@ function Library({ onBack, onCooldown, onOpen }: { onBack?: () => void; onCooldo
         {doneToday && onCooldown && <DownshiftOffer onStart={onCooldown} />}
         <h2 className="section-label">Today · {dayLabel(day)}</h2>
         <div className="hi-list">
-          {KINDS.map((k) => forDay(k, day)).filter((w): w is Workout => !!w).map((w) => (
+          {KINDS.map((k) => forDay(k, day, lib)).filter((w): w is Workout => !!w).map((w) => (
             <Card key={w.id} w={w} onOpen={onOpen} />
           ))}
         </div>
 
-        <h2 className="section-label">Library · {LIBRARY.length} workouts</h2>
+        <h2 className="section-label">Library · {lib.length} workouts</h2>
         <div className="hi-chips" role="tablist">
           {(['all', ...KINDS] as const).map((k) => (
             <button key={k} role="tab" aria-selected={kind === k} className={kind === k ? 'on' : ''}
@@ -122,15 +126,22 @@ function Library({ onBack, onCooldown, onOpen }: { onBack?: () => void; onCooldo
               <span className="hi-row-day">{dayLabel(w.day)}</span>
               <span className="hi-row-main">
                 <strong>{title(w)}</strong>
-                <small>{minutesLabel(w)} · {blocksLabel(w)}{w.tags.length ? ` · ${w.tags.join(', ')}` : ''}</small>
+                <small>
+                  {!isComplete(w) && <span className="hi-incomplete">Incomplete · </span>}
+                  {minutesLabel(w)} · {blocksLabel(w)}{w.tags.length ? ` · ${w.tags.join(', ')}` : ''}
+                </small>
               </span>
               <span aria-hidden>›</span>
             </button>
           ))}
         </div>
+        {list.length === 0 && <p className="muted">No complete workouts of this kind yet.</p>}
         {shown < list.length && (
           <button className="btn secondary" onClick={() => setShown(shown + PAGE)}>Show more ({list.length - shown} left)</button>
         )}
+        <button className="btn secondary" aria-pressed={showAll} onClick={() => { setShowAll(!showAll); setShown(PAGE); }}>
+          {showAll ? 'Hide incomplete workouts' : `Show incomplete workouts (${LIBRARY.length - COMPLETE.length})`}
+        </button>
 
         <h2 className="section-label">History</h2>
         {items.length === 0 && <p className="muted">Nothing logged yet.</p>}
@@ -148,6 +159,13 @@ function Library({ onBack, onCooldown, onOpen }: { onBack?: () => void; onCooldo
       {toast}
     </>
   );
+}
+
+/** Whether the library shows incomplete workouts too; remembered on this device. */
+function useShowIncomplete(): [boolean, (v: boolean) => void] {
+  const KEY = 'work-ouch.hiit-show-incomplete';
+  const [v, setV] = useState(() => localStorage.getItem(KEY) === '1');
+  return [v, (next: boolean) => { localStorage.setItem(KEY, next ? '1' : '0'); setV(next); }];
 }
 
 function Card({ w, onOpen }: { w: Workout; onOpen: (id: string) => void }) {

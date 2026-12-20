@@ -64,3 +64,4 @@ body:has(.hi-start-bar) .build-footer { padding-bottom: calc(env(safe-area-inset
 .hi-final-time { font-size: clamp(56px, 18vw, 96px); font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.1; }
 .hi-actions { display: grid; gap: 8px; margin-top: 18px; }
 .hi-confirm { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.hi-incomplete { color: var(--m-hiit); font-weight: 600; }

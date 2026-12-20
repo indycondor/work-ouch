@@ -1,7 +1,7 @@
 // Made-up shorthand in the same style as the source, so tests carry none of the library's text.
 import { describe, expect, it } from 'vitest';
 import { buildLibrary, parseLength, parseWorkout, skipReason, workoutSeconds } from './parse';
-import { LIBRARY, forDay } from './library';
+import { COMPLETE, LIBRARY, forDay, isComplete } from './library';
 import { active, blockClock, isDone, next, pause, resume, settle, startRun } from './run';
 
 const entry = (summary: string, status = 'indexed') => ({ date: '2026-03-04', status, summary, tags: ['benchmark', 'hell_week'] });
@@ -60,6 +60,17 @@ describe('the shipped library', () => {
     expect(JSON.stringify(LIBRARY)).not.toMatch(/orange|OTF|tornado/i);
     expect(new Set(LIBRARY.map((w) => w.id)).size).toBe(LIBRARY.length);
   });
+  it('marks complete workouts: fully timed, a full class, and not partial', () => {
+    expect(COMPLETE.length).toBeGreaterThan(100);
+    expect(COMPLETE.length).toBeLessThan(LIBRARY.length);
+    for (const w of COMPLETE) {
+      expect(workoutSeconds(w).allTimed).toBe(true);
+      expect(workoutSeconds(w).seconds).toBeGreaterThanOrEqual(35 * 60);
+      expect(w.partial).toBe(false);
+    }
+    expect(LIBRARY.filter((w) => !workoutSeconds(w).allTimed).some(isComplete)).toBe(false);
+  });
+
   it("picks today's workout, or the next listed day", () => {
     const w = forDay('tread-floor', '12-31');
     expect(w).toBeDefined();

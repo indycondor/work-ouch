@@ -22,6 +22,21 @@ export function minutesLabel(w: Workout): string {
   return `${allTimed ? '' : '~'}${Math.round(seconds / 60)} min`;
 }
 
+/**
+ * Complete enough to follow: every block has a length, about a full class (35+ min), not marked
+ * partial in the source, real instructions, and Tread + Floor has both a tread and a floor part.
+ * The rest stay in the library behind "Show incomplete" while their details get filled in.
+ */
+export function isComplete(w: Workout): boolean {
+  const { seconds, allTimed } = workoutSeconds(w);
+  const words = w.blocks.reduce((n, b) => n + b.lines.join(' ').split(/\s+/).filter(Boolean).length, 0);
+  const bothParts = w.kind !== 'tread-floor'
+    || (w.blocks.some((b) => b.station === 'floor') && w.blocks.some((b) => b.station !== 'floor'));
+  return allTimed && seconds >= 35 * 60 && !w.partial && words >= 25 && bothParts;
+}
+
+export const COMPLETE = LIBRARY.filter(isComplete);
+
 export function byId(id: string, lib = LIBRARY): Workout | undefined {
   return lib.find((w) => w.id === id);
 }
