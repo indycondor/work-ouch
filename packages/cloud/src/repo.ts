@@ -166,3 +166,29 @@ export function watchUapLogs<T>(gid: string, cb: (logs: T[]) => void): () => voi
 export function saveUapLog(gid: string, log: { id: string }): void {
   void setDoc(doc(db, 'groups', gid, 'uapLogs', log.id), plain(log));
 }
+
+// --- Strength: last setup, current maxes, finished workouts ---------------------------------
+// groups/{gid}/strength/settings = last focus, level and Home/Gym (one document, shared by phone and iPad)
+// groups/{gid}/strengthMaxes/{exerciseId} = one current max per exercise (soft-deleted when cleared)
+// groups/{gid}/strengthLogs/{id} = one finished workout. Shapes belong to the Strength module.
+export function watchStrengthSettings<T>(gid: string, cb: (s: T | null) => void): () => void {
+  return onSnapshot(doc(db, 'groups', gid, 'strength', 'settings'), (snap) => cb(snap.exists() ? (snap.data() as T) : null));
+}
+
+/** Fire-and-forget, like every other write (pattern §5). */
+export function saveStrengthSettings(gid: string, settings: object): void {
+  void setDoc(doc(db, 'groups', gid, 'strength', 'settings'), plain(settings));
+}
+
+export function watchStrengthMaxes<T>(gid: string, cb: (maxes: T[]) => void): () => void {
+  return onSnapshot(collection(db, 'groups', gid, 'strengthMaxes'), (snap) => cb(snap.docs.map((d) => d.data() as T)));
+}
+
+/** Keyed by exercise id so phone and iPad always edit the same record. */
+export function saveStrengthMax(gid: string, max: { exerciseId: string }): void {
+  void setDoc(doc(db, 'groups', gid, 'strengthMaxes', max.exerciseId), plain(max));
+}
+
+export function saveStrengthLog(gid: string, log: { id: string }): void {
+  void setDoc(doc(db, 'groups', gid, 'strengthLogs', log.id), plain(log));
+}
