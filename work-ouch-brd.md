@@ -29,8 +29,8 @@ Work Ouch is Paul's personal training app: a parent app (the **hub**) plus six m
 - **Later:** share specific challenges that people can post their times to. Not in v1, but the data model must not rule it out.
 
 ## 5. UAP (Ultimate Frisbee)
-- **Trains:** speed and conditioning; agility and footwork; jumping, strength and injury prevention. Paul will provide the specific content.
-- **Program shape:** presets where Paul chooses how many days a week he can train. Preset length/structure: **TBD** (Paul will provide).
+- **Settled (2026-12-20); full requirements in `docs/uap-brd.md`.** The Ultimate Athlete Project, 2017 edition ("UAP - New" in Drive) only: 13 phases in order (Preparation 3 weeks, Off-season 1-6, Pre-season 1-3, In-season 1-3, 4 weeks each), one Start, auto-advance; Paul picks 2-7 days at the start of each week; Restart (week, phase, program), Pause week, and Override (any phase, then any workout).
+- **Trains:** speed and conditioning; agility and footwork; jumping, strength and injury prevention.
 - **Where:** home gym (treadmill, dumbbells, adjustable bench, cage with barbell and pulley, open floor space).
 
 ## 6. HIIT
@@ -91,7 +91,7 @@ Work Ouch is Paul's personal training app: a parent app (the **hub**) plus six m
 - Claude-invented exercise content: all UAP, HIIT, Strength and PT exercises come from Paul.
 
 ## 10. Open questions
-- UAP program content and preset structure (Paul to provide).
+- UAP: the six open questions in `docs/uap-brd.md` §9 (built with a default).
 - HIIT: how sessions are put together (Paul to provide), plus exercise library.
 - Strength: progression rules, plus exercise library and routines (Paul to provide).
 - PT: doses for the Bees knees items the source left blank.
