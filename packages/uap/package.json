@@ -3,8 +3,13 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
-  "description": "UAP module: runs inside the Work Ouch hub and as its own app",
+  "description": "UAP module: The Ultimate Athlete Project program (2017 edition); runs inside the Work Ouch hub and as its own app",
   "main": "src/index.ts",
   "types": "src/index.ts",
-  "dependencies": { "@work-ouch/shell": "*", "@work-ouch/core": "*", "react": "^18.3.1" }
+  "dependencies": {
+    "@work-ouch/shell": "*",
+    "@work-ouch/core": "*",
+    "@work-ouch/cloud": "*",
+    "react": "^18.3.1"
+  }
 }

@@ -1,1 +1,1 @@
-export { UapHome } from './UapHome';
+export { UapHome } from './ui/UapHome';

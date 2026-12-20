@@ -10,7 +10,7 @@ packages/core       ✅ pure shared types and rules (records, completions, soft 
 packages/cloud      ✅ the only storage access: Firebase init, sign-in, personal group, completions, completion service
 packages/shell      ✅ shared React: AuthGate + useSession, useCompletions, remove-with-undo, base styles, module colors, ModuleHome starter screen
 packages/hiit       ✅ block-workout library (src/data/workouts.json, built by scripts/build-library.ts from domain/parse.ts) + block timer (domain/run.ts) + library/run/finish screens
-packages/uap        ✅ starter: UapHome
+packages/uap        ✅ program: data/phases (13 phases), domain (program, walk, library), services/completionService, ui
 packages/strength   ✅ starter: StrengthHome
 packages/challenges ✅ domain/library.ts (challenges, from Paul) + run.ts (pure timing and splits), tested; ui/ list → challenge → run (total clock, split banner) → finish/save. The attempt in progress is kept in localStorage
 packages/pt         ✅ domain/library.ts (sets, from Paul) + walk.ts (pure walkthrough state) all tested; pictures in src/pictures/{real,cartoon}/<key>.png, one switched in by src/pictures/style.ts (drawings/make.mjs makes the cartoons); ui/ sets → pick → walkthrough → log
@@ -59,3 +59,5 @@ One Firebase project. Only the hub is deployed (target `hub`, site `work-ouch-29
 - ✅ Breathing: moved in, synced, reports completions to the hub.
 - ✅ HIIT: block workouts and timer; to rebuild the library: `npx vite-node packages/hiit/scripts/build-library.ts -- <source.json>` (the build fails if a brand name is left in).
 - ✅ Breathing: six exercises (domain/exercises.ts: catalog, guided scripts, dailyBreathing budget), Tests tab, Downshift offer after HIIT/UAP (shell DownshiftOffer via ModuleHome afterLog; the hub passes onCooldown).
+- ✅ UAP: the 2017 program as data (`packages/uap/src/data/phases/*.ts`, one file per phase, typed in from the PDFs with the `x()`/`d()` builders in `domain/build.ts`); exercise library `data/library.json` from `docs/uap-brd.md` §7 via `python3 packages/uap/scripts/build-library.py docs/uap-brd.md`. Synced state: `groups/{gid}/uap/program` (where Paul is) and `groups/{gid}/uapLogs/{id}` (sets lifted). The workout in progress stays on the device (localStorage), like HIIT.
+

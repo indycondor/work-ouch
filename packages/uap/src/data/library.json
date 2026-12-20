@@ -1,0 +1,2307 @@
+[
+ {
+  "name": "1 & 1/4 RFESS",
+  "group": "lower",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0410-qx4fgX7.gif",
+   "match": "close",
+   "shows": "dumbbell single leg split squat"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=1+%26+1%2F4+RFESS+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "45 Degree Walking Bodyweight Lunge",
+  "group": "lower",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/1460-IZVHb27.gif",
+   "match": "close",
+   "shows": "walking lunge"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=45+Degree+Walking+Bodyweight+Lunge+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "45 Degree Walking DB Lunge",
+  "group": "lower",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0336-RRWFUcw.gif",
+   "match": "close",
+   "shows": "dumbbell lunge"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=45+Degree+Walking+DB+Lunge+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Accentuated Barbell RDL",
+  "group": "lower",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0085-wQ2c4XD.gif",
+   "match": "close",
+   "shows": "barbell romanian deadlift"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Accentuated+Barbell+RDL+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Accentuated DB RDL",
+  "group": "lower",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/1459-rR0LJzx.gif",
+   "match": "close",
+   "shows": "dumbbell romanian deadlift"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Accentuated+DB+RDL+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Backward DB Lunge",
+  "group": "lower",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0381-SSsBDwB.gif",
+   "match": "same",
+   "shows": "dumbbell rear lunge"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Backward+DB+Lunge+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Backward Lunge to SLDL",
+  "group": "lower",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/1757-gKozT8X.gif",
+   "match": "close",
+   "shows": "dumbbell single leg deadlift"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Backward+Lunge+to+SLDL+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Barbell Paused RFESS",
+  "group": "lower",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0099-gGNQmVt.gif",
+   "match": "close",
+   "shows": "barbell single leg split squat"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Barbell+Paused+RFESS+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Barbell RDL",
+  "group": "lower",
+  "aliases": [
+   "Barbell Romanian Deadlift"
+  ],
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0085-wQ2c4XD.gif",
+   "match": "same",
+   "shows": "barbell romanian deadlift"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Barbell+RDL+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Barbell Single Leg SLDL",
+  "group": "lower",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/1756-gEyURal.gif",
+   "match": "same",
+   "shows": "barbell single leg deadlift"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Barbell+Single+Leg+SLDL+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Bodyweight Squat",
+  "group": "lower",
+  "media": {
+   "kind": "page",
+   "url": "https://workoutlabs.com/exercise-guide/bodyweight-squats/",
+   "match": "same",
+   "shows": "workoutlabs"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Bodyweight+Squat+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Bosu Plantar Flexion Paused Hip Ups",
+  "group": "lower",
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Bosu+Plantar+Flexion+Paused+Hip+Ups+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Cable Pull Through",
+  "group": "lower",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0196-OM46QHm.gif",
+   "match": "same",
+   "shows": "cable pull through (with rope)"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Cable+Pull+Through+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Cook Hip Lift",
+  "group": "lower",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/3645-rmEukuS.gif",
+   "match": "close",
+   "shows": "single leg bridge with outstretched leg"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Cook+Hip+Lift+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "DB King Squat",
+  "group": "lower",
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=DB+King+Squat+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "DB Single Leg Deadlift (SLDL)",
+  "group": "lower",
+  "aliases": [
+   "DB Single Leg SLDL"
+  ],
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/1757-gKozT8X.gif",
+   "match": "same",
+   "shows": "dumbbell single leg deadlift"
+  },
+  "video": {
+   "url": "https://www.youtube.com/watch?v=rp6ooo6z5Us",
+   "confirmed": true
+  }
+ },
+ {
+  "name": "DB Split Squat",
+  "group": "lower",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0410-qx4fgX7.gif",
+   "match": "same",
+   "shows": "dumbbell single leg split squat"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=DB+Split+Squat+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Deadlift",
+  "group": "lower",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0032-ila4NZS.gif",
+   "match": "same",
+   "shows": "barbell deadlift"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Deadlift+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Front DB Squat with Ankle Extension",
+  "group": "lower",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0413-HsvHqgf.gif",
+   "match": "close",
+   "shows": "dumbbell squat"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Front+DB+Squat+with+Ankle+Extension+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Front foot Elevated Paused Split Squat",
+  "group": "lower",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/2368-9E25EOx.gif",
+   "match": "close",
+   "shows": "split squats"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Front+foot+Elevated+Paused+Split+Squat+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Front Squat",
+  "group": "lower",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0042-zG0zs85.gif",
+   "match": "same",
+   "shows": "barbell front squat"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Front+Squat+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Goblet Squat",
+  "group": "lower",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/1760-yn8yg1r.gif",
+   "match": "same",
+   "shows": "dumbbell goblet squat"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Goblet+Squat+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Heel Elevated Back Squat",
+  "group": "lower",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/1461-DhMl549.gif",
+   "match": "close",
+   "shows": "barbell full squat (back pov)"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Heel+Elevated+Back+Squat+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Heel Elevated Hip Lift",
+  "group": "lower",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/1409-qKBpF7I.gif",
+   "match": "close",
+   "shows": "barbell glute bridge"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Heel+Elevated+Hip+Lift+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Lateral DB Lunge",
+  "group": "lower",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/1410-py1HSzx.gif",
+   "match": "close",
+   "shows": "barbell lateral lunge"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Lateral+DB+Lunge+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Lateral Heel Touches",
+  "group": "lower",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0006-qaZVsGk.gif",
+   "match": "close",
+   "shows": "alternate heel touchers"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Lateral+Heel+Touches+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Paused Heel Elevated Back Squat",
+  "group": "lower",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/1461-DhMl549.gif",
+   "match": "close",
+   "shows": "barbell full squat (back pov)"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Paused+Heel+Elevated+Back+Squat+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Romanian Rhythm Squat",
+  "group": "lower",
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Romanian+Rhythm+Squat+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Russian Step-ups",
+  "group": "lower",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0431-aXtJhlg.gif",
+   "match": "close",
+   "shows": "dumbbell step-up"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Russian+Step-ups+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Sandbag Squat",
+  "group": "lower",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0413-HsvHqgf.gif",
+   "match": "close",
+   "shows": "dumbbell squat"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Sandbag+Squat+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Single Leg Hip Raise",
+  "group": "lower",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/3645-rmEukuS.gif",
+   "match": "same",
+   "shows": "single leg bridge with outstretched leg"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Single+Leg+Hip+Raise+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Single Leg Stability Ball Table Tops",
+  "group": "lower",
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Single+Leg+Stability+Ball+Table+Tops+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Squat",
+  "group": "lower",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/1461-DhMl549.gif",
+   "match": "same",
+   "shows": "barbell full squat (back pov)"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Squat+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Stability Ball Hip Ext. with Lying Leg Curl",
+  "group": "lower",
+  "aliases": [
+   "Stability Ball Hip Extensions/Lying Curl"
+  ],
+  "media": {
+   "kind": "page",
+   "url": "https://workoutlabs.com/exercise-guide/swiss-ball-leg-curl-hip-raise/",
+   "match": "same",
+   "shows": "workoutlabs"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Stability+Ball+Hip+Ext.+with+Lying+Leg+Curl+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Stability Ball Hip Raise to Bridge",
+  "group": "lower",
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Stability+Ball+Hip+Raise+to+Bridge+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Standing Calf Raises",
+  "group": "lower",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/1373-bJYHBIN.gif",
+   "match": "same",
+   "shows": "bodyweight standing calf raise"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Standing+Calf+Raises+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Standing Hip Flexion",
+  "group": "lower",
+  "media": {
+   "kind": "page",
+   "url": "https://planfit.ai/en/exercise/hip-flexion",
+   "match": "same",
+   "shows": "planfit (looping video)"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Standing+Hip+Flexion+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Supine Band Hip Flexion",
+  "group": "lower",
+  "media": {
+   "kind": "page",
+   "url": "https://planfit.ai/en/exercise/cable-hip-flexion",
+   "match": "close",
+   "shows": "planfit (looping video, standing cable)"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Supine+Band+Hip+Flexion+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Walking Lunges",
+  "group": "lower",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/1460-IZVHb27.gif",
+   "match": "same",
+   "shows": "walking lunge"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Walking+Lunges+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Walking Side Lunges",
+  "group": "lower",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/1410-py1HSzx.gif",
+   "match": "close",
+   "shows": "barbell lateral lunge"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Walking+Side+Lunges+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Wall Overhead ISO Squat",
+  "group": "lower",
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Wall+Overhead+ISO+Squat+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Weighted Hip Thrusts",
+  "group": "lower",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/1409-qKBpF7I.gif",
+   "match": "close",
+   "shows": "barbell glute bridge"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Weighted+Hip+Thrusts+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "1 & 1/4 Inverse Row",
+  "group": "upper",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0499-bZGHsAZ.gif",
+   "match": "close",
+   "shows": "inverted row"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=1+%26+1%2F4+Inverse+Row+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "1 & 1/4 Semi-supinated grip Chin-up",
+  "group": "upper",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0651-0V2YQjW.gif",
+   "match": "close",
+   "shows": "pull up (neutral grip)"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=1+%26+1%2F4+Semi-supinated+grip+Chin-up+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "1 & 1/4 Supine Grip Inverse Rows",
+  "group": "upper",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/2300-VPPtusI.gif",
+   "match": "close",
+   "shows": "inverted row bent knees"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=1+%26+1%2F4+Supine+Grip+Inverse+Rows+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "1 & 1/4 Supine grip Seated Row",
+  "group": "upper",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0861-fUBheHs.gif",
+   "match": "close",
+   "shows": "cable seated row"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=1+%26+1%2F4+Supine+grip+Seated+Row+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "1-Arm Semi-sup' Grip Incline DB Bench",
+  "group": "upper",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/1619-LL1UiTX.gif",
+   "match": "close",
+   "shows": "dumbbell incline one arm hammer press"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=1-Arm+Semi-sup%27+Grip+Incline+DB+Bench+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "1/2 Cubans",
+  "group": "upper",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0299-QfAKy1G.gif",
+   "match": "close",
+   "shows": "dumbbell cuban press"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=1%2F2+Cubans+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "1/2 Typewriter Chin-up",
+  "group": "upper",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0720-isAAZWA.gif",
+   "match": "close",
+   "shows": "side-to-side chin"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=1%2F2+Typewriter+Chin-up+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Alternating Iso Hold DB Bench",
+  "group": "upper",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0289-SpYC0Kp.gif",
+   "match": "close",
+   "shows": "dumbbell bench press"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Alternating+Iso+Hold+DB+Bench+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Band Internal Rotations",
+  "group": "upper",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0216-YPoVrBi.gif",
+   "match": "close",
+   "shows": "cable seated shoulder internal rotation"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Band+Internal+Rotations+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Barbell Bench Press",
+  "group": "upper",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0025-EIeI8Vf.gif",
+   "match": "same",
+   "shows": "barbell bench press"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Barbell+Bench+Press+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Bench Dip",
+  "group": "upper",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0129-RrLske5.gif",
+   "match": "same",
+   "shows": "bench dip (knees bent)"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Bench+Dip+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Bow and Arrow",
+  "group": "upper",
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Bow+and+Arrow+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Cuban to Press",
+  "group": "upper",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0299-QfAKy1G.gif",
+   "match": "same",
+   "shows": "dumbbell cuban press"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Cuban+to+Press+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Curl to Press",
+  "group": "upper",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/3547-OeL23VY.gif",
+   "match": "close",
+   "shows": "dumbbell seated biceps curl to shoulder press"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Curl+to+Press+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "DB California Press",
+  "group": "upper",
+  "aliases": [
+   "Cali Press"
+  ],
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=DB+California+Press+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "DB Row",
+  "group": "upper",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0293-BJ0Hz5L.gif",
+   "match": "same",
+   "shows": "dumbbell bent over row"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=DB+Row+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Feet Elevated Push-Ups",
+  "group": "upper",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0279-i5cEhka.gif",
+   "match": "same",
+   "shows": "decline push-up"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Feet+Elevated+Push-Ups+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Flat Barbell Bench",
+  "group": "upper",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0025-EIeI8Vf.gif",
+   "match": "same",
+   "shows": "barbell bench press"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Flat+Barbell+Bench+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Flat DB Bench with Iso Hold",
+  "group": "upper",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0289-SpYC0Kp.gif",
+   "match": "close",
+   "shows": "dumbbell bench press"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Flat+DB+Bench+with+Iso+Hold+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Incline Barbell Bench Press",
+  "group": "upper",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0047-3TZduzM.gif",
+   "match": "same",
+   "shows": "barbell incline bench press"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Incline+Barbell+Bench+Press+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Incline Y to T Raise",
+  "group": "upper",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/3541-PbzNu7c.gif",
+   "match": "close",
+   "shows": "dumbbell incline y-raise"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Incline+Y+to+T+Raise+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Low Incline Prone Paused DB Row",
+  "group": "upper",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0327-7vG5o25.gif",
+   "match": "close",
+   "shows": "dumbbell incline row"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Low+Incline+Prone+Paused+DB+Row+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Lying Medicine ball Toss",
+  "group": "upper",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/1750-Al3tP0D.gif",
+   "match": "same",
+   "shows": "medicine ball supine chest throw"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Lying+Medicine+ball+Toss+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Omni Seated Low Cable Row",
+  "group": "upper",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0180-hvV79Si.gif",
+   "match": "close",
+   "shows": "cable low seated row"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Omni+Seated+Low+Cable+Row+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Paused DB Row",
+  "group": "upper",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0293-BJ0Hz5L.gif",
+   "match": "close",
+   "shows": "dumbbell bent over row"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Paused+DB+Row+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Paused High-Incline Semi-Sup'd DB Press",
+  "group": "upper",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0321-PG1kcIb.gif",
+   "match": "close",
+   "shows": "dumbbell incline hammer press"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Paused+High-Incline+Semi-Sup%27d+DB+Press+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Paused Incline DB Bench Press",
+  "group": "upper",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0314-ns0SIbU.gif",
+   "match": "close",
+   "shows": "dumbbell incline bench press"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Paused+Incline+DB+Bench+Press+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Plate Drop",
+  "group": "upper",
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Plate+Drop+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Prone Flat Elbow Out DB Row",
+  "group": "upper",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/1328-XUUD0Fs.gif",
+   "match": "close",
+   "shows": "dumbbell lying rear delt row"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Prone+Flat+Elbow+Out+DB+Row+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Prone Grip Inverse Row",
+  "group": "upper",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0499-bZGHsAZ.gif",
+   "match": "same",
+   "shows": "inverted row"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Prone+Grip+Inverse+Row+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Prone Incline Row/Iso DB Row",
+  "group": "upper",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0327-7vG5o25.gif",
+   "match": "close",
+   "shows": "dumbbell incline row"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Prone+Incline+Row%2FIso+DB+Row+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Prone Inertia Flat Elbow Out Row",
+  "group": "upper",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/1328-XUUD0Fs.gif",
+   "match": "close",
+   "shows": "dumbbell lying rear delt row"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Prone+Inertia+Flat+Elbow+Out+Row+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Pullover",
+  "group": "upper",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0375-9XjtHvS.gif",
+   "match": "same",
+   "shows": "dumbbell pullover"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Pullover+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Push Press",
+  "group": "upper",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/1700-FS63wTN.gif",
+   "match": "close",
+   "shows": "dumbbell push press"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Push+Press+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Rotational Push-up",
+  "group": "upper",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0664-KhHJ338.gif",
+   "match": "same",
+   "shows": "push-up to side plank"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Rotational+Push-up+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "RRR Press",
+  "group": "upper",
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=RRR+Press+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Semi-supinated grip Chin-up",
+  "group": "upper",
+  "aliases": [
+   "Semi Supinated Chin Up"
+  ],
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0651-0V2YQjW.gif",
+   "match": "same",
+   "shows": "pull up (neutral grip)"
+  },
+  "video": {
+   "url": "https://www.youtube.com/watch?v=ZB3GmD4-1hE",
+   "confirmed": true
+  }
+ },
+ {
+  "name": "Side Plank Row",
+  "group": "upper",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/3664-X6ytgYZ.gif",
+   "match": "close",
+   "shows": "dumbbell side plank with rear fly"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Side+Plank+Row+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Single Arm DB Bench Press",
+  "group": "upper",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0289-SpYC0Kp.gif",
+   "match": "close",
+   "shows": "dumbbell bench press"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Single+Arm+DB+Bench+Press+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Single Arm Standing Cable Row",
+  "group": "upper",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0234-4f8RXP8.gif",
+   "match": "close",
+   "shows": "cable standing row (v-bar)"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Single+Arm+Standing+Cable+Row+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Speed / Clap Push-ups",
+  "group": "upper",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/1273-wigSg76.gif",
+   "match": "same",
+   "shows": "clap push up"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Speed+%2F+Clap+Push-ups+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Split Squat to Cable Row",
+  "group": "upper",
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Split+Squat+to+Cable+Row+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Stability Ball Incline DB Fly",
+  "group": "upper",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/1278-HYe1ZqR.gif",
+   "match": "same",
+   "shows": "dumbbell incline fly on exercise ball"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Stability+Ball+Incline+DB+Fly+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Supine Grip Chin-up",
+  "group": "upper",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/1326-T2mxWqc.gif",
+   "match": "same",
+   "shows": "chin-up"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Supine+Grip+Chin-up+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "W Raise",
+  "group": "upper",
+  "media": {
+   "kind": "page",
+   "url": "https://planfit.ai/en/exercise/incline-dumbbell-prone-w-raise",
+   "match": "same",
+   "shows": "planfit (looping video)"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=W+Raise+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Wide Grip Chin-up",
+  "group": "upper",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/1429-Qqi7bko.gif",
+   "match": "close",
+   "shows": "wide grip pull-up"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Wide+Grip+Chin-up+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "1 & 1/4 Wood Chop",
+  "group": "core",
+  "media": {
+   "kind": "page",
+   "url": "https://planfit.ai/en/exercise/cable-woodchopper",
+   "match": "close",
+   "shows": "planfit (looping video)"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=1+%26+1%2F4+Wood+Chop+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Alt Leg Stability Ball Pull In",
+  "group": "core",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0650-UQr48Oi.gif",
+   "match": "close",
+   "shows": "pull-in (on stability ball)"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Alt+Leg+Stability+Ball+Pull+In+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Barbell to Body Weight Crunch",
+  "group": "core",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0832-s8nrDXF.gif",
+   "match": "close",
+   "shows": "weighted crunch"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Barbell+to+Body+Weight+Crunch+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Crunch and Reach",
+  "group": "core",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0267-kjJ3VoQ.gif",
+   "match": "close",
+   "shows": "crunch (hands overhead)"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Crunch+and+Reach+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Deadbug",
+  "group": "core",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0276-iny3m5y.gif",
+   "match": "same",
+   "shows": "dead bug"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Deadbug+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Deadbug Leg-only",
+  "group": "core",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0276-iny3m5y.gif",
+   "match": "close",
+   "shows": "dead bug"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Deadbug+Leg-only+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Diagonal Plate Raise",
+  "group": "core",
+  "media": {
+   "kind": "page",
+   "url": "https://planfit.ai/en/exercise/plate-front-raise",
+   "match": "close",
+   "shows": "planfit (looping video, straight not diagonal)"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Diagonal+Plate+Raise+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Flat Lateral Flexion",
+  "group": "core",
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Flat+Lateral+Flexion+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Inchworm",
+  "group": "core",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/1471-ZgsNQ6d.gif",
+   "match": "same",
+   "shows": "inchworm"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Inchworm+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Kneeling Ovehead Pallov Press",
+  "group": "core",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/1015-G7PXMlT.gif",
+   "match": "close",
+   "shows": "band vertical pallof press"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Kneeling+Ovehead+Pallov+Press+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Kneeling Reverse Half Chop",
+  "group": "core",
+  "media": {
+   "kind": "page",
+   "url": "https://workoutlabs.com/exercise-guide/upward-cable-wood-chops/",
+   "match": "close",
+   "shows": "workoutlabs (standing, not kneeling)"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Kneeling+Reverse+Half+Chop+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Leg Lowering",
+  "group": "core",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0620-WhuFnR7.gif",
+   "match": "close",
+   "shows": "lying leg raise flat bench"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Leg+Lowering+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Low Cable Chop",
+  "group": "core",
+  "media": {
+   "kind": "page",
+   "url": "https://workoutlabs.com/exercise-guide/upward-cable-wood-chops/",
+   "match": "same",
+   "shows": "workoutlabs"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Low+Cable+Chop+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Oblique Bridge",
+  "group": "core",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0705-RKjH6Lt.gif",
+   "match": "close",
+   "shows": "side bridge v. 2"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Oblique+Bridge+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "One Arm Carry",
+  "group": "core",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/2133-qPEzJjA.gif",
+   "match": "close",
+   "shows": "farmers walk"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=One+Arm+Carry+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "One Arm One Leg Row",
+  "group": "core",
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=One+Arm+One+Leg+Row+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Overhead Medicine Ball Carry",
+  "group": "core",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/3548-mWBtgmb.gif",
+   "match": "close",
+   "shows": "dumbbell single arm overhead carry"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Overhead+Medicine+Ball+Carry+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Pallof Press and Hold",
+  "group": "core",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0979-9pa4H5m.gif",
+   "match": "same",
+   "shows": "band horizontal pallof press"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Pallof+Press+and+Hold+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Paused Rotation Plank",
+  "group": "core",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0464-CosupLu.gif",
+   "match": "close",
+   "shows": "front plank with twist"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Paused+Rotation+Plank+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Plank",
+  "group": "core",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/2135-VBAWRPG.gif",
+   "match": "close",
+   "shows": "weighted front plank"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Plank+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Plank Row",
+  "group": "core",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/3239-h1ezqSu.gif",
+   "match": "close",
+   "shows": "kneeling plank tap shoulder (male)"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Plank+Row+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Plank Step-up",
+  "group": "core",
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Plank+Step-up+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Plank Walk",
+  "group": "core",
+  "media": {
+   "kind": "page",
+   "url": "https://workoutlabs.com/exercise-guide/plank-to-push-up-pushups-walking-plank/",
+   "match": "close",
+   "shows": "workoutlabs"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Plank+Walk+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Pre-stretch Crunch",
+  "group": "core",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0271-MCUhf1F.gif",
+   "match": "close",
+   "shows": "crunch (on stability ball)"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Pre-stretch+Crunch+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Prone Quadruped Bent Leg Lift",
+  "group": "core",
+  "media": {
+   "kind": "page",
+   "url": "https://workoutlabs.com/exercise-guide/bird-dogs/",
+   "match": "close",
+   "shows": "workoutlabs"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Prone+Quadruped+Bent+Leg+Lift+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Prone Same-Side Quadrupled Stability",
+  "group": "core",
+  "media": {
+   "kind": "page",
+   "url": "https://workoutlabs.com/exercise-guide/bird-dogs/",
+   "match": "close",
+   "shows": "workoutlabs (opposite arm/leg)"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Prone+Same-Side+Quadrupled+Stability+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Reverse Crunch",
+  "group": "core",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0872-nCU1Ekp.gif",
+   "match": "same",
+   "shows": "reverse crunch"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Reverse+Crunch+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Rowboat",
+  "group": "core",
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Rowboat+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Side Medicine Ball Toss",
+  "group": "core",
+  "media": {
+   "kind": "page",
+   "url": "https://workoutlabs.com/exercise-guide/side-lateral-medicine-ball-throw-slam/",
+   "match": "close",
+   "shows": "workoutlabs"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Side+Medicine+Ball+Toss+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Side plank",
+  "group": "core",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/3544-5VXmnV5.gif",
+   "match": "close",
+   "shows": "bodyweight incline side plank"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Side+plank+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Side Plank with Hip Abduction",
+  "group": "core",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/1774-WL4EmxJ.gif",
+   "match": "same",
+   "shows": "side bridge hip abduction"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Side+Plank+with+Hip+Abduction+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Side Plank with Leg Raise",
+  "group": "core",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/1774-WL4EmxJ.gif",
+   "match": "close",
+   "shows": "side bridge hip abduction"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Side+Plank+with+Leg+Raise+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Single Leg Bosu Hip Extension",
+  "group": "core",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/3645-rmEukuS.gif",
+   "match": "close",
+   "shows": "single leg bridge with outstretched leg"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Single+Leg+Bosu+Hip+Extension+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Stability Ball DB Paused Russian Twist",
+  "group": "core",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0211-d9Xaxq6.gif",
+   "match": "close",
+   "shows": "cable russian twists (on stability ball)"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Stability+Ball+DB+Paused+Russian+Twist+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Stability Ball Pike",
+  "group": "core",
+  "media": {
+   "kind": "page",
+   "url": "https://planfit.ai/en/exercise/stability-ball-pike",
+   "match": "same",
+   "shows": "planfit (looping video)"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Stability+Ball+Pike+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Stability ball pull-in",
+  "group": "core",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0650-UQr48Oi.gif",
+   "match": "same",
+   "shows": "pull-in (on stability ball)"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Stability+ball+pull-in+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Stir the pot",
+  "group": "core",
+  "media": {
+   "kind": "page",
+   "url": "https://fitbod.me/exercises/stir-the-pot",
+   "match": "same",
+   "shows": "fitbod (video)"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Stir+the+pot+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Up and Down Bosu Plank",
+  "group": "core",
+  "media": {
+   "kind": "page",
+   "url": "https://workoutlabs.com/exercise-guide/bosu-ball-plank-to-push-up-walking-plank-up-downs/",
+   "match": "same",
+   "shows": "workoutlabs"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Up+and+Down+Bosu+Plank+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "V-ups",
+  "group": "core",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0969-ztAa1RK.gif",
+   "match": "close",
+   "shows": "band alternating v-up"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=V-ups+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "1 Leg Medicine Ball Toss",
+  "group": "plyometric",
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=1+Leg+Medicine+Ball+Toss+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "3 step approach jump",
+  "group": "plyometric",
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=3+step+approach+jump+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Backward Medicine Ball Toss",
+  "group": "plyometric",
+  "media": {
+   "kind": "page",
+   "url": "https://fitnessprogramer.com/exercise/backward-medicine-ball-throw/",
+   "match": "same",
+   "shows": "fitnessprogramer GIF"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Backward+Medicine+Ball+Toss+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Box jumps",
+  "group": "plyometric",
+  "media": {
+   "kind": "page",
+   "url": "https://workoutlabs.com/exercise-guide/bench-hops-box-jumps/",
+   "match": "same",
+   "shows": "workoutlabs"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=box+jumps+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "DB High Pull to Press",
+  "group": "plyometric",
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=DB+High+Pull+to+Press+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Forward Frog Jumps",
+  "group": "plyometric",
+  "aliases": [
+   "Frog Jumps"
+  ],
+  "media": {
+   "kind": "page",
+   "url": "https://workoutlabs.com/exercise-guide/frog-jumps/",
+   "match": "close",
+   "shows": "workoutlabs"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Forward+Frog+Jumps+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "High Pull from Hang",
+  "group": "plyometric",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0548-8ARQ9Hw.gif",
+   "match": "close",
+   "shows": "kettlebell sumo high pull"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=High+Pull+from+Hang+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "High Pull from the Floor",
+  "group": "plyometric",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0548-8ARQ9Hw.gif",
+   "match": "close",
+   "shows": "kettlebell sumo high pull"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=High+Pull+from+the+Floor+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Lateral Bound and Stick",
+  "group": "plyometric",
+  "media": {
+   "kind": "page",
+   "url": "https://workoutlabs.com/exercise-guide/skaters/",
+   "match": "close",
+   "shows": "workoutlabs (skaters, no hold)"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Lateral+Bound+and+Stick+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Low Squat Jumps",
+  "group": "plyometric",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0514-LIlE5Tn.gif",
+   "match": "close",
+   "shows": "jump squat"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Low+Squat+Jumps+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Low Squat to Scissor Jumps",
+  "group": "plyometric",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/3219-Eh2v5Iu.gif",
+   "match": "close",
+   "shows": "scissor jumps (male)"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Low+Squat+to+Scissor+Jumps+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Penta Jump",
+  "group": "plyometric",
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Penta+Jump+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Power Skips for Distance",
+  "group": "plyometric",
+  "media": {
+   "kind": "page",
+   "url": "https://workoutlabs.com/exercise-guide/power-skips/",
+   "match": "same",
+   "shows": "workoutlabs"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Power+Skips+for+Distance+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Power Snatch from Floor",
+  "group": "plyometric",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0776-dG5Smob.gif",
+   "match": "close",
+   "shows": "snatch pull"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Power+Snatch+from+Floor+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Reactive Squat",
+  "group": "plyometric",
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Reactive+Squat+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Rotational Scoop Toss",
+  "group": "plyometric",
+  "media": {
+   "kind": "page",
+   "url": "https://fitnessprogramer.com/exercise/medicine-ball-rotational-throw/",
+   "match": "close",
+   "shows": "fitnessprogramer GIF"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Rotational+Scoop+Toss+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Scissor Jumps",
+  "group": "plyometric",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/3219-Eh2v5Iu.gif",
+   "match": "same",
+   "shows": "scissor jumps (male)"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Scissor+Jumps+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Single Arm DB High Pull",
+  "group": "plyometric",
+  "media": {
+   "kind": "page",
+   "url": "https://planfit.ai/en/exercise/one-arm-dumbbell-snatch",
+   "match": "close",
+   "shows": "planfit (snatch, goes overhead)"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Single+Arm+DB+High+Pull+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Single Leg Bench Hops",
+  "group": "plyometric",
+  "media": {
+   "kind": "page",
+   "url": "https://fitnessprogramer.com/exercise/single-leg-box-jump/",
+   "match": "close",
+   "shows": "fitnessprogramer GIF"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Single+Leg+Bench+Hops+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Snatch Grip Jumps",
+  "group": "plyometric",
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Snatch+Grip+Jumps+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Snatch Progression",
+  "group": "plyometric",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0776-dG5Smob.gif",
+   "match": "close",
+   "shows": "snatch pull"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Snatch+Progression+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Split Squat Jump for Height",
+  "group": "plyometric",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/3582-PM1PZjg.gif",
+   "match": "close",
+   "shows": "lunge with jump"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Split+Squat+Jump+for+Height+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Squat Jumps",
+  "group": "plyometric",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/0514-LIlE5Tn.gif",
+   "match": "same",
+   "shows": "jump squat"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Squat+Jumps+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Squat to Press",
+  "group": "plyometric",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/3305-f7Y9eDZ.gif",
+   "match": "close",
+   "shows": "barbell thruster"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Squat+to+Press+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Triple Jump",
+  "group": "plyometric",
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Triple+Jump+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Tuck Jump",
+  "group": "plyometric",
+  "media": {
+   "kind": "gif",
+   "url": "https://workoutlabs.com/train/wp-content/uploads/2023/05/Tuck_Jumps-1_anim-c.gif",
+   "match": "same",
+   "shows": "workoutlabs GIF"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Tuck+Jump+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "5-10-5 lateral drill",
+  "group": "saq",
+  "aliases": [
+   "5-10-5 Drill"
+  ],
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=5-10-5+lateral+drill+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Agility waltz",
+  "group": "saq",
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=agility+waltz+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Backward run",
+  "group": "saq",
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Backward+run+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Backward skip",
+  "group": "saq",
+  "media": {
+   "kind": "page",
+   "url": "https://fitnessprogramer.com/exercise/high-knee-skips/",
+   "match": "close",
+   "shows": "fitnessprogramer GIF (forward skip)"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Backward+skip+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Countermovement Lateral Hops",
+  "group": "saq",
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Countermovement+Lateral+Hops+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Figure eight sprints",
+  "group": "saq",
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=figure+eight+sprints+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Galloping",
+  "group": "saq",
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=galloping+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Heiden hops",
+  "group": "saq",
+  "media": {
+   "kind": "gif",
+   "url": "https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/videos/3361-zfNHMN9.gif",
+   "match": "close",
+   "shows": "skater hops"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=heiden+hops+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Jab step agility",
+  "group": "saq",
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=jab+step+agility+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Jab step agility to cut",
+  "group": "saq",
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=jab+step+agility+to+cut+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Kill Drill",
+  "group": "saq",
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Kill+Drill+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Lateral bound and return",
+  "group": "saq",
+  "media": {
+   "kind": "page",
+   "url": "https://workoutlabs.com/exercise-guide/skaters/",
+   "match": "close",
+   "shows": "workoutlabs (skaters)"
+  },
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=lateral+bound+and+return+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Lateral skips",
+  "group": "saq",
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=lateral+skips+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Lateral starts to sprint",
+  "group": "saq",
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=lateral+starts+to+sprint+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Lean/fall/run",
+  "group": "saq",
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=lean%2Ffall%2Frun+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Low intensity shuffles",
+  "group": "saq",
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Low+intensity+shuffles+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Low run to sprint",
+  "group": "saq",
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=low+run+to+sprint+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Marking and pivoting",
+  "group": "saq",
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Marking+and+pivoting+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Pull and sprint 70 yards",
+  "group": "saq",
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=pull+and+sprint+70+yards+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Scissor and sprint 15",
+  "group": "saq",
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=scissor+and+sprint+15+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Scissor and sprint 20",
+  "group": "saq",
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=scissor+and+sprint+20+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Scissor jump and sprint landing forward",
+  "group": "saq",
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=scissor+jump+and+sprint+landing+forward+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Shuffle to Sprint",
+  "group": "saq",
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Shuffle+to+Sprint+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Shuffle to sprint 15 yards",
+  "group": "saq",
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=shuffle+to+sprint+15+yards+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Shuffle to sprint 20 yards",
+  "group": "saq",
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=shuffle+to+sprint+20+yards+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Shuffle to sprint 25 yards",
+  "group": "saq",
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=shuffle+to+sprint+25+yards+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Single Leg Bench Pushoffs",
+  "group": "saq",
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Single+Leg+Bench+Pushoffs+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Single leg lateral line hops",
+  "group": "saq",
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=single+leg+lateral+line+hops+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Three Point Start",
+  "group": "saq",
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=Three+Point+Start+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Waltz agility to cut",
+  "group": "saq",
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=waltz+agility+to+cut+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Wide fast foot",
+  "group": "saq",
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=wide+fast+foot+exercise",
+   "confirmed": false
+  }
+ },
+ {
+  "name": "Zig zag sprints",
+  "group": "saq",
+  "video": {
+   "url": "https://www.youtube.com/results?search_query=zig+zag+sprints+exercise",
+   "confirmed": false
+  }
+ }
+]
