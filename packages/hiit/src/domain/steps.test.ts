@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import type { Block, Workout } from './parse';
 import { advanceParts, blockGuide, partNow, readSteps } from './steps';
 import { nextPart, settle, startRun, next } from './run';
-import { LIBRARY } from './library';
+import { LIBRARY, fillLengths } from './library';
 import { FIXES } from '../data/fixes';
 
 const tread = (seconds: number | null, ...lines: string[]): Block => ({ name: 'Block 1', station: 'tread', seconds, lines });
@@ -50,6 +50,15 @@ describe('reading a tread block into parts', () => {
   it('puts an even walk recovery between back-to-back all outs (Paul\'s rule)', () => {
     expect(sizes(tread(240, '1m push, 3x 30s all out'))).toEqual(['push 60', 'allout 30', 'walk 45', 'allout 30', 'walk 45', 'allout 30']);
     expect(blockGuide(tread(241, '1m push, 3x 30s all out'))).toBeNull();
+  });
+
+  it('a tread block with no length takes the total of its timed parts, under 30 min', () => {
+    const w = (lines: string[]) => fillLengths([{ id: 'x', kind: 'tread', day: '01-01', tags: [], partial: false,
+      blocks: [tread(null, ...lines)] }])[0].blocks[0];
+    expect(w(['3x (2m push / 1m base) + 2m push']).seconds).toBe(660);
+    expect(blockGuide(w(['3x (2m push / 1m base) + 2m push']))).not.toBeNull();
+    expect(w(['10x (2m push / 1m base)']).seconds).toBeNull(); // 30 min: too long
+    expect(w(['0.2 mi push / 0.1 mi base']).seconds).toBeNull();
   });
 
   it("every one of Paul's block fixes still matches its block and reads exactly", () => {

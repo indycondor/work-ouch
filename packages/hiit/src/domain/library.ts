@@ -2,6 +2,7 @@
 import data from '../data/workouts.json';
 import { FIXES, type BlockFix } from '../data/fixes';
 import { KIND_LABEL, workoutSeconds, type Kind, type Workout } from './parse';
+import { readSteps } from './steps';
 
 /** Paul's block corrections, applied where the block still reads as it did. */
 export function applyFixes(lib: Workout[], fixes: BlockFix[] = FIXES): Workout[] {
@@ -18,7 +19,28 @@ export function applyFixes(lib: Workout[], fixes: BlockFix[] = FIXES): Workout[]
   });
 }
 
-export const LIBRARY = applyFixes(data as Workout[]);
+/**
+ * Paul (2026-12-20): a tread block with no length whose parts are all timed takes their total as
+ * its length, as long as that's under 30 minutes.
+ */
+export function fillLengths(lib: Workout[]): Workout[] {
+  return lib.map((w) => {
+    let changed = false;
+    const blocks = w.blocks.map((b) => {
+      if (b.station !== 'tread' || b.seconds !== null) return b;
+      const r = readSteps(b.lines.filter((l) => !/^each$/i.test(l.trim())).join(' + '));
+      const steps = r?.phrases.flat();
+      if (!r || r.repeat || !steps!.every((s) => s.seconds !== null)) return b;
+      const total = steps!.reduce((t, s) => t + s.seconds!, 0);
+      if (total <= 0 || total >= 30 * 60) return b;
+      changed = true;
+      return { ...b, seconds: total };
+    });
+    return changed ? { ...w, blocks } : w;
+  });
+}
+
+export const LIBRARY = fillLengths(applyFixes(data as Workout[]));
 export const KINDS: Kind[] = ['tread-floor', 'tread', 'strength'];
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
