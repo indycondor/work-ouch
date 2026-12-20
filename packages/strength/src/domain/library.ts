@@ -2,6 +2,7 @@
 // src/data/library.json is built from the doc by scripts/build-library.mjs; cues and GIFs from data/extras.ts.
 import data from '../data/library.json';
 import { CUES, GIF_BASE, GIFS } from '../data/extras';
+import birdDog from '../drawings/bird-dog.svg?url';
 
 export type Focus = 'upper' | 'lower' | 'core' | 'full';
 export type Length = 'short' | 'long' | 'xl';
@@ -53,9 +54,13 @@ export function cueFor(id: string): string {
   return CUES[id] ?? '';
 }
 
-export interface Gif { url: string; match: 'same' | 'close'; shows: string }
+export interface Gif { url: string; match: 'same' | 'close' | 'drawing'; shows: string }
+
+/** Our own animated drawings, built into the app (work offline), for exercises with no GIF. */
+const DRAWINGS: Record<string, string> = { 'C-BRACE-06': birdDog };
 
 export function gifFor(id: string): Gif | undefined {
+  if (DRAWINGS[id]) return { url: DRAWINGS[id], match: 'drawing', shows: 'our own drawing' };
   const g = GIFS[id];
   return g ? { url: GIF_BASE + g[0], match: g[1], shows: g[2] } : undefined;
 }

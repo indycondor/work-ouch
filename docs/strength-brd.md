@@ -125,7 +125,7 @@ Built in `packages/strength` from this BRD, the approved mockup and `strength-ex
 - **Q4 Shuffle:** yes, on the layout screen.
 - **Q5 weights per set:** not in v1; the current max is shown and editable instead.
 - **Q6 Swap:** yes; offers another exercise from the same group at the chosen level and place, not already in the workout.
-- **Q7 GIFs:** loaded online in a full-screen view (not built into the app). 104 of 105 exercises have one (same exercise or a close match, labeled; Paul OK'd close matches, 2026-12-20); Bird dog shows "No animation yet".
+- **Q7 GIFs:** loaded online in a full-screen view (not built into the app). 104 of 105 exercises have one (same exercise or a close match, labeled; Paul OK'd close matches, 2026-12-20); Bird dog uses our own animated drawing (`packages/strength/src/drawings/bird-dog.svg`, built in, works offline; Paul, 2026-12-20).
 - **Q8 ending early:** saves if any set or block is done; the calendar title says e.g. "(3 of 5 blocks)".
 - **Q9 rest timer:** yes, starts on Complete set, beeps at the end, never blocks.
 - **Q12 levels:** Medium and Heavy mix in easier exercises (exercises at the chosen level come up twice as often); Heavy opens block 1 with the barbell lift (Smith machine at the gym), 4 × 5-6, rest 2-3 min.

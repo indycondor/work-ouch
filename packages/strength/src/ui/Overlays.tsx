@@ -31,8 +31,8 @@ export function GifOverlay({ exerciseId, onClose }: { exerciseId: string; onClos
       <h2>{nameOf(exerciseId)}</h2>
       <div className="st-gif-frame">
         {!gif && <p>No animation yet</p>}
-        {gif && (!online || failed) && <p>The animation needs a connection.</p>}
-        {gif && online && !failed && <img src={gif.url} alt={`Animation: ${gif.shows}`} onError={() => setFailed(true)} />}
+        {gif && gif.match !== 'drawing' && (!online || failed) && <p>The animation needs a connection.</p>}
+        {gif && (gif.match === 'drawing' || (online && !failed)) && <img src={gif.url} alt={gif.match === 'drawing' ? `Animation: ${nameOf(exerciseId)}` : `Animation: ${gif.shows}`} onError={() => setFailed(true)} />}
       </div>
       {gif?.match === 'close' && <p className="st-gif-note">Close match: shows {gif.shows}.</p>}
       <button className="st-gif-close" onClick={onClose}>Close</button>
