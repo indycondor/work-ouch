@@ -33,6 +33,10 @@ export const FIXES: BlockFix[] = [
     lines: ['3.5m TFD + 1m push + 1m push-all out + 1m all out'], seconds: 390 },
   { id: 'tread-floor-10-12', block: 0, was: ['1m push, 90s base, 1m all out'],
     lines: ['1m push, 90s base, 1m all out, 1m walk recovery, 1m push, 1m all out'] },
+  ...[0, 2, 4].map((block) => ({
+    id: 'tread-01-02', block, was: ['3 rounds of 30s each base / push / push-all out / all out + 1m walk recovery'],
+    lines: ['3x (30s each base / push / push-all out / all out + 1m walk recovery)'], seconds: 480,
+  })),
   { id: 'tread-02-23', block: 0, was: ['1m push / 1:30 base'],
     lines: ['4x (1m push / 1:30 base) + 30s all out'] },
   { id: 'tread-06-11', block: 1, was: ['3.5m push / 30s base'],
