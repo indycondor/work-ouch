@@ -5,7 +5,7 @@ Personal training app for Paul: a parent app (**Work Ouch**) that plans the week
 | Module | Name | Status |
 |---|---|---|
 | Breathing (IMST) | **Breathing** | The original `indycondor/trainer` app (dashboard, guided session, PImax, devices, weekly plan), moved into `packages/breathing` and synced; plus EMST, warm-up, Downshift, box breathing and a breath-hold test (BRD §8: 5-7 min a day; Downshift only after HIIT/UAP, never OTF) |
-| High-intensity intervals | **HIIT** | Not started; large exercise library |
+| High-intensity intervals | **HIIT** | Library of block workouts (Tread + Floor, Tread, Strength) from Paul's file, no brand names, run with a block timer; logs as HIIT (BRD §6) |
 | Ultimate Frisbee | **UAP** | Not started |
 | Strength training | **Strength** | Not started |
 | Physical therapy | **PT** | Bees knees and Knees over toes sets with guided walkthrough and drawings |

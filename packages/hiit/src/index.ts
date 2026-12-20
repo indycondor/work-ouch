@@ -1,1 +1,1 @@
-export { HiitHome } from './HiitHome';
+export { HiitHome } from './ui/HiitHome';

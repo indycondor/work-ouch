@@ -9,7 +9,7 @@ Every module is written once, as a package, and shown in two places: inside the 
 packages/core       ✅ pure shared types and rules (records, completions, soft delete, local day)
 packages/cloud      ✅ the only storage access: Firebase init, sign-in, personal group, completions, completion service
 packages/shell      ✅ shared React: AuthGate + useSession, useCompletions, remove-with-undo, base styles, module colors, ModuleHome starter screen
-packages/hiit       ✅ starter: HiitHome (ModuleHome + log a workout + history)
+packages/hiit       ✅ block-workout library (src/data/workouts.json, built by scripts/build-library.ts from domain/parse.ts) + block timer (domain/run.ts) + library/run/finish screens
 packages/uap        ✅ starter: UapHome
 packages/strength   ✅ starter: StrengthHome
 packages/challenges ✅ domain/library.ts (challenges, from Paul) + run.ts (pure timing and splits), tested; ui/ list → challenge → run (total clock, split banner) → finish/save. The attempt in progress is kept in localStorage
@@ -57,4 +57,5 @@ One Firebase project. Only the hub is deployed (target `hub`, site `work-ouch-29
 - 🔜 Commit an e2e smoke test (two users against emulators). A manual run passed on 2026-12-17.
 - 🔜 Content Security Policy for the hub via `firebase.json` headers (must allow Firebase Auth and Firestore hosts).
 - ✅ Breathing: moved in, synced, reports completions to the hub.
+- ✅ HIIT: block workouts and timer; to rebuild the library: `npx vite-node packages/hiit/scripts/build-library.ts -- <source.json>` (the build fails if a brand name is left in).
 - ✅ Breathing: six exercises (domain/exercises.ts: catalog, guided scripts, dailyBreathing budget), Tests tab, Downshift offer after HIIT/UAP (shell DownshiftOffer via ModuleHome afterLog; the hub passes onCooldown).

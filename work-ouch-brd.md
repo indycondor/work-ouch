@@ -35,8 +35,10 @@ Work Ouch is Paul's personal training app: a parent app (the **hub**) plus six m
 
 ## 6. HIIT
 - **Guided timer in v1:** work/rest countdown, next-exercise preview, sound and vibration cues. (This reverses the old `trainer` decision that left guided timers out of scope.)
-- **How sessions come together:** TBD (Paul will provide).
-- **Exercise library:** Paul provides it.
+- **Workouts are blocks** (Paul, 2026-12-20): a library of block workouts from Paul's own file (a mixed collection he found), treated as plain blocks and raw workouts: **no brand or class names**, **full blocks only (no sick-day, recovery or express versions)**. Three kinds: Tread + Floor, Tread, Strength. Each workout is a list of blocks (Tread, Row, Tread/Row, Floor), each with its length when the source gives one and its instructions.
+- **Timer:** total clock the whole time (pause stops it), one page per block with a big countdown that ends the block by itself (3-2-1 beeps, a tone and a buzz when the block changes), count-up with Next for blocks without a length, up-next preview, back a block. Finish shows each block's time; Save logs **a HIIT workout** ("HIIT · Tread + Floor · 40 min"), then the optional Downshift is offered.
+- **Library in the repo:** `packages/hiit/src/data/workouts.json` (Paul: "This way we can also save all of it to the repo"), built from his file by `packages/hiit/scripts/build-library.ts`; his original file stays out of the repo. Home shows today's workout of each kind (matched by month and day) and the full library by kind.
+- Logging a HIIT workout without the timer stays available.
 
 ## 7. Strength
 - **Log and progression:** record weight and reps for each set, see history per lift, and the app suggests next session's weights. (This reverses the old `trainer` decision that had no per-lift progression.)
