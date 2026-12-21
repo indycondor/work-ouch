@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { complete } from '@work-ouch/cloud';
 import { localIsoDay } from '@work-ouch/core';
 import {
-  DownshiftOffer, MODULES, ModuleHeader, useCompletions, useRemoveWithUndo, useSession,
+  DownshiftOffer, MODULES, ModuleHeader, modStyle, useCompletions, useRemoveWithUndo, useSession,
 } from '@work-ouch/shell';
 import { KIND_LABEL, type Kind, type Workout } from '../domain/parse';
 import {
@@ -28,6 +28,7 @@ export function HiitHome({ onBack, onCooldown }: Props) {
   const { user, groupId } = useSession();
   const [run, setRun] = useActiveRun();
   const [openId, setOpenId] = useState<string | null>(null);
+  const [ending, setEnding] = useState(false);
   const workout = run ? byId(run.workoutId) : undefined;
   const now = useNow(!!run && run.pausedAt === null, 250);
 
@@ -40,7 +41,8 @@ export function HiitHome({ onBack, onCooldown }: Props) {
   useEffect(() => { if (run && !workout) setRun(null); }, [run, workout, setRun]);
 
   if (run && workout) {
-    if (!isDone(run, workout)) {
+    const done = isDone(run, workout);
+    if (!done && !ending) {
       return (
         <RunScreen
           workout={workout}
@@ -50,19 +52,27 @@ export function HiitHome({ onBack, onCooldown }: Props) {
           onBack={() => setRun(back(run))}
           onPause={() => setRun(pause(run, Date.now()))}
           onResume={() => setRun(resume(run, Date.now()))}
-          onQuit={() => setRun(null)}
+          onEnd={() => setEnding(true)}
         />
       );
     }
+    const total = done ? (run.marks.at(-1) ?? 0) : active(run, now);
     const save = () => {
-      const min = Math.max(1, Math.round((run.marks.at(-1) ?? active(run, Date.now())) / 60000));
+      const min = Math.max(1, Math.round(total / 60000));
       complete(groupId, user.uid, {
         module: 'hiit', date: localIsoDay(new Date()), title: `HIIT · ${title(workout)} · ${min} min`, detailRecordId: workout.id,
       });
       setRun(null);
       setOpenId(null);
+      setEnding(false);
     };
-    return <FinishScreen workout={workout} run={run} onSave={save} onUndo={() => setRun(back(run))} onDiscard={() => setRun(null)} />;
+    return (
+      <FinishScreen
+        workout={workout} run={run} total={total} onSave={save}
+        onUndo={() => { if (done) setRun(back(run)); setEnding(false); }}
+        onDiscard={() => { setRun(null); setEnding(false); }}
+      />
+    );
   }
 
   const open = openId ? byId(openId) : undefined;
@@ -103,7 +113,7 @@ function Library({ onBack, onCooldown, onOpen }: { onBack?: () => void; onCooldo
   return (
     <>
       <ModuleHeader module="hiit" onBack={onBack} />
-      <main>
+      <main style={modStyle('hiit')}>
         {doneToday && onCooldown && <DownshiftOffer onStart={onCooldown} />}
         <h2 className="section-label">Today · {dayLabel(day)}</h2>
         <div className="hi-list">

@@ -1,7 +1,9 @@
 // One block at a time (BRD §5): total clock, block progress, tabs between exercises in a superset,
 // sets per exercise with Complete set and a rest timer that never blocks, current max, GIF, Swap.
 import { useEffect, useRef, useState } from 'react';
-import { useWakeLock } from '@work-ouch/shell';
+import {
+  BlockProgress, CompleteBlock, RestBar, RunHeader, RunLinks, modStyle, useWakeLock, workoutClock,
+} from '@work-ouch/shell';
 import { blockHow, codeOf, nameOf, setupTitle } from '../domain/build';
 import { cueFor, exerciseById, hasMax } from '../domain/library';
 import type { StrengthMax } from '../domain/maxes';
@@ -22,13 +24,6 @@ interface Props {
   onFinish: () => void;
 }
 
-export const clock = (ms: number) => {
-  const s = Math.max(0, Math.floor(ms / 1000));
-  const h = Math.floor(s / 3600);
-  const m = Math.floor((s % 3600) / 60);
-  const ss = String(s % 60).padStart(2, '0');
-  return h ? `${h}:${String(m).padStart(2, '0')}:${ss}` : `${m}:${ss}`;
-};
 
 export function BlockScreen({ run, maxes, onChange, onEditMax, onFinish }: Props) {
   useWakeLock();
@@ -71,21 +66,14 @@ export function BlockScreen({ run, maxes, onChange, onEditMax, onFinish }: Props
 
   return (
     <>
-      <div className="st-run-head">
-        <div className="st-run-top">
-          <span>{setupTitle(run.workout.setup)}</span>
-          <button onClick={onFinish}>End</button>
-        </div>
-      </div>
-      <main className="st-run">
-        <div className="st-label-row">
-          <span className="st-blockno">Block {b + 1} of {run.workout.blocks.length}</span>
-          <span className="st-clock" role="timer" aria-label="Total time">{clock(now - (run.startedAt ?? now))}</span>
-        </div>
-        <div className="st-bar" aria-hidden="true">
-          {run.workout.blocks.map((_, k) => <i key={k} className={k < b || run.completed[k] ? 'done' : k === b ? 'now' : ''} />)}
-        </div>
-        <p className="st-how">{blockHow(blk, b)}</p>
+      <RunHeader module="strength" title={setupTitle(run.workout.setup)} onEnd={onFinish} />
+      <main className="wo-screen wo-run" style={modStyle('strength')}>
+        <BlockProgress
+          label={`Block ${b + 1} of ${run.workout.blocks.length}`}
+          clock={workoutClock(now - (run.startedAt ?? now))}
+          blocks={run.workout.blocks.map((_, k) => (k < b || run.completed[k] ? 'done' : k === b ? 'now' : ''))}
+          how={blockHow(blk, b)}
+        />
 
         {blk.length > 1 && (
           <div className="st-tabs" role="tablist" style={{ gridTemplateColumns: `repeat(${blk.length}, minmax(0, 1fr))` }}>
@@ -134,26 +122,19 @@ export function BlockScreen({ run, maxes, onChange, onEditMax, onFinish }: Props
           </button>
         </section>
 
-        <button
-          className={blockDone(run, b) ? 'st-primary' : 'st-outline big'}
+        <CompleteBlock
+          done={blockDone(run, b)} last={last}
           onClick={() => {
             if (last) { onChange(completeBlock(run)); onFinish(); } else onChange(completeBlock(run));
           }}
-        >
-          {last ? 'Complete workout' : 'Complete block'}
-        </button>
-        <div className="st-run-links">
+        />
+        <RunLinks>
           <button disabled={b === 0} onClick={() => onChange(goToBlock(run, b - 1))}>‹ Back a block</button>
           <button disabled={!canSwap} onClick={() => onChange(swapInRun(run, Math.random))}>Swap exercise</button>
           <button className="danger" onClick={onFinish}>End</button>
-        </div>
+        </RunLinks>
       </main>
-      {run.rest && (
-        <div className={`st-rest${left === 0 ? ' over' : ''}`} role="timer" aria-label="Rest">
-          <span>{left > 0 ? `Rest ${clock(left + 999)}` : 'Rest over: go!'}{run.rest.next ? `, then ${run.rest.next}` : ''}</span>
-          <button onClick={() => onChange(skipRest(run))}>{left > 0 ? 'Skip' : 'OK'}</button>
-        </div>
-      )}
+      {run.rest && <RestBar module="strength" left={left} next={run.rest.next ?? undefined} onSkip={() => onChange(skipRest(run))} />}
       {gif && <GifOverlay exerciseId={p.id} onClose={() => setGif(false)} />}
     </>
   );

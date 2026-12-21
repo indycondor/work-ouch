@@ -4,7 +4,9 @@
 // moves to the next exercise (A1 → A2 → A1) and never blocks. Lifts keep a weight and reps entry
 // per set, prefilled from last time; timed holds and drills keep their countdown.
 import { useEffect, useRef, useState } from 'react';
-import { MODULES, useWakeLock } from '@work-ouch/shell';
+import {
+  BlockProgress, CompleteBlock, RestBar, RunHeader, RunLinks, modStyle, useWakeLock, workoutClock,
+} from '@work-ouch/shell';
 import { phaseOf } from '../domain/program';
 import { hasMax, isCable, maxKey, parseLb } from '../domain/maxes';
 import {
@@ -23,21 +25,12 @@ const mmss = (ms: number) => {
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 };
 
-const clock = (ms: number) => {
-  const s = Math.max(0, Math.floor(ms / 1000));
-  const h = Math.floor(s / 3600);
-  const m = Math.floor((s % 3600) / 60);
-  const ss = String(s % 60).padStart(2, '0');
-  return h ? `${h}:${String(m).padStart(2, '0')}:${ss}` : `${m}:${ss}`;
-};
-
 export function RunScreen({ workout: w, run, onChange, onEnd }: Props) {
   useWakeLock();
   const list = steps(w, run.week);
   const step = list[run.step];
   const now = useNow(true);
   const left = restLeft(run, now);
-  const color = MODULES.uap.strong;
   const lifting = w.kind === 'lift' || w.kind === 'core';
   const [maxes, setMax] = useMaxes();
   const [editing, setEditing] = useState<string | null>(null);
@@ -60,10 +53,10 @@ export function RunScreen({ workout: w, run, onChange, onEnd }: Props) {
 
   if (!step) {
     return (
-      <main className="uap-run">
+      <main className="wo-screen" style={modStyle('uap')}>
         <p>That's every block.</p>
-        <button className="btn" onClick={onEnd}>Finish workout</button>
-        <button className="btn secondary" onClick={() => onChange(goTo(run, list.length - 1, list.length - 1))}>‹ Back</button>
+        <button className="wo-primary" onClick={onEnd}>Complete workout</button>
+        <button className="wo-outline" onClick={() => onChange(goTo(run, list.length - 1, list.length - 1))}>‹ Back a block</button>
       </main>
     );
   }
@@ -88,21 +81,14 @@ export function RunScreen({ workout: w, run, onChange, onEnd }: Props) {
 
   return (
     <>
-      <div className="uap-head" style={{ background: color }}>
-        <div className="uap-top">
-          <span>{phaseOf(w.id)?.name} · {w.name} · Week {run.week}</span>
-          <button onClick={onEnd}>End</button>
-        </div>
-      </div>
-      <main className="uap-run">
-        <div className="uap-label-row">
-          <span className="uap-blockno">Block {step.letter} · {run.step + 1} of {list.length}</span>
-          <span className="uap-clock" role="timer" aria-label="Total time">{clock(now - run.startedAt)}</span>
-        </div>
-        <div className="uap-bar" aria-hidden="true">
-          {list.map((s, k) => <i key={k} className={k < run.step || blockDone(run, s) ? 'done' : k === run.step ? 'now' : ''} />)}
-        </div>
-        <p className="uap-how">{blockHow(step)}</p>
+      <RunHeader module="uap" title={`${phaseOf(w.id)?.name} · ${w.name} · Week ${run.week}`} onEnd={onEnd} />
+      <main className="wo-screen wo-run uap-run" style={modStyle('uap')}>
+        <BlockProgress
+          label={`Block ${step.letter} · ${run.step + 1} of ${list.length}`}
+          clock={workoutClock(now - run.startedAt)}
+          blocks={list.map((s, k) => (k < run.step || blockDone(run, s) ? 'done' : k === run.step ? 'now' : ''))}
+          how={blockHow(step)}
+        />
 
         {step.items.length > 1 && (
           <div className="uap-tabs" role="tablist" style={{ gridTemplateColumns: `repeat(${step.items.length}, minmax(0, 1fr))` }}>
@@ -123,20 +109,15 @@ export function RunScreen({ workout: w, run, onChange, onEnd }: Props) {
           <ExerciseCard step={step} i={i} run={run} lifting={lifting} onChange={onChange} onEditMax={setEditing} max={maxes[maxKey(step.items[i].item.name)]?.lb} />
         </section>
 
-        <button className={`btn uap-complete${done ? '' : ' outline'}`} style={done ? { background: color, color: '#fff' } : undefined} onClick={completeBlock}>
-          {last ? 'Complete workout' : 'Complete block'}
-        </button>
-        <div className="uap-run-links">
+        <CompleteBlock done={done} last={last} onClick={completeBlock} />
+        <RunLinks>
           <button disabled={run.step === 0} onClick={() => onChange(goTo(run, run.step - 1, list.length - 1))}>‹ Back a block</button>
           <button className="danger" onClick={onEnd}>End</button>
-        </div>
+        </RunLinks>
       </main>
       {run.rest && (
-        <div className={`uap-rest${left === 0 ? ' over' : ''}`} role="timer" aria-label="Rest">
-          <span>{left > 0 ? `Rest ${mmss(left)}` : 'Rest over: go!'}{run.rest.next ? `, then ${run.rest.next}` : ''}</span>
-          {left > 0 && <button onClick={() => onChange(startRest(run, Math.ceil(left / 1000) + 15, Date.now(), run.rest?.next))}>+15 s</button>}
-          <button onClick={() => onChange(clearRest(run))}>{left > 0 ? 'Skip' : 'OK'}</button>
-        </div>
+        <RestBar module="uap" left={left} next={run.rest.next} onSkip={() => onChange(clearRest(run))}
+          extra={<button onClick={() => onChange(startRest(run, Math.ceil(left / 1000) + 15, Date.now(), run.rest?.next))}>+15 s</button>} />
       )}
       {editing && (
         <MaxSheet name={editing} current={maxes[maxKey(editing)]?.lb} onClose={() => setEditing(null)}

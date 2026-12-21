@@ -31,53 +31,15 @@
 .uap-continue { display: flex; gap: 10px; align-items: flex-start; margin: 8px 0; font-size: 16px; }
 .uap-continue input { width: 22px; height: 22px; margin-top: 1px; }
 
-/* Workout preview */
-.uap-ready { padding-bottom: calc(env(safe-area-inset-bottom) + 110px); }
-.uap-meta { margin: 0 0 6px; font-size: 17px; font-weight: 600; }
 .uap-note { font-size: 14px; margin: 0 0 6px; }
-.uap-steps { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 10px; }
-.uap-steps > li { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 4px 14px; }
-.uap-item { padding: 8px 0; border-bottom: 1px solid var(--border); }
-.uap-item:last-child { border-bottom: 0; }
-.uap-item p { margin: 2px 0; }
-.uap-dose { font-variant-numeric: tabular-nums; font-weight: 600; }
-.uap-cue { font-size: 15px; color: var(--muted); }
-.uap-last { font-size: 14px; }
-.uap-links { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 15px; }
-.uap-links a { color: var(--accent); }
-.uap-start-bar { position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 16px calc(env(safe-area-inset-bottom) + 12px);
-  background: var(--bg); border-top: 1px solid var(--border); }
-.uap-start-bar .btn { display: block; width: 100%; max-width: 688px; margin: 0 auto; padding: 16px; font-size: 19px; }
-body:has(.uap-start-bar) .build-footer, body:has(.uap-rest) .build-footer { padding-bottom: calc(env(safe-area-inset-bottom) + 96px); }
 
-/* Running */
-.uap-head { position: sticky; top: 0; z-index: 20; color: #fff; }
-.uap-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-weight: 600; min-height: 44px;
-  padding: calc(env(safe-area-inset-top) + 8px) max(20px, calc((100% - 720px) / 2 + 16px)) 8px; }
-.uap-top button { background: rgb(255 255 255 / .18); color: inherit; border: 0; border-radius: 10px; padding: 10px 14px; font: inherit; font-weight: 700; cursor: pointer; }
-.uap-progress { height: 5px; background: rgb(0 0 0 / .2); }
-.uap-progress i { display: block; height: 100%; background: #bfdbfe; transition: width .3s; }
-.uap-run { padding-bottom: calc(env(safe-area-inset-bottom) + 90px); }
-.uap-page { display: grid; animation: uap-in .25s ease-out; }
+.uap-cue { font-size: 15px; color: var(--muted); }
+
+
 @keyframes uap-in { from { transform: translateX(24px); opacity: 0; } to { transform: none; opacity: 1; } }
-.uap-no { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-.uap-item.run { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; margin-top: 10px; }
+
 .uap-name { margin: 0 0 2px; font-size: 22px; }
-.uap-sets { width: 100%; border-collapse: collapse; margin-top: 8px; }
-.uap-sets th { text-align: left; font-weight: 600; color: var(--muted); font-size: 15px; white-space: nowrap; padding-right: 8px; }
-.uap-sets td { padding: 4px; }
-.uap-sets td:last-child { width: 52px; }
-.uap-sets input { width: 100%; min-width: 0; box-sizing: border-box; font: inherit; font-size: 18px; padding: 10px; border-radius: 10px;
-  border: 1px solid var(--border); background: var(--bg); color: var(--text); font-variant-numeric: tabular-nums; }
-.uap-tick { width: 48px; height: 48px; border-radius: 12px; border: 2px solid var(--border); background: var(--bg); color: #fff; font-size: 22px; font-weight: 800; cursor: pointer; }
-.uap-sets tr.done .uap-tick { background: var(--m-uap); border-color: var(--m-uap); }
-.uap-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; }
-.uap-nav .btn:last-child { margin-left: auto; padding: 16px 26px; font-size: 19px; }
-.uap-after { font-size: 14px; }
-.uap-rest { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; display: flex; align-items: center; gap: 10px; justify-content: center;
-  padding: 14px 16px calc(env(safe-area-inset-bottom) + 14px); background: var(--m-uap); color: #fff; font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; }
-.uap-rest.over { background: #15803d; }
-.uap-rest button { background: rgb(255 255 255 / .2); color: inherit; border: 0; border-radius: 10px; padding: 10px 14px; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
+
 .uap-timer-start { margin-top: 8px; width: 100%; }
 .uap-timer { display: flex; align-items: center; gap: 12px; margin-top: 8px; padding: 10px 12px; border-radius: 12px; background: color-mix(in srgb, var(--m-uap) 14%, var(--surface)); }
 .uap-timer.rest { background: color-mix(in srgb, #15803d 14%, var(--surface)); }
@@ -86,30 +48,17 @@ body:has(.uap-start-bar) .build-footer, body:has(.uap-rest) .build-footer { padd
 
 /* Finish */
 .uap-summary { padding-left: 20px; display: grid; gap: 4px; }
-.uap-final-actions { display: grid; gap: 8px; margin-top: 18px; }
-.uap-confirm { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 
-/* Strength-style layout (Paul, 2026-12-21): block cards, then one screen per block. */
-.uap-ready, .uap-run { display: flex; flex-direction: column; gap: 14px; --uap-strong: #1d4ed8; --uap-soft: color-mix(in srgb, var(--m-uap) 14%, transparent); }
-.uap-label-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
-.uap-h2 { margin: 0; font-size: 20px; }
-.uap-block-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; margin: 0; }
-.uap-block-head { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; color: var(--m-uap); text-transform: uppercase; letter-spacing: .05em; }
-.uap-block-ex { display: flex; flex-direction: column; gap: 1px; }
-.uap-block-ex-row { display: flex; justify-content: space-between; gap: 8px; font-size: 15px; }
-.uap-block-ex-row b { color: var(--muted); font-weight: 600; }
-.uap-block-ex-row .muted { white-space: nowrap; font-variant-numeric: tabular-nums; }
-.uap-block-ex small, .uap-block-card > small { font-size: 13px; }
+/* The running block's card (the layout itself is the shell's shared Workout pieces). */
+.uap-run { --uap-strong: #1d4ed8; --uap-soft: color-mix(in srgb, var(--m-uap) 14%, transparent); }
 
-.uap-blockno { font-size: 15px; font-weight: 700; color: var(--m-uap); }
-.uap-clock { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .uap-bar { display: flex; gap: 4px; margin-top: -6px; }
 .uap-bar i { flex: 1; height: 6px; border-radius: 999px; background: var(--uap-soft); }
 .uap-bar i.done, .uap-bar i.now { background: var(--m-uap); }
 .uap-bar i.now { opacity: .55; }
 .uap-bar.small { margin-top: 0; }
 .uap-bar.small i { height: 8px; }
-.uap-how { margin: 0; font-size: 14px; color: var(--muted); }
+
 .uap-tabs { display: grid; gap: 4px; padding: 4px; border-radius: 12px; background: var(--uap-soft); }
 .uap-tabs button { min-height: 44px; border: 0; border-radius: 9px; padding: 6px 8px; font: inherit; font-size: 14px; font-weight: 700;
   background: transparent; color: var(--text); cursor: pointer; text-align: left; line-height: 1.25; }
@@ -138,12 +87,6 @@ body:has(.uap-start-bar) .build-footer, body:has(.uap-rest) .build-footer { padd
 .uap-set-btn { border: 0; background: var(--uap-strong); color: #fff; }
 .uap-undo { border: 1px solid var(--border); background: var(--surface); color: var(--muted); }
 .uap-done-sets { font-size: 14px; margin-top: -4px !important; }
-.uap-complete { min-height: 56px; font-size: 18px; margin: 0; }
-.uap-complete.outline { background: var(--surface); color: var(--m-uap); border: 1.5px solid var(--m-uap); }
-.uap-run-links { display: flex; justify-content: space-between; margin-top: -8px; }
-.uap-run-links button { border: 0; background: transparent; color: var(--m-uap); font: inherit; font-size: 15px; font-weight: 600; padding: 10px 4px; min-height: 44px; cursor: pointer; }
-.uap-run-links button:disabled { color: var(--muted); opacity: .5; cursor: default; }
-.uap-run-links .danger { color: #dc2626; }
 
 /* Current max (like Strength's) */
 .uap-max { display: flex; align-items: center; justify-content: space-between; border: 1px solid var(--border); border-radius: 12px; padding: 6px 6px 6px 12px; margin-top: 10px; }
@@ -157,3 +100,5 @@ body:has(.uap-start-bar) .build-footer, body:has(.uap-rest) .build-footer { padd
 .uap-two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .uap-link { border: 0; background: transparent; color: var(--m-uap); font: inherit; font-weight: 600; min-height: 44px; cursor: pointer; }
 .uap-link.danger { color: var(--danger, #dc2626); }
+.uap-close { margin: -6px 0 0 !important; font-size: 13px; color: var(--muted); }
+.uap-video { align-self: center; margin-top: -8px; }

@@ -1,20 +1,9 @@
-// Small shared pieces: the top bar for inner screens, the full-screen GIF, and the max editor.
+// Small shared pieces: the full-screen GIF and the max editor (the top bar is the shell's TopBar).
 import { useEffect, useRef, useState } from 'react';
 import { useOnline } from '@work-ouch/shell';
 import { nameOf } from '../domain/build';
 import { exerciseById, gifFor } from '../domain/library';
 import { parseLb } from '../domain/maxes';
-
-export function TopBar({ title, subtitle, onBack, backLabel }: { title: string; subtitle?: string; onBack: () => void; backLabel: string }) {
-  return (
-    <header className="st-topbar">
-      <button className="st-back" onClick={onBack} aria-label={backLabel}>
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
-      </button>
-      <div><h1>{title}</h1>{subtitle && <p>{subtitle}</p>}</div>
-    </header>
-  );
-}
 
 /** The exercise's animated GIF, loaded online (not built into the app: BRD §8, Q7). Tap to close. */
 export function GifOverlay({ exerciseId, onClose }: { exerciseId: string; onClose: () => void }) {

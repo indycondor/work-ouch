@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { localIsoDay } from '@work-ouch/core';
 import {
-  DownshiftOffer, MODULES, ModuleHeader, useCompletions, useRemoveWithUndo,
+  DownshiftOffer, MODULES, ModuleHeader, modStyle, useCompletions, useRemoveWithUndo,
 } from '@work-ouch/shell';
 import { PHASES } from '../data/phases';
 import {
@@ -131,7 +131,7 @@ function Home({ state, onSave, onBack, onCooldown, onOpen, onPick }: HomeProps) 
   return (
     <>
       <ModuleHeader module="uap" onBack={onBack} />
-      <main>
+      <main style={modStyle('uap')}>
         {doneToday && onCooldown && <DownshiftOffer onStart={onCooldown} />}
         {state === undefined && <p className="muted">Loading…</p>}
         {state === null && <NotStarted onStart={() => onSave(start(today))} />}

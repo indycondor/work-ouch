@@ -1,10 +1,14 @@
-// The workout in progress: total clock the whole time, one page per block with its own
-// countdown (or a count-up for blocks without a set length), and what's next.
-// A guided tread block shows its current part on top (colored by effort, with its own clock),
-// every part top to bottom with the current one highlighted, and the block's time at the bottom.
-import { useEffect, useRef, useState } from 'react';
-import { MODULES, useWakeLock } from '@work-ouch/shell';
-import type { Workout } from '../domain/parse';
+// The workout in progress, in the shared Strength layout (Paul, 2026-12-21): the colored bar with
+// End, "Block 1 of 3" with the total clock and a segment per block, then the block's card. HIIT's own
+// details stay: each block's countdown (or a count-up for blocks without a set length), Pause, and
+// what's next. A guided tread block shows its current part on top (colored by effort, with its own
+// clock), every part top to bottom with the current one highlighted, and the block's time at the bottom.
+import { useEffect, useRef } from 'react';
+import {
+  BlockProgress, CompleteBlock, RunHeader, RunLinks, modStyle, useWakeLock,
+} from '@work-ouch/shell';
+import { STATION_LABEL, type Workout } from '../domain/parse';
+import { dayLabel, title } from '../domain/library';
 import { active, blockClock, clock, countdown, type ActiveRun } from '../domain/run';
 import { EFFORT_LABEL, blockGuide, partNow, stepSize } from '../domain/steps';
 import { useNow } from './hooks';
@@ -19,24 +23,22 @@ interface Props {
   onBack: () => void;
   onPause: () => void;
   onResume: () => void;
-  onQuit: () => void;
+  onEnd: () => void;
 }
 
-export function RunScreen({ workout: w, run, onNext, onNextPart, onBack, onPause, onResume, onQuit }: Props) {
+export function RunScreen({ workout: w, run, onNext, onNextPart, onBack, onPause, onResume, onEnd }: Props) {
   useWakeLock();
   const now = useNow(true);
-  const [confirmQuit, setConfirmQuit] = useState(false);
   const paused = run.pausedAt !== null;
   const { index, elapsed, left } = blockClock(run, w, now);
   const block = w.blocks[index];
   const upNext = w.blocks[index + 1];
   const last = index === w.blocks.length - 1;
-  const color = MODULES.hiit.strong;
 
   // The current part of a guided block.
-  const g = block ? blockGuide(block) : null;
+  const gNow = block ? blockGuide(block) : null;
   const parts = run.parts ?? { marks: [] };
-  const part = g ? partNow(g, parts) : null;
+  const part = gNow ? partNow(gNow, parts) : null;
   const partStart = parts.marks.at(-1) ?? (run.marks.at(-1) ?? 0);
   const partElapsed = Math.max(0, active(run, now) - partStart);
   const partLeft = part?.step?.seconds != null ? Math.max(0, part.step.seconds * 1000 - partElapsed) : null;
@@ -74,37 +76,39 @@ export function RunScreen({ workout: w, run, onNext, onNextPart, onBack, onPause
 
   if (!block) return null;
 
-  const head = (
-    <div className="hi-head" style={{ background: color }}>
-      <div className="hi-top">
-        {confirmQuit ? (
-          <span className="hi-quit">
-            Quit this workout?
-            <button onClick={onQuit}>Quit</button>
-            <button onClick={() => setConfirmQuit(false)}>Keep going</button>
-          </span>
-        ) : (
-          <>
-            <button className="mod-back" onClick={() => setConfirmQuit(true)}>Quit</button>
-            <span className="hi-quit">
-              <button onClick={paused ? onResume : onPause}>{paused ? '▶ Resume' : '❚❚ Pause'}</button>
-            </span>
-          </>
-        )}
-      </div>
-      <div className={`hi-total${g ? ' small' : ''}`} role="timer" aria-label="Total time">{clock(active(run, now))}</div>
-      <div className="hi-progress"><i style={{ width: `${(index / w.blocks.length) * 100}%` }} /></div>
-    </div>
+  const header = <RunHeader module="hiit" title={`${dayLabel(w.day)} · ${title(w)}`} onEnd={onEnd} />;
+  const progress = (
+    <BlockProgress
+      label={`Block ${index + 1} of ${w.blocks.length}`}
+      clock={clock(active(run, now))}
+      blocks={w.blocks.map((_, k) => (k < index ? 'done' : k === index ? 'now' : ''))}
+      how={`${STATION_LABEL[block.station]} · ${block.seconds !== null ? `${countdown(block.seconds * 1000)} block, moves on by itself` : 'self-timed: Complete block when you finish'}${paused ? ' · Paused' : ''}`}
+    />
+  );
+  const links = (
+    <RunLinks>
+      <button disabled={index === 0} onClick={onBack}>‹ Back a block</button>
+      <button onClick={paused ? onResume : onPause}>{paused ? '▶ Resume' : '❚❚ Pause'}</button>
+      <button className="danger" onClick={onEnd}>End</button>
+    </RunLinks>
+  );
+  const next = upNext && (
+    <p className="hi-upnext">
+      Up next: <strong>{upNext.name}</strong>
+      {upNext.seconds !== null && ` · ${countdown(upNext.seconds * 1000)}`}
+      <br /><span className="muted">{upNext.lines[0]}</span>
+    </p>
   );
 
-  if (g && part) {
+  if (gNow && part) {
     const step = part.step;
     return (
       <>
-        {head}
-        <main className="hi-run hi-guided">
-          <section className="hi-page" key={index}>
-            <p className="hi-no">Block {index + 1} of {w.blocks.length}{block.name !== `Block ${index + 1}` && ` · ${block.name}`}</p>
+        {header}
+        <main className="wo-screen wo-run hi-guided" style={modStyle('hiit')}>
+          {progress}
+          <section className="wo-card" key={index}>
+            {block.name !== `Block ${index + 1}` && <h2 className="hi-name">{block.name}</h2>}
             {step ? (
               <div className={`hi-now ${effortClass(step)}${paused ? ' paused' : ''}`} key={parts.marks.length}>
                 <div className="hi-now-name">{EFFORT_LABEL[step.effort]}</div>
@@ -123,12 +127,14 @@ export function RunScreen({ workout: w, run, onNext, onNextPart, onBack, onPause
               </div>
             )}
             {step && step.seconds === null && (
-              <button className="btn hi-big hi-part-btn" onClick={onNextPart}>Hit {stepSize(step)} · next part ›</button>
+              <button className="wo-primary hi-part-btn" onClick={onNextPart}>Hit {stepSize(step)} · next part ›</button>
             )}
-            <PartsList g={g} row={part.row} round={part.round} finished={!step} />
+            <PartsList g={gNow} row={part.row} round={part.round} finished={!step} />
           </section>
+          {links}
+          {next}
         </main>
-        <div className="hi-block-bar">
+        <div className="hi-block-bar" style={modStyle('hiit')}>
           <div className="hi-block-bar-in">
             <div>
               <div className="hi-block-bar-label">Block {index + 1} time</div>
@@ -137,13 +143,9 @@ export function RunScreen({ workout: w, run, onNext, onNextPart, onBack, onPause
               </div>
             </div>
             <div className="hi-block-bar-btns">
-              {index > 0 && <button className="btn secondary" onClick={onBack}>‹ Back</button>}
-              <button className="btn" style={{ background: color, color: '#fff' }} onClick={onNext}>
-                {last ? 'Finish' : 'Next block ›'}
-              </button>
+              <CompleteBlock done last={last} onClick={onNext} />
             </div>
           </div>
-          {upNext && <p className="hi-block-bar-next muted">Up next: {upNext.name}{upNext.seconds !== null && ` · ${countdown(upNext.seconds * 1000)}`}</p>}
         </div>
       </>
     );
@@ -151,28 +153,20 @@ export function RunScreen({ workout: w, run, onNext, onNextPart, onBack, onPause
 
   return (
     <>
-      {head}
-      <main className="hi-run">
-        <section className="hi-page" key={index}>
-          <p className="hi-no">Block {index + 1} of {w.blocks.length}</p>
+      {header}
+      <main className="wo-screen wo-run" style={modStyle('hiit')}>
+        {progress}
+        <section className="wo-card" key={index}>
           <h2 className="hi-name">{block.name}</h2>
           <div className={`hi-block-clock${left !== null && left <= 3000 ? ' soon' : ''}${paused ? ' paused' : ''}`} aria-label="Block time">
             {left !== null ? countdown(left) : clock(elapsed)}
           </div>
-          <p className="hi-clock-label">{paused ? 'Paused' : left !== null ? 'left in this block' : 'self-timed: tap Next when done'}</p>
+          <p className="hi-clock-label">{paused ? 'Paused' : left !== null ? 'left in this block' : 'self-timed'}</p>
           <ul className="hi-lines">{block.lines.map((l, j) => <li key={j}>{l}</li>)}</ul>
-          <button className="btn hi-big" style={{ background: color, color: '#fff' }} onClick={onNext}>
-            {last ? 'Finish workout' : 'Next block ›'}
-          </button>
-          {index > 0 && <button className="btn secondary" onClick={onBack}>‹ Back a block</button>}
-          {upNext && (
-            <p className="hi-upnext">
-              Up next: <strong>{upNext.name}</strong>
-              {upNext.seconds !== null && ` · ${countdown(upNext.seconds * 1000)}`}
-              <br /><span className="muted">{upNext.lines[0]}</span>
-            </p>
-          )}
         </section>
+        <CompleteBlock done last={last} onClick={onNext} />
+        {links}
+        {next}
       </main>
     </>
   );

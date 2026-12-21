@@ -11,3 +11,7 @@ export { ModuleHeader } from './ModuleHeader';
 export { useWakeLock } from './useWakeLock';
 export { BuildFooter } from './BuildFooter';
 export { DownshiftOffer } from './DownshiftOffer';
+export {
+  BlockCard, BlockProgress, BlockRow, CompleteBlock, FinishActions, PreviewHead, RestBar, RunHeader, RunLinks, Summary, TopBar,
+  modStyle, workoutClock,
+} from './Workout';

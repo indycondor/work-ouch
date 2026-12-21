@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { FOCUS_LABEL } from '../domain/build';
 import { MAX_EXERCISES, type Place } from '../domain/library';
 import type { StrengthMax } from '../domain/maxes';
-import { TopBar } from './Overlays';
+import { TopBar } from '@work-ouch/shell';
 
 const GROUPS: [string, 'U' | 'L' | 'C' | 'F'][] = [[FOCUS_LABEL.upper, 'U'], [FOCUS_LABEL.lower, 'L'], [FOCUS_LABEL.core, 'C']];
 
@@ -20,7 +20,7 @@ export function MaxesScreen({ maxes, onBack, onEdit }: { maxes: Record<string, S
   const list = MAX_EXERCISES.filter((e) => (only === 'all' || maxes[e.id]) && (place === 'all' || e.where === 'both' || e.where === place));
   return (
     <>
-      <TopBar title="My maxes" subtitle="Saved per exercise" onBack={onBack} backLabel="Back to setup" />
+      <TopBar module="strength" title="My maxes" subtitle="Saved per exercise" onBack={onBack} backLabel="Back to setup" />
       <main className="st-maxes">
         <p className="st-hint">Heaviest weight you use at the normal reps, in pounds. For dumbbells and kettlebells, one bell.</p>
         <div className="st-filter">

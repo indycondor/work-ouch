@@ -1,7 +1,7 @@
 // Override (BRD §4): any phase, then any workout in it, for any of its weeks. It's logged like any
 // other workout; by default the program stays where it is, or "Continue the program from here".
 import { useState } from 'react';
-import { ModuleHeader } from '@work-ouch/shell';
+import { ModuleHeader, modStyle } from '@work-ouch/shell';
 import { PHASES } from '../data/phases';
 import type { ProgramState } from '../domain/program';
 import { countLabel } from './UapHome';
@@ -24,7 +24,7 @@ export function PickScreen({ state, onBack, onOpen }: Props) {
     return (
       <>
         <ModuleHeader module="uap" onBack={onBack} backLabel="UAP" title="Pick a phase" />
-        <main>
+        <main style={modStyle('uap')}>
           <div className="uap-rows">
             {PHASES.map((p, i) => (
               <button key={p.id} className="uap-row" onClick={() => {
@@ -44,7 +44,7 @@ export function PickScreen({ state, onBack, onOpen }: Props) {
   return (
     <>
       <ModuleHeader module="uap" onBack={() => setPhaseIndex(null)} backLabel="Phases" title={phase.name} />
-      <main>
+      <main style={modStyle('uap')}>
         <h2 className="section-label">Week</h2>
         <div className="uap-chips">
           {Array.from({ length: phase.weeks }, (_, i) => i + 1).map((n) => (

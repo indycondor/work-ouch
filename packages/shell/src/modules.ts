@@ -6,10 +6,11 @@ type Source = WorkoutCompletion['module'];
  * Display name and colors for every completion source.
  * `color`: dots and accents (CSS variable, light/dark aware, defined in base.css).
  * `strong`: solid backgrounds behind white text (passes 4.5:1 in both themes).
+ * `ink`: text and links in the module's color, where `color` is too light to read (HIIT's gold).
  */
-export const MODULES: Record<Source, { label: string; color: string; strong: string }> = {
+export const MODULES: Record<Source, { label: string; color: string; strong: string; ink?: string }> = {
   breathing: { label: 'Breathing', color: 'var(--m-breathing)', strong: '#0F766E' },
-  hiit: { label: 'HIIT', color: 'var(--m-hiit)', strong: '#A16207' },
+  hiit: { label: 'HIIT', color: 'var(--m-hiit)', strong: '#A16207', ink: 'var(--m-hiit-ink)' },
   uap: { label: 'UAP', color: 'var(--m-uap)', strong: '#1D4ED8' },
   strength: { label: 'Strength', color: 'var(--m-strength)', strong: '#6D28D9' },
   pt: { label: 'PT', color: 'var(--m-pt)', strong: '#4D7C0F' },

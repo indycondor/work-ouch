@@ -54,6 +54,8 @@ Strength is the general strength training module of Work Ouch. Paul picks what t
 - The app only stores and shows the max for now. Using it to suggest the day's weight is part of Q5.
 
 ## 6. Finishing
+
+- Strength's preview, block and finish screens are now built from the shell's shared workout pieces (`packages/shell/src/Workout.tsx`), which UAP and HIIT use too (Paul, 2026-12-21). Nothing changes on screen.
 - A summary shows the focus, length, actual time, and blocks done (e.g. "5 of 5").
 - **Save** logs one completion through the module's completion service, titled e.g. "Strength · Upper · 30 min · Medium", and it shows on the hub calendar. **Discard** throws it away.
 - Ending early still lets him save it as a completed workout, with the blocks done shown (Q8).

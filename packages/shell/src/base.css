@@ -30,9 +30,9 @@ main { padding: 16px; padding-bottom: calc(env(safe-area-inset-bottom) + 80px); 
 .toast button { background: none; border: 0; color: var(--accent); font-weight: 700; font-size: 16px; }
 
 /* Module colors (light / dark). Never the only cue: day sheets and legend show names. */
-:root { --m-breathing: #0d9488; --m-hiit: #ca8a04; --m-uap: #2563eb; --m-strength: #7c3aed; --m-pt: #65a30d; --m-challenges: #db2777; --m-otf: #ea580c; --m-cardio: #0284c7; }
+:root { --m-breathing: #0d9488; --m-hiit: #ca8a04; --m-hiit-ink: #a16207; --m-uap: #2563eb; --m-strength: #7c3aed; --m-pt: #65a30d; --m-challenges: #db2777; --m-otf: #ea580c; --m-cardio: #0284c7; }
 @media (prefers-color-scheme: dark) {
-  :root { --m-breathing: #2dd4bf; --m-hiit: #facc15; --m-uap: #60a5fa; --m-strength: #a78bfa; --m-pt: #a3e635; --m-challenges: #f472b6; --m-otf: #fb923c; --m-cardio: #38bdf8; }
+  :root { --m-breathing: #2dd4bf; --m-hiit: #facc15; --m-hiit-ink: #facc15; --m-uap: #60a5fa; --m-strength: #a78bfa; --m-pt: #a3e635; --m-challenges: #f472b6; --m-otf: #fb923c; --m-cardio: #38bdf8; }
 }
 .btn:disabled { background: transparent !important; color: var(--text); border: 1.5px solid var(--border); cursor: default; }
 
