@@ -42,6 +42,8 @@ describe('library', () => {
     expect(hasMax(exerciseById('U-PUSH-16')!)).toBe(true); // Smith
     expect(hasMax(exerciseById('U-PULL-04')!)).toBe(false); // empty bar
     expect(hasMax(exerciseById('U-PUSH-11')!)).toBe(false); // machine
+    expect(hasMax(exerciseById('U-PULL-08')!)).toBe(true); // cable
+    expect(hasMax(exerciseById('U-PUSH-15')!)).toBe(true); // cable tower
     expect(hasMax(exerciseById('C-BRACE-01')!)).toBe(false);
     expect(MAX_EXERCISES.length).toBeGreaterThan(30);
   });

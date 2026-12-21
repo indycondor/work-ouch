@@ -144,3 +144,16 @@ body:has(.uap-start-bar) .build-footer, body:has(.uap-rest) .build-footer { padd
 .uap-run-links button { border: 0; background: transparent; color: var(--m-uap); font: inherit; font-size: 15px; font-weight: 600; padding: 10px 4px; min-height: 44px; cursor: pointer; }
 .uap-run-links button:disabled { color: var(--muted); opacity: .5; cursor: default; }
 .uap-run-links .danger { color: #dc2626; }
+
+/* Current max (like Strength's) */
+.uap-max { display: flex; align-items: center; justify-content: space-between; border: 1px solid var(--border); border-radius: 12px; padding: 6px 6px 6px 12px; margin-top: 10px; }
+.uap-max div { display: flex; flex-direction: column; }
+.uap-max span { font-size: 12px; color: var(--muted); }
+.uap-max b { font-size: 17px; }
+.uap-max button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 10px; background: var(--uap-soft); color: var(--text); font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+.uap-max-sheet { display: flex; flex-direction: column; gap: 12px; }
+.uap-max-sheet p, .uap-max-sheet h2 { margin: 0; }
+.uap-max-sheet input { min-height: 56px; border: 1.5px solid var(--m-uap); border-radius: 12px; padding: 0 14px; font: inherit; font-size: 24px; font-weight: 700; background: var(--surface); color: var(--text); }
+.uap-two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.uap-link { border: 0; background: transparent; color: var(--m-uap); font: inherit; font-weight: 600; min-height: 44px; cursor: pointer; }
+.uap-link.danger { color: var(--danger, #dc2626); }

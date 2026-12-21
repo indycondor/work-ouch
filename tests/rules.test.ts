@@ -45,6 +45,8 @@ describe('personal group', () => {
     await assertSucceeds(setDoc(doc(as('paul'), 'groups/g1/strength/settings'), { focus: 'upper' }));
     await assertFails(getDoc(doc(as('bob'), 'groups/g1/strengthMaxes/U-PUSH-05')));
     await assertFails(setDoc(doc(as('bob'), 'groups/g1/strengthLogs/x'), { id: 'x' }));
+    await assertSucceeds(setDoc(doc(as('paul'), 'groups/g1/uapMaxes/cable-pull-through'), { exerciseId: 'cable-pull-through', lb: 50 }));
+    await assertFails(getDoc(doc(as('bob'), 'groups/g1/uapMaxes/cable-pull-through')));
   });
 
   it('strangers and signed-out users cannot read or write', async () => {

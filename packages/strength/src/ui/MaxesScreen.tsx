@@ -1,4 +1,4 @@
-// My maxes (BRD §5a): every dumbbell, kettlebell and plate exercise with its max and when it changed.
+// My maxes (BRD §5a): every dumbbell, kettlebell, plate and cable exercise with its max and when it changed.
 import { useState } from 'react';
 import { FOCUS_LABEL } from '../domain/build';
 import { MAX_EXERCISES, type Place } from '../domain/library';

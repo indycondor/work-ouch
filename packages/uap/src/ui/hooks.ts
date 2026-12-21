@@ -1,9 +1,25 @@
 import { useEffect, useState } from 'react';
-import { saveUapProgram, watchUapLogs, watchUapProgram } from '@work-ouch/cloud';
+import { saveUapMax, saveUapProgram, watchUapLogs, watchUapMaxes, watchUapProgram } from '@work-ouch/cloud';
 import { localIsoDay } from '@work-ouch/core';
 import { useSession } from '@work-ouch/shell';
 import { settle, type ProgramState } from '../domain/program';
 import type { ActiveRun, UapLog } from '../domain/walk';
+import { editMax, maxKey, maxMap, type UapMax } from '../domain/maxes';
+
+/** Current maxes by key, and a setter that saves right away (null clears). */
+export function useMaxes(): [Record<string, UapMax>, (name: string, lb: number | null) => void] {
+  const { user, groupId } = useSession();
+  const [records, setRecords] = useState<UapMax[]>([]);
+  useEffect(() => watchUapMaxes<UapMax>(groupId, setRecords), [groupId]);
+  const set = (name: string, lb: number | null) => {
+    const existing = records.find((r) => r.exerciseId === maxKey(name));
+    const next = editMax(existing, name, lb, crypto.randomUUID(), Date.now(), user.uid);
+    if (!next) return;
+    setRecords((rs) => [...rs.filter((r) => r.exerciseId !== next.exerciseId), next]);
+    saveUapMax(groupId, next);
+  };
+  return [maxMap(records), set];
+}
 
 /** The synced program state, moved on to this week. undefined while loading; null = not started. */
 export function useProgram(): [ProgramState | null | undefined, (s: ProgramState | null) => void] {

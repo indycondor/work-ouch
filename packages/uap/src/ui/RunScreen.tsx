@@ -6,13 +6,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { MODULES, useWakeLock } from '@work-ouch/shell';
 import { phaseOf } from '../domain/program';
+import { hasMax, isCable, maxKey, parseLb } from '../domain/maxes';
 import {
   blockDone, blockHow, clearRest, completeSet, goTo, repCount, restLeft, secLabel, setField, setsDone, showItem,
   startRest, steps, type ActiveRun, type Step,
 } from '../domain/walk';
 import type { Workout } from '../domain/types';
 import { Cue, ExerciseLinks } from './ExerciseInfo';
-import { useNow } from './hooks';
+import { useMaxes, useNow } from './hooks';
 import { beep } from './sound';
 
 interface Props { workout: Workout; run: ActiveRun; onChange: (r: ActiveRun) => void; onEnd: () => void }
@@ -38,6 +39,8 @@ export function RunScreen({ workout: w, run, onChange, onEnd }: Props) {
   const left = restLeft(run, now);
   const color = MODULES.uap.strong;
   const lifting = w.kind === 'lift' || w.kind === 'core';
+  const [maxes, setMax] = useMaxes();
+  const [editing, setEditing] = useState<string | null>(null);
   useEffect(() => { window.scrollTo(0, 0); }, [run.step]);
 
   // Rest countdown: 3-2-1 beeps, then a long tone and a buzz.
@@ -117,7 +120,7 @@ export function RunScreen({ workout: w, run, onChange, onEnd }: Props) {
           onTouchStart={(ev) => { touchX.current = ev.touches[0].clientX; }}
           onTouchEnd={(ev) => onTouchEnd(ev.changedTouches[0].clientX)}
         >
-          <ExerciseCard step={step} i={i} run={run} lifting={lifting} onChange={onChange} />
+          <ExerciseCard step={step} i={i} run={run} lifting={lifting} onChange={onChange} onEditMax={setEditing} max={maxes[maxKey(step.items[i].item.name)]?.lb} />
         </section>
 
         <button className={`btn uap-complete${done ? '' : ' outline'}`} style={done ? { background: color, color: '#fff' } : undefined} onClick={completeBlock}>
@@ -135,11 +138,44 @@ export function RunScreen({ workout: w, run, onChange, onEnd }: Props) {
           <button onClick={() => onChange(clearRest(run))}>{left > 0 ? 'Skip' : 'OK'}</button>
         </div>
       )}
+      {editing && (
+        <MaxSheet name={editing} current={maxes[maxKey(editing)]?.lb} onClose={() => setEditing(null)}
+          onSave={(lb) => { setMax(editing, lb); setEditing(null); }} />
+      )}
     </>
   );
 }
 
-function ExerciseCard({ step, i, run, lifting, onChange }: { step: Step; i: number; run: ActiveRun; lifting: boolean; onChange: (r: ActiveRun) => void }) {
+/** Edit one current max. Saves right away; an empty box clears it. */
+function MaxSheet({ name, current, onSave, onClose }: { name: string; current?: number; onSave: (lb: number | null) => void; onClose: () => void }) {
+  const [text, setText] = useState(current != null ? String(current) : '');
+  const input = useRef<HTMLInputElement>(null);
+  useEffect(() => { input.current?.focus(); }, []);
+  return (
+    <div className="sheet-backdrop" onClick={onClose}>
+      <form className="sheet uap-max-sheet" onClick={(e) => e.stopPropagation()} onSubmit={(e) => { e.preventDefault(); onSave(parseLb(text)); }}>
+        <p className="muted">Current max</p>
+        <h2>{name}</h2>
+        <label htmlFor="uap-max-in" className="muted">
+          Heaviest weight at the normal reps (lb). {isCable(name) ? 'The weight on the stack.' : 'One dumbbell or kettlebell, or the whole bar.'}
+        </label>
+        <input id="uap-max-in" ref={input} type="number" inputMode="decimal" min="0" step="0.5" value={text} onChange={(e) => setText(e.target.value)} />
+        <div className="uap-two">
+          <button type="button" className="btn secondary" onClick={onClose}>Cancel</button>
+          <button type="submit" className="btn">Save</button>
+        </div>
+        {current != null && <button type="button" className="uap-link danger" onClick={() => onSave(null)}>Clear max</button>}
+      </form>
+    </div>
+  );
+}
+
+interface CardProps {
+  step: Step; i: number; run: ActiveRun; lifting: boolean; max?: number;
+  onChange: (r: ActiveRun) => void; onEditMax: (name: string) => void;
+}
+
+function ExerciseCard({ step, i, run, lifting, max, onChange, onEditMax }: CardProps) {
   const { index, item, dose } = step.items[i];
   const sets = run.sets[index] ?? [];
   const nDone = sets.filter((e) => e.done).length;
@@ -192,6 +228,12 @@ function ExerciseCard({ step, i, run, lifting, onChange }: { step: Step; i: numb
         <p className="muted uap-done-sets">Done: {doneSets.map((e) => `${e.weight || '–'}×${e.reps || '–'}`).join(' · ')}</p>
       )}
       <Cue name={item.name} />
+      {hasMax(item.name) && (
+        <div className="uap-max">
+          <div><span>Your max</span><b>{max != null ? `${max} lb` : 'Set your max'}</b></div>
+          <button onClick={() => onEditMax(item.name)}>{max != null ? 'Edit' : 'Set max'}</button>
+        </div>
+      )}
       <ExerciseLinks name={item.name} />
     </>
   );

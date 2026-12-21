@@ -167,6 +167,16 @@ export function saveUapLog(gid: string, log: { id: string }): void {
   void setDoc(doc(db, 'groups', gid, 'uapLogs', log.id), plain(log));
 }
 
+// groups/{gid}/uapMaxes/{key} = one current max per UAP exercise (soft-deleted when cleared)
+export function watchUapMaxes<T>(gid: string, cb: (maxes: T[]) => void): () => void {
+  return onSnapshot(collection(db, 'groups', gid, 'uapMaxes'), (snap) => cb(snap.docs.map((d) => d.data() as T)));
+}
+
+/** Keyed by the exercise's key so phone and iPad always edit the same record. */
+export function saveUapMax(gid: string, max: { exerciseId: string }): void {
+  void setDoc(doc(db, 'groups', gid, 'uapMaxes', max.exerciseId), plain(max));
+}
+
 // --- Strength: last setup, current maxes, finished workouts ---------------------------------
 // groups/{gid}/strength/settings = last focus, level and Home/Gym (one document, shared by phone and iPad)
 // groups/{gid}/strengthMaxes/{exerciseId} = one current max per exercise (soft-deleted when cleared)

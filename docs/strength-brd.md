@@ -41,14 +41,14 @@ Strength is the general strength training module of Work Ouch. Paul picks what t
 - **More than one exercise** (a superset or circuit): a toggle (segmented tabs, also swipeable) moves between them, e.g. "A1 Goblet squat | A2 Plank". The block's instruction says how to go through them, e.g. "3 rounds, A1 then A2, rest 60 s after each round".
 - **Set tracking** (Paul, 2026-12-20): sets are tracked **per exercise** (A1 and A2 separately). Each exercise shows "Set 2 of 3" over a segmented progress bar like the block progress bar, with a **Complete set** button to its right. After a tap the rest shows, and in a block with more than one exercise the view moves to the next exercise (A1 → A2 → A1), since supersets alternate (approved by Paul in the mockup, 2026-12-20: "Looks great"). The tabs show each exercise's count (e.g. "A1 Bench Press 1/3"). When all sets are done the button becomes **Undo set**. Complete block turns solid once every exercise's sets are done, but it never blocks. Sets done are saved with the workout.
 - **GIF button** on each exercise opens its animated GIF full screen; tap to close. Exercises without a GIF show "No animation yet" (see §8).
-- **Current max** (Paul, 2026-12-20): every exercise that uses dumbbells, kettlebells or plates (barbell exercises load plates, so they count too) shows Paul's saved current max for it, with an edit button. If none is saved yet, it shows "Set your max". Editing it here saves right away.
+- **Current max** (Paul, 2026-12-20): every exercise that uses dumbbells, kettlebells, plates (barbell exercises load plates, so they count too) or a cable machine (Paul, 2026-12-21: the weight on the stack) shows Paul's saved current max for it, with an edit button. If none is saved yet, it shows "Set your max". Editing it here saves right away.
 - **Complete block** moves to the next block. **Back** returns to the previous block. **End workout** stops early (confirmed, and can be undone for a few seconds like UAP).
 - On the last block the button is **Complete workout**.
 - Screen stays on where supported. Progress is kept on the device, so a sleeping phone or a reload picks up at the same block (as Challenges does).
 
 ## 5a. Current maxes
 - Saved **per person, per exercise**, synced between phone and iPad (a record per exercise with the usual `ownerId`, timestamps and soft delete), and **editable** at any time.
-- Editable from two places: on the exercise during a workout (§5), and on a **My maxes** screen listing every dumbbell, kettlebell and plate exercise with its max and the date it was last changed. Clearing a max removes it.
+- Editable from two places: on the exercise during a workout (§5), and on a **My maxes** screen listing every dumbbell, kettlebell, plate and cable exercise with its max and the date it was last changed. Clearing a max removes it.
 - **Max = the heaviest weight Paul uses for that exercise at its normal reps**, not a one-rep max (Paul, 2026-12-20).
 - Weight in pounds (proposed default, Q13). For dumbbell and kettlebell exercises it's the weight of one bell.
 - The app only stores and shows the max for now. Using it to suggest the day's weight is part of Q5.

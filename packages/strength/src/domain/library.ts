@@ -45,7 +45,8 @@ export function available(e: Exercise, level: Level, place: Place): boolean {
 export function hasMax(e: Exercise): boolean {
   const eq = e.equipment.toLowerCase();
   if (eq.includes('empty barbell')) return false;
-  return /dumbbell|kettlebell|plate|barbell|smith/.test(eq);
+  // Cable machines get a max too (Paul, 2026-12-21): the weight on the stack.
+  return /dumbbell|kettlebell|plate|barbell|smith|cable|pulley/.test(eq);
 }
 
 export const MAX_EXERCISES = LIBRARY.filter(hasMax);

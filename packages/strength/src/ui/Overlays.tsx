@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useOnline } from '@work-ouch/shell';
 import { nameOf } from '../domain/build';
-import { gifFor } from '../domain/library';
+import { exerciseById, gifFor } from '../domain/library';
 import { parseLb } from '../domain/maxes';
 
 export function TopBar({ title, subtitle, onBack, backLabel }: { title: string; subtitle?: string; onBack: () => void; backLabel: string }) {
@@ -50,7 +50,7 @@ export function MaxSheet({ exerciseId, current, onSave, onClose }: { exerciseId:
       <form className="sheet st-max-sheet" onClick={(e) => e.stopPropagation()} onSubmit={(e) => { e.preventDefault(); onSave(parseLb(text)); }}>
         <p className="muted">Current max</p>
         <h2>{nameOf(exerciseId)}</h2>
-        <label htmlFor="st-max-in" className="muted">Heaviest weight at the normal reps (lb). One dumbbell or kettlebell.</label>
+        <label htmlFor="st-max-in" className="muted">Heaviest weight at the normal reps (lb). {/cable|pulley/i.test(exerciseById(exerciseId)?.equipment ?? '') ? 'The weight on the stack.' : 'One dumbbell or kettlebell.'}</label>
         <input id="st-max-in" ref={input} type="number" inputMode="decimal" min="0" step="0.5" value={text} onChange={(e) => setText(e.target.value)} />
         <div className="st-two">
           <button type="button" className="st-outline" onClick={onClose}>Cancel</button>
