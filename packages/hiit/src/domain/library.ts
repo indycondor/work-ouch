@@ -40,7 +40,20 @@ export function fillLengths(lib: Workout[]): Workout[] {
   });
 }
 
-export const LIBRARY = fillLengths(applyFixes(data as Workout[]));
+/**
+ * Paul (2026-12-21): in a Tread + Floor workout the floor comes first, then the tread. Row-only
+ * blocks go with the floor; Tread/Row blocks with the tread. Each group keeps its own order.
+ * (Applied after the fixes, which name blocks by their place in the source.)
+ */
+export function floorFirst(lib: Workout[]): Workout[] {
+  const isFloor = (s: string) => s === 'floor' || s === 'row';
+  return lib.map((w) => w.kind !== 'tread-floor' ? w : {
+    ...w,
+    blocks: [...w.blocks.filter((b) => isFloor(b.station)), ...w.blocks.filter((b) => !isFloor(b.station))],
+  });
+}
+
+export const LIBRARY = floorFirst(fillLengths(applyFixes(data as Workout[])));
 export const KINDS: Kind[] = ['tread-floor', 'tread', 'strength'];
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];

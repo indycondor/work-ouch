@@ -71,6 +71,13 @@ describe('the shipped library', () => {
     expect(LIBRARY.filter((w) => !workoutSeconds(w).allTimed).some(isComplete)).toBe(false);
   });
 
+  it('Tread + Floor workouts start on the floor, then the tread', () => {
+    for (const w of LIBRARY.filter((x) => x.kind === 'tread-floor')) {
+      const tread = w.blocks.map((b) => b.station === 'tread' || b.station === 'tread-row');
+      expect(tread.indexOf(true) === -1 || tread.slice(tread.indexOf(true)).every(Boolean), w.id).toBe(true);
+    }
+  });
+
   it("picks today's workout, or the next listed day", () => {
     const w = forDay('tread-floor', '12-31');
     expect(w).toBeDefined();

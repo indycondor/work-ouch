@@ -3,7 +3,9 @@ import { describe, expect, it } from 'vitest';
 import type { Block, Workout } from './parse';
 import { advanceParts, blockGuide, partNow, readSteps } from './steps';
 import { nextPart, settle, startRun, next } from './run';
-import { LIBRARY, fillLengths } from './library';
+import { applyFixes, fillLengths } from './library';
+import data from '../data/workouts.json';
+import type { Workout as W } from './parse';
 import { FIXES } from '../data/fixes';
 
 const tread = (seconds: number | null, ...lines: string[]): Block => ({ name: 'Block 1', station: 'tread', seconds, lines });
@@ -63,7 +65,7 @@ describe('reading a tread block into parts', () => {
 
   it("every one of Paul's block fixes still matches its block and reads exactly", () => {
     for (const f of FIXES) {
-      const b = LIBRARY.find((w) => w.id === f.id)?.blocks[f.block];
+      const b = fillLengths(applyFixes(data as W[])).find((w) => w.id === f.id)?.blocks[f.block];
       expect(b?.lines, f.id).toEqual(f.lines);
       expect(blockGuide(b!), f.id).not.toBeNull();
     }
