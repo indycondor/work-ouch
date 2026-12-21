@@ -88,3 +88,59 @@ body:has(.uap-start-bar) .build-footer, body:has(.uap-rest) .build-footer { padd
 .uap-summary { padding-left: 20px; display: grid; gap: 4px; }
 .uap-final-actions { display: grid; gap: 8px; margin-top: 18px; }
 .uap-confirm { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+
+/* Strength-style layout (Paul, 2026-12-21): block cards, then one screen per block. */
+.uap-ready, .uap-run { display: flex; flex-direction: column; gap: 14px; --uap-strong: #1d4ed8; --uap-soft: color-mix(in srgb, var(--m-uap) 14%, transparent); }
+.uap-label-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.uap-h2 { margin: 0; font-size: 20px; }
+.uap-block-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; margin: 0; }
+.uap-block-head { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; color: var(--m-uap); text-transform: uppercase; letter-spacing: .05em; }
+.uap-block-ex { display: flex; flex-direction: column; gap: 1px; }
+.uap-block-ex-row { display: flex; justify-content: space-between; gap: 8px; font-size: 15px; }
+.uap-block-ex-row b { color: var(--muted); font-weight: 600; }
+.uap-block-ex-row .muted { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.uap-block-ex small, .uap-block-card > small { font-size: 13px; }
+
+.uap-blockno { font-size: 15px; font-weight: 700; color: var(--m-uap); }
+.uap-clock { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.uap-bar { display: flex; gap: 4px; margin-top: -6px; }
+.uap-bar i { flex: 1; height: 6px; border-radius: 999px; background: var(--uap-soft); }
+.uap-bar i.done, .uap-bar i.now { background: var(--m-uap); }
+.uap-bar i.now { opacity: .55; }
+.uap-bar.small { margin-top: 0; }
+.uap-bar.small i { height: 8px; }
+.uap-how { margin: 0; font-size: 14px; color: var(--muted); }
+.uap-tabs { display: grid; gap: 4px; padding: 4px; border-radius: 12px; background: var(--uap-soft); }
+.uap-tabs button { min-height: 44px; border: 0; border-radius: 9px; padding: 6px 8px; font: inherit; font-size: 14px; font-weight: 700;
+  background: transparent; color: var(--text); cursor: pointer; text-align: left; line-height: 1.25; }
+.uap-tabs button.on { background: var(--surface); color: var(--m-uap); box-shadow: 0 1px 3px rgb(0 0 0 / .12); }
+.uap-tab-code { color: var(--muted); }
+.uap-tab-count { color: var(--muted); font-weight: 600; white-space: nowrap; }
+.uap-ex { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 12px;
+  margin: 0; animation: uap-in .2s ease-out; }
+@media (prefers-reduced-motion: reduce) { .uap-ex { animation: none; } }
+.uap-ex p { margin: 0; }
+.uap-code { margin: 0 0 -8px !important; font-size: 13px; font-weight: 600; color: var(--muted); }
+.uap-ex .uap-name { margin: 0; font-size: 24px; line-height: 1.2; }
+.uap-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.uap-stats div { background: var(--bg); border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.uap-stats span { font-size: 12px; color: var(--muted); }
+.uap-stats b { font-size: 18px; line-height: 1.2; overflow-wrap: anywhere; }
+.uap-tempo { font-size: 14px; font-weight: 600; color: var(--muted); margin-top: -4px !important; }
+.uap-entry { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.uap-entry label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
+.uap-entry input { width: 100%; min-width: 0; box-sizing: border-box; font: inherit; font-size: 20px; font-weight: 700; padding: 10px; border-radius: 12px;
+  border: 1.5px solid var(--border); background: var(--bg); color: var(--text); font-variant-numeric: tabular-nums; }
+.uap-setrow { display: flex; align-items: center; gap: 12px; }
+.uap-setrow-main { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.uap-setrow-main b { font-size: 15px; color: var(--m-uap); }
+.uap-set-btn, .uap-undo { min-height: 52px; padding: 0 16px; border-radius: 12px; font: inherit; font-size: 16px; font-weight: 700; white-space: nowrap; cursor: pointer; }
+.uap-set-btn { border: 0; background: var(--uap-strong); color: #fff; }
+.uap-undo { border: 1px solid var(--border); background: var(--surface); color: var(--muted); }
+.uap-done-sets { font-size: 14px; margin-top: -4px !important; }
+.uap-complete { min-height: 56px; font-size: 18px; margin: 0; }
+.uap-complete.outline { background: var(--surface); color: var(--m-uap); border: 1.5px solid var(--m-uap); }
+.uap-run-links { display: flex; justify-content: space-between; margin-top: -8px; }
+.uap-run-links button { border: 0; background: transparent; color: var(--m-uap); font: inherit; font-size: 15px; font-weight: 600; padding: 10px 4px; min-height: 44px; cursor: pointer; }
+.uap-run-links button:disabled { color: var(--muted); opacity: .5; cursor: default; }
+.uap-run-links .danger { color: #dc2626; }

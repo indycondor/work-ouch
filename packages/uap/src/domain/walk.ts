@@ -31,10 +31,12 @@ export interface ActiveRun {
   /** Override: "Continue the program from here" was picked (BRD §4). */
   continueHere?: boolean;
   step: number;
+  /** Which exercise of the block is showing (A1 = 0). */
+  ex?: number;
   startedAt: number;
   /** By item index: one entry per set. */
   sets: Record<number, SetEntry[]>;
-  rest: { until: number; total: number } | null;
+  rest: { until: number; total: number; next?: string } | null;
 }
 
 /** What was lifted last time, per exercise (from the logs). */
@@ -69,8 +71,8 @@ export function toggleSet(run: ActiveRun, index: number, set: number, restSec: n
   return next;
 }
 
-export function startRest(run: ActiveRun, sec: number, now: number): ActiveRun {
-  return { ...run, rest: { until: now + sec * 1000, total: sec } };
+export function startRest(run: ActiveRun, sec: number, now: number, next?: string): ActiveRun {
+  return { ...run, rest: { until: now + sec * 1000, total: sec, ...(next ? { next } : {}) } };
 }
 
 export const clearRest = (run: ActiveRun): ActiveRun => ({ ...run, rest: null });
@@ -80,7 +82,61 @@ export function restLeft(run: ActiveRun, now: number): number {
 }
 
 export function goTo(run: ActiveRun, step: number, total: number): ActiveRun {
-  return { ...run, step: Math.max(0, Math.min(total, step)), rest: null };
+  return { ...run, step: Math.max(0, Math.min(total, step)), ex: 0, rest: null };
+}
+
+/** Show another exercise of the block (the A1 | A2 tabs). */
+export function showItem(run: ActiveRun, i: number): ActiveRun {
+  return { ...run, ex: i };
+}
+
+/** Sets done for one exercise. */
+export function setsDone(run: ActiveRun, index: number): number {
+  return (run.sets[index] ?? []).filter((e) => e.done).length;
+}
+
+export function blockDone(run: ActiveRun, step: Step): boolean {
+  return step.items.every(({ index }) => (run.sets[index] ?? []).every((e) => e.done));
+}
+
+/**
+ * Complete set (as in Strength): ticks the shown exercise's next set, starts its rest, and in a
+ * superset or circuit moves to the next exercise that still has sets left (A1 → A2 → A1). Once
+ * all its sets are done it undoes the last one.
+ */
+export function completeSet(run: ActiveRun, step: Step, now: number): ActiveRun {
+  const i = Math.min(run.ex ?? 0, step.items.length - 1);
+  const { index, dose } = step.items[i];
+  const list = run.sets[index] ?? [];
+  const j = list.findIndex((e) => !e.done);
+  if (j < 0) {
+    const k = list.map((e) => e.done).lastIndexOf(true);
+    if (k < 0) return run;
+    return { ...run, sets: { ...run.sets, [index]: list.map((e, n) => (n === k ? { ...e, done: false } : e)) }, rest: null };
+  }
+  const sets = { ...run.sets, [index]: list.map((e, n) => (n === j ? { ...e, done: true } : e)) };
+  const n = step.items.length;
+  let ex = i;
+  for (let k = 1; k <= n; k++) {
+    const q = (i + k) % n;
+    if ((sets[step.items[q].index] ?? []).some((e) => !e.done)) { ex = q; break; }
+  }
+  const allDone = step.items.every(({ index: x }) => (sets[x] ?? []).every((e) => e.done));
+  const rest = !allDone && dose.rest
+    ? { until: now + dose.rest * 1000, total: dose.rest, ...(ex !== i ? { next: step.items[ex].item.slot } : {}) }
+    : null;
+  return { ...run, sets, ex, rest };
+}
+
+/** How to go through a block: "3 rounds: A1 then A2, rest 30 s after each". */
+export function blockHow(step: Step): string {
+  const rounds = Math.max(...step.items.map((s) => s.dose.sets));
+  const rests = [...new Set(step.items.map((s) => s.dose.rest ?? 0))];
+  const rest = rests.length === 1 && rests[0] ? `, rest ${secLabel(rests[0])} after each` : '';
+  const after = step.items.at(-1)?.item.after;
+  const then = after ? `. Then rest ${secLabel(after)} before the next block` : '';
+  if (step.items.length === 1) return `${rounds} ${rounds === 1 ? 'set' : 'sets'}${rest}${then}`;
+  return `${rounds} ${rounds === 1 ? 'round' : 'rounds'}: ${step.items.map((s) => s.item.slot).join(' then ')}${rest}${then}`;
 }
 
 // --- Logs ------------------------------------------------------------------------

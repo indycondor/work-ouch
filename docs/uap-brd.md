@@ -58,7 +58,8 @@ The app has only these 13 phases. There is no Taper or Post-season phase in "UAP
 - **Weights:** a weight and reps entry per set, prefilled from the last time he did that exercise, with history per exercise. (The PDFs have blank weight/reps columns for this.) No automatic progression: the program sets reps by week.
 - **Rest timer** from the PDF's rest value, with a beep and vibration. It never blocks.
 - SAQ and conditioning show drill by drill with a countdown wherever the PDF gives a time, and a "rep done" tap otherwise.
-- Previous / Skip / End (End can be undone). Screen stays on where supported.
+- **Layout like Strength (Paul, 2026-12-21):** the preview shows each block as a card (A1, A2, A3 together are block A) with its exercises and doses, then **Begin**. The walkthrough is one screen per block: "Block A · 1 of 3", the total clock, a block progress bar, and how to go through it ("3 rounds: A1 then A2, rest 30 s after each"). Tabs move between the block's exercises with their set counts (swipe works too). Each exercise shows Sets / Reps / Rest, tempo, the weight and reps for the current set, and "Set 2 of 3" with **Complete set**, which starts the rest and moves to the next exercise (A1 → A2 → A1); with all sets done it becomes **Undo set**. **Complete block** (solid once every set is done, never blocking) starts the PDF's rest before the next block; the last one reads **Complete workout**.
+- ‹ Back a block / End (End can be undone). Screen stays on where supported.
 - Finishing logs **one completion per workout** through the module's completion service, titled e.g. "UAP · Off-season 3 · Lower 1 · Week 2", and it shows on the hub calendar.
 
 ## 6. GIFs, pictures and videos

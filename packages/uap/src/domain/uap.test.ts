@@ -6,7 +6,10 @@ import {
   addDays, completionTitle, currentPlan, jumpTo, markDone, nextDay, pause, pickDays, planFor, resolveKey,
   restart, resume, settle, skip, start,
 } from './program';
-import { doseLabel, loggedExercises, prefillFrom, repCount, startRun, steps, toggleSet, type UapLog } from './walk';
+import {
+  blockDone, blockHow, completeSet, doseLabel, goTo, loggedExercises, prefillFrom, repCount, setsDone, startRun, steps, toggleSet,
+  type UapLog,
+} from './walk';
 import type { DaysPerWeek } from './types';
 
 describe('content', () => {
@@ -167,6 +170,27 @@ describe('walkthrough', () => {
     expect(run.rest).toEqual({ until: 31_000, total: 30 });
     const logged = loggedExercises(w, run);
     expect(logged.find((e) => e.name === 'Barbell RDL')?.sets).toHaveLength(3);
+  });
+
+  it('Complete set alternates A1 → A2, starts the rest, and undoes once all sets are done', () => {
+    const a = steps(w, 1)[0]; // A1 split squat, A2 RDL: 3 sets each, rest 30 s
+    let run = startRun(w, 1, null, 0);
+    run = completeSet(run, a, 1000);
+    expect(setsDone(run, a.items[0].index)).toBe(1);
+    expect(run.ex).toBe(1);
+    expect(run.rest).toEqual({ until: 31_000, total: 30, next: 'A2' });
+    for (let k = 0; k < 5; k++) run = completeSet(run, a, 2000 + k);
+    expect(blockDone(run, a)).toBe(true);
+    expect(run.rest).toBeNull(); // nothing left in the block: no rest after the last set
+    run = completeSet(run, a, 9000); // all done: Undo set
+    expect(blockDone(run, a)).toBe(false);
+    expect(goTo(run, 1, 2).ex).toBe(0);
+  });
+
+  it('says how to go through a block', () => {
+    expect(blockHow(steps(w, 1)[0])).toBe('3 rounds: A1 then A2, rest 30 s after each');
+    const full = PHASES[1].workouts.find((x) => x.key === 'full')!;
+    expect(blockHow(steps(full, 1)[0])).toBe('3 sets, rest 2 min after each');
   });
 
   it('skips items not done that week (Pre-season 2 power circuit B)', () => {

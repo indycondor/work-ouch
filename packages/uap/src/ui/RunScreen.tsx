@@ -1,12 +1,14 @@
-// The guided walkthrough (BRD §5): one step (a letter: superset, circuit or drill) per page.
-// Lifts get a weight and reps entry per set; timed holds and drills get a countdown; ticking a
-// set starts its rest timer, which beeps and buzzes at the end but never blocks.
+// The guided walkthrough (BRD §5), laid out like Strength (Paul, 2026-12-21): one screen per
+// block (A1 and A2 together are block A), a total clock and block progress bar, tabs between the
+// block's exercises with their set counts, "Set 2 of 3" with Complete set, and a rest timer that
+// moves to the next exercise (A1 → A2 → A1) and never blocks. Lifts keep a weight and reps entry
+// per set, prefilled from last time; timed holds and drills keep their countdown.
 import { useEffect, useRef, useState } from 'react';
 import { MODULES, useWakeLock } from '@work-ouch/shell';
 import { phaseOf } from '../domain/program';
 import {
-  clearRest, doseLabel, goTo, repCount, restLeft, secLabel, setField, startRest, steps, toggleSet,
-  type ActiveRun, type StepItem,
+  blockDone, blockHow, clearRest, completeSet, goTo, repCount, restLeft, secLabel, setField, setsDone, showItem,
+  startRest, steps, type ActiveRun, type Step,
 } from '../domain/walk';
 import type { Workout } from '../domain/types';
 import { Cue, ExerciseLinks } from './ExerciseInfo';
@@ -18,6 +20,14 @@ interface Props { workout: Workout; run: ActiveRun; onChange: (r: ActiveRun) => 
 const mmss = (ms: number) => {
   const s = Math.ceil(ms / 1000);
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+};
+
+const clock = (ms: number) => {
+  const s = Math.max(0, Math.floor(ms / 1000));
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const ss = String(s % 60).padStart(2, '0');
+  return h ? `${h}:${String(m).padStart(2, '0')}:${ss}` : `${m}:${ss}`;
 };
 
 export function RunScreen({ workout: w, run, onChange, onEnd }: Props) {
@@ -42,10 +52,13 @@ export function RunScreen({ workout: w, run, onChange, onEnd }: Props) {
     }
   }, [left, run.rest]);
 
+  // Swipe left/right on the exercise card moves between A1 and A2.
+  const touchX = useRef<number | null>(null);
+
   if (!step) {
     return (
       <main className="uap-run">
-        <p>That's every step.</p>
+        <p>That's every block.</p>
         <button className="btn" onClick={onEnd}>Finish workout</button>
         <button className="btn secondary" onClick={() => onChange(goTo(run, list.length - 1, list.length - 1))}>‹ Back</button>
       </main>
@@ -53,11 +66,21 @@ export function RunScreen({ workout: w, run, onChange, onEnd }: Props) {
   }
 
   const last = run.step === list.length - 1;
+  const i = Math.min(run.ex ?? 0, step.items.length - 1);
   const after = step.items.at(-1)?.item.after;
-  const next = () => {
+  const done = blockDone(run, step);
+  const completeBlock = () => {
     if (last) { onEnd(); return; }
     const moved = goTo(run, run.step + 1, list.length - 1);
     onChange(after ? startRest(moved, after, Date.now()) : moved);
+  };
+  const onTouchEnd = (x: number) => {
+    if (touchX.current === null || step.items.length < 2) return;
+    const dx = x - touchX.current;
+    touchX.current = null;
+    if (Math.abs(dx) < 50) return;
+    const n = step.items.length;
+    onChange(showItem(run, (i + (dx < 0 ? 1 : n - 1)) % n));
   };
 
   return (
@@ -67,66 +90,110 @@ export function RunScreen({ workout: w, run, onChange, onEnd }: Props) {
           <span>{phaseOf(w.id)?.name} · {w.name} · Week {run.week}</span>
           <button onClick={onEnd}>End</button>
         </div>
-        <div className="uap-progress"><i style={{ width: `${((run.step + 1) / list.length) * 100}%` }} /></div>
       </div>
       <main className="uap-run">
-        <section className="uap-page" key={run.step}>
-          <p className="uap-no">Step {run.step + 1} of {list.length}{step.items.length > 1 ? ' · do these together' : ''}</p>
-          {step.items.map((si) => (
-            <ItemCard key={si.index} si={si} run={run} lifting={lifting} onChange={onChange} />
-          ))}
-          <div className="uap-nav">
-            <button className="btn secondary" disabled={run.step === 0} onClick={() => onChange(goTo(run, run.step - 1, list.length - 1))}>‹ Previous</button>
-            {!last && <button className="btn secondary" onClick={() => onChange(goTo(run, run.step + 1, list.length - 1))}>Skip</button>}
-            <button className="btn" style={{ background: color, color: '#fff' }} onClick={next}>{last ? 'Finish' : 'Next ›'}</button>
+        <div className="uap-label-row">
+          <span className="uap-blockno">Block {step.letter} · {run.step + 1} of {list.length}</span>
+          <span className="uap-clock" role="timer" aria-label="Total time">{clock(now - run.startedAt)}</span>
+        </div>
+        <div className="uap-bar" aria-hidden="true">
+          {list.map((s, k) => <i key={k} className={k < run.step || blockDone(run, s) ? 'done' : k === run.step ? 'now' : ''} />)}
+        </div>
+        <p className="uap-how">{blockHow(step)}</p>
+
+        {step.items.length > 1 && (
+          <div className="uap-tabs" role="tablist" style={{ gridTemplateColumns: `repeat(${step.items.length}, minmax(0, 1fr))` }}>
+            {step.items.map((si, j) => (
+              <button key={si.index} role="tab" aria-selected={j === i} className={j === i ? 'on' : ''} onClick={() => onChange(showItem(run, j))}>
+                <span className="uap-tab-code">{si.item.slot}</span> {si.item.name}{' '}
+                <span className="uap-tab-count">{setsDone(run, si.index)}/{(run.sets[si.index] ?? []).length}</span>
+              </button>
+            ))}
           </div>
-          {after && !last && <p className="muted uap-after">Rest {secLabel(after)} before the next step (starts when you tap Next).</p>}
+        )}
+
+        <section
+          className="uap-ex" key={`${run.step}-${i}`}
+          onTouchStart={(ev) => { touchX.current = ev.touches[0].clientX; }}
+          onTouchEnd={(ev) => onTouchEnd(ev.changedTouches[0].clientX)}
+        >
+          <ExerciseCard step={step} i={i} run={run} lifting={lifting} onChange={onChange} />
         </section>
+
+        <button className={`btn uap-complete${done ? '' : ' outline'}`} style={done ? { background: color, color: '#fff' } : undefined} onClick={completeBlock}>
+          {last ? 'Complete workout' : 'Complete block'}
+        </button>
+        <div className="uap-run-links">
+          <button disabled={run.step === 0} onClick={() => onChange(goTo(run, run.step - 1, list.length - 1))}>‹ Back a block</button>
+          <button className="danger" onClick={onEnd}>End</button>
+        </div>
       </main>
       {run.rest && (
         <div className={`uap-rest${left === 0 ? ' over' : ''}`} role="timer" aria-label="Rest">
-          <span>{left > 0 ? `Rest ${mmss(left)}` : 'Rest over: go!'}</span>
-          {left > 0 && <button onClick={() => onChange(startRest(run, Math.ceil(left / 1000) + 15, Date.now()))}>+15 s</button>}
-          <button onClick={() => onChange(clearRest(run))}>{left > 0 ? 'Skip rest' : 'OK'}</button>
+          <span>{left > 0 ? `Rest ${mmss(left)}` : 'Rest over: go!'}{run.rest.next ? `, then ${run.rest.next}` : ''}</span>
+          {left > 0 && <button onClick={() => onChange(startRest(run, Math.ceil(left / 1000) + 15, Date.now(), run.rest?.next))}>+15 s</button>}
+          <button onClick={() => onChange(clearRest(run))}>{left > 0 ? 'Skip' : 'OK'}</button>
         </div>
       )}
     </>
   );
 }
 
-function ItemCard({ si, run, lifting, onChange }: { si: StepItem; run: ActiveRun; lifting: boolean; onChange: (r: ActiveRun) => void }) {
-  const { index, item, dose } = si;
+function ExerciseCard({ step, i, run, lifting, onChange }: { step: Step; i: number; run: ActiveRun; lifting: boolean; onChange: (r: ActiveRun) => void }) {
+  const { index, item, dose } = step.items[i];
   const sets = run.sets[index] ?? [];
-  const tick = (j: number) => onChange(toggleSet(run, index, j, dose.rest, Date.now()));
+  const nDone = sets.filter((e) => e.done).length;
+  const all = nDone >= sets.length;
+  const current = all ? sets.length - 1 : sets.findIndex((e) => !e.done);
   const weighted = lifting && !dose.work;
+  const rest = dose.rest ? secLabel(dose.rest) : dose.repRest ? `${secLabel(dose.repRest)} / rep` : '–';
+  const doneSets = sets.filter((e) => e.done && (e.weight.trim() || e.reps.trim()));
   return (
-    <div className="uap-item run">
-      <h2 className="uap-name">{item.slot}. {item.name}</h2>
-      <p className="uap-dose">{doseLabel(dose)}{item.tempo ? ` · tempo ${item.tempo}` : ''}</p>
+    <>
+      <p className="uap-code">{item.slot}</p>
+      <h2 className="uap-name">{item.name}</h2>
+      <div className="uap-stats">
+        <div><span>Sets</span><b>{dose.sets}</b></div>
+        <div><span>Reps</span><b>{dose.reps}</b></div>
+        <div><span>Rest</span><b>{rest}</b></div>
+      </div>
+      {item.tempo && <p className="uap-tempo">Tempo {item.tempo}</p>}
       {item.note && <p className="uap-cue">{item.note}</p>}
+      {dose.work && (
+        <IntervalTimer key={`${run.step}-${index}-${nDone}`} work={dose.work} rest={dose.repRest ?? 0} reps={dose.repRest ? repCount(dose) : 1}
+          onDone={() => { if (!all) onChange(completeSet(showItem(run, i), step, Date.now())); }} />
+      )}
+      {weighted && current >= 0 && (
+        <div className="uap-entry">
+          <label>
+            <span>Weight</span>
+            <input inputMode="decimal" aria-label={`Set ${current + 1} weight`} placeholder="wt" value={sets[current].weight}
+              onChange={(ev) => onChange(setField(run, index, current, 'weight', ev.target.value))} />
+          </label>
+          <label>
+            <span>Reps</span>
+            <input inputMode="numeric" aria-label={`Set ${current + 1} reps`} placeholder="reps" value={sets[current].reps}
+              onChange={(ev) => onChange(setField(run, index, current, 'reps', ev.target.value))} />
+          </label>
+        </div>
+      )}
+      <div className="uap-setrow">
+        <div className="uap-setrow-main">
+          <b>{all ? `All ${sets.length} sets done` : `Set ${nDone + 1} of ${sets.length}`}</b>
+          <div className="uap-bar small" aria-hidden="true">
+            {sets.map((e, k) => <i key={k} className={e.done ? 'done' : ''} />)}
+          </div>
+        </div>
+        <button className={all ? 'uap-undo' : 'uap-set-btn'} onClick={() => onChange(completeSet(showItem(run, i), step, Date.now()))}>
+          {all ? 'Undo set' : 'Complete set'}
+        </button>
+      </div>
+      {doneSets.length > 0 && weighted && (
+        <p className="muted uap-done-sets">Done: {doneSets.map((e) => `${e.weight || '–'}×${e.reps || '–'}`).join(' · ')}</p>
+      )}
       <Cue name={item.name} />
       <ExerciseLinks name={item.name} />
-      {dose.work && <IntervalTimer key={`${run.step}-${index}`} work={dose.work} rest={dose.repRest ?? 0} reps={dose.repRest ? repCount(dose) : 1}
-        onDone={() => { const j = sets.findIndex((e) => !e.done); if (j >= 0) tick(j); }} />}
-      <table className="uap-sets">
-        <tbody>
-          {sets.map((e, j) => (
-            <tr key={j} className={e.done ? 'done' : ''}>
-              <th scope="row">Set {j + 1}</th>
-              {weighted && (
-                <>
-                  <td><input inputMode="decimal" aria-label={`Set ${j + 1} weight`} placeholder="wt" value={e.weight}
-                    onChange={(ev) => onChange(setField(run, index, j, 'weight', ev.target.value))} /></td>
-                  <td><input inputMode="numeric" aria-label={`Set ${j + 1} reps`} placeholder="reps" value={e.reps}
-                    onChange={(ev) => onChange(setField(run, index, j, 'reps', ev.target.value))} /></td>
-                </>
-              )}
-              <td><button className="uap-tick" aria-pressed={e.done} aria-label={`Set ${j + 1} done`} onClick={() => tick(j)}>{e.done ? '✓' : ''}</button></td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+    </>
   );
 }
 
