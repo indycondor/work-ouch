@@ -136,7 +136,7 @@ export function FinishActions({ canSave, hint, onSave, onBack, onDiscard, backLa
   const [confirm, setConfirm] = useState(false);
   return (
     <>
-      <p className="wo-hint center">{canSave ? hint : 'Nothing done yet, so there is nothing to save.'}</p>
+      <p className="wo-hint wo-center">{canSave ? hint : 'Nothing done yet, so there is nothing to save.'}</p>
       <button className="wo-primary" disabled={!canSave} onClick={onSave}>Save</button>
       <button className="wo-outline" onClick={onBack}>{backLabel}</button>
       {confirm ? (

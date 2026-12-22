@@ -7,7 +7,7 @@
 .wo-label-row > .muted { text-align: right; }
 .wo-h2 { margin: 0; font-size: 22px; }
 .wo-hint { margin: 6px 0 0; font-size: 14px; color: var(--muted); }
-.wo-hint.center { text-align: center; }
+.wo-hint.wo-center { text-align: center; }
 
 .wo-primary, .wo-outline { min-height: 56px; border-radius: 14px; font: inherit; font-size: 18px; font-weight: 700; cursor: pointer;
   display: flex; align-items: center; justify-content: center; gap: 8px; padding: 0 16px; width: 100%; }
