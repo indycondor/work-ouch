@@ -4,6 +4,7 @@ import { FinishActions, ModuleHeader, Summary, modStyle } from '@work-ouch/shell
 import type { Workout } from '../domain/parse';
 import { clock, type ActiveRun } from '../domain/run';
 import { dayLabel, title } from '../domain/library';
+import { blockLabel } from '../domain/moves';
 
 interface Props { workout: Workout; run: ActiveRun; total: number; onSave: () => void; onUndo: () => void; onDiscard: () => void }
 
@@ -17,7 +18,7 @@ export function FinishScreen({ workout: w, run, total, onSave, onUndo, onDiscard
           ['Workout', `${dayLabel(w.day)} · ${title(w)}`],
           ['Time', clock(total)],
           ['Blocks done', `${done} of ${w.blocks.length}`],
-          ...run.marks.map((m, i): [string, string] => [w.blocks[i].name, clock(m - (run.marks[i - 1] ?? 0))]),
+          ...run.marks.map((m, i): [string, string] => [blockLabel(w, i), clock(m - (run.marks[i - 1] ?? 0))]),
         ]} />
         <FinishActions canSave={done > 0 || total >= 60000} hint="Save adds it to your calendar as HIIT." onSave={onSave} onBack={onUndo} onDiscard={onDiscard} />
       </main>

@@ -82,3 +82,8 @@ body:has(.hi-block-bar) .build-footer { padding-bottom: calc(env(safe-area-inset
 .wo-block-card .hi-part { font-size: 15px; padding: 7px 10px; }
 .wo-primary.hi-part-btn { background: var(--text); color: var(--bg); }
 .hi-block-bar-btns .wo-primary { min-height: 56px; width: auto; padding: 0 20px; }
+.hi-moves { display: flex; flex-direction: column; gap: 6px; }
+.hi-moves.big { gap: 10px; }
+.hi-moves.big .wo-block-ex { font-size: 18px; }
+.hi-move-notes { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
+.hi-group-break { border: 0; border-top: 2px dashed color-mix(in srgb, var(--muted) 45%, transparent); margin: 4px 0; align-self: stretch; height: 0; }

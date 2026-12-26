@@ -14,6 +14,8 @@ import { EFFORT_LABEL, blockGuide, partNow, stepSize } from '../domain/steps';
 import { useNow } from './hooks';
 import { beep } from './sound';
 import { PartsList, effortClass } from './Parts';
+import { MovesList } from './Moves';
+import { blockLabel, blockMoves } from '../domain/moves';
 
 interface Props {
   workout: Workout;
@@ -76,10 +78,11 @@ export function RunScreen({ workout: w, run, onNext, onNextPart, onBack, onPause
 
   if (!block) return null;
 
+  const moves = blockMoves(block);
   const header = <RunHeader module="hiit" title={`${dayLabel(w.day)} · ${title(w)}`} onEnd={onEnd} />;
   const progress = (
     <BlockProgress
-      label={`Block ${index + 1} of ${w.blocks.length}`}
+      label={`${blockLabel(w, index)} · ${index + 1} of ${w.blocks.length}`}
       clock={clock(active(run, now))}
       blocks={w.blocks.map((_, k) => (k < index ? 'done' : k === index ? 'now' : ''))}
       how={`${STATION_LABEL[block.station]} · ${block.seconds !== null ? `${countdown(block.seconds * 1000)} block, moves on by itself` : 'self-timed: Complete block when you finish'}${paused ? ' · Paused' : ''}`}
@@ -94,7 +97,7 @@ export function RunScreen({ workout: w, run, onNext, onNextPart, onBack, onPause
   );
   const next = upNext && (
     <p className="hi-upnext">
-      Up next: <strong>{upNext.name}</strong>
+      Up next: <strong>{blockLabel(w, index + 1)}</strong>
       {upNext.seconds !== null && ` · ${countdown(upNext.seconds * 1000)}`}
       <br /><span className="muted">{upNext.lines[0]}</span>
     </p>
@@ -108,7 +111,6 @@ export function RunScreen({ workout: w, run, onNext, onNextPart, onBack, onPause
         <main className="wo-screen wo-run hi-guided" style={modStyle('hiit')}>
           {progress}
           <section className="wo-card" key={index}>
-            {block.name !== `Block ${index + 1}` && <h2 className="hi-name">{block.name}</h2>}
             {step ? (
               <div className={`hi-now ${effortClass(step)}${paused ? ' paused' : ''}`} key={parts.marks.length}>
                 <div className="hi-now-name">{EFFORT_LABEL[step.effort]}</div>
@@ -157,12 +159,11 @@ export function RunScreen({ workout: w, run, onNext, onNextPart, onBack, onPause
       <main className="wo-screen wo-run" style={modStyle('hiit')}>
         {progress}
         <section className="wo-card" key={index}>
-          <h2 className="hi-name">{block.name}</h2>
           <div className={`hi-block-clock${left !== null && left <= 3000 ? ' soon' : ''}${paused ? ' paused' : ''}`} aria-label="Block time">
             {left !== null ? countdown(left) : clock(elapsed)}
           </div>
           <p className="hi-clock-label">{paused ? 'Paused' : left !== null ? 'left in this block' : 'self-timed'}</p>
-          <ul className="hi-lines">{block.lines.map((l, j) => <li key={j}>{l}</li>)}</ul>
+          {moves ? <MovesList m={moves} index={index} big /> : <ul className="hi-lines">{block.lines.map((l, j) => <li key={j}>{l}</li>)}</ul>}
         </section>
         <CompleteBlock done last={last} onClick={onNext} />
         {links}
