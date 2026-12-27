@@ -13,6 +13,7 @@ import {
 } from '../domain/run';
 import { swapOptions } from '../domain/build';
 import { GifOverlay } from './Overlays';
+import { WeightInput } from './WeightInput';
 import { useNow } from './hooks';
 import { beep } from './sound';
 
@@ -110,11 +111,10 @@ export function BlockScreen({ run, maxes, onChange, onEditMax, onFinish }: Props
                   return (
                     <label key={k} className={k < done ? 'done' : k === done ? 'now' : ''}>
                       <span>Set {k + 1}{k < done ? ' ✓' : ''}</span>
-                      <input
-                        inputMode="decimal" autoComplete="off" aria-label={`Set ${k + 1} weight in pounds`}
-                        placeholder={lb !== null ? String(lb) : '–'} value={run.weights?.[b]?.[i]?.[k]?.typed ?? lb ?? ''}
-                        onFocus={(ev) => ev.target.select()}
-                        onChange={(ev) => onChange(typeWeight(run, k, ev.target.value))}
+                      <WeightInput
+                        label={`Set ${k + 1} weight in pounds`} hint={lb !== null ? String(lb) : '–'}
+                        value={run.weights?.[b]?.[i]?.[k]?.typed ?? (lb !== null ? String(lb) : '')}
+                        onType={(text) => onChange(typeWeight(run, k, text))}
                       />
                     </label>
                   );
