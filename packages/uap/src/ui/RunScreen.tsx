@@ -5,7 +5,7 @@
 // per set, prefilled from last time; timed holds and drills keep their countdown.
 import { useEffect, useRef, useState } from 'react';
 import {
-  BlockProgress, CompleteBlock, RestBar, RunHeader, RunLinks, modStyle, useWakeLock, workoutClock,
+  BlockProgress, CompleteBlock, NumberBox, RestBar, RunHeader, RunLinks, modStyle, useWakeLock, workoutClock,
 } from '@work-ouch/shell';
 import { phaseOf } from '../domain/program';
 import { hasMax, isCable, maxKey, parseLb } from '../domain/maxes';
@@ -133,7 +133,7 @@ function MaxSheet({ name, current, onSave, onClose }: { name: string; current?: 
   const input = useRef<HTMLInputElement>(null);
   useEffect(() => { input.current?.focus(); }, []);
   return (
-    <div className="sheet-backdrop" onClick={onClose}>
+    <div className="sheet-backdrop top" onClick={onClose}>
       <form className="sheet uap-max-sheet" onClick={(e) => e.stopPropagation()} onSubmit={(e) => { e.preventDefault(); onSave(parseLb(text)); }}>
         <p className="muted">Current max</p>
         <h2>{name}</h2>
@@ -184,13 +184,13 @@ function ExerciseCard({ step, i, run, lifting, max, onChange, onEditMax }: CardP
         <div className="uap-entry">
           <label>
             <span>Weight</span>
-            <input inputMode="decimal" aria-label={`Set ${current + 1} weight`} placeholder="wt" value={sets[current].weight}
-              onChange={(ev) => onChange(setField(run, index, current, 'weight', ev.target.value))} />
+            <NumberBox key={`${index}-${current}`} label={`Set ${current + 1} weight`} hint="wt" value={sets[current].weight}
+              onType={(text) => onChange(setField(run, index, current, 'weight', text))} />
           </label>
           <label>
             <span>Reps</span>
-            <input inputMode="numeric" aria-label={`Set ${current + 1} reps`} placeholder="reps" value={sets[current].reps}
-              onChange={(ev) => onChange(setField(run, index, current, 'reps', ev.target.value))} />
+            <NumberBox key={`${index}-${current}`} inputMode="numeric" label={`Set ${current + 1} reps`} hint="reps" value={sets[current].reps}
+              onType={(text) => onChange(setField(run, index, current, 'reps', text))} />
           </label>
         </div>
       )}

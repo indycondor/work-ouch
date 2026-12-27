@@ -35,7 +35,7 @@ export function MaxSheet({ exerciseId, current, onSave, onClose }: { exerciseId:
   const input = useRef<HTMLInputElement>(null);
   useEffect(() => { input.current?.focus(); }, []);
   return (
-    <div className="sheet-backdrop st-max-backdrop" onClick={onClose}>
+    <div className="sheet-backdrop top" onClick={onClose}>
       <form className="sheet st-max-sheet" onClick={(e) => e.stopPropagation()} onSubmit={(e) => { e.preventDefault(); onSave(parseLb(text)); }}>
         <p className="muted">Current max</p>
         <h2>{nameOf(exerciseId)}</h2>

@@ -2,7 +2,7 @@
 // weight per set (the current max unless changed), Complete set and a rest timer that never blocks, GIF, Swap.
 import { useEffect, useRef, useState } from 'react';
 import {
-  BlockProgress, CompleteBlock, RestBar, RunHeader, RunLinks, modStyle, useWakeLock, workoutClock,
+  BlockProgress, CompleteBlock, NumberBox, RestBar, RunHeader, RunLinks, modStyle, useWakeLock, workoutClock,
 } from '@work-ouch/shell';
 import { blockHow, codeOf, nameOf, setupTitle } from '../domain/build';
 import { cueFor, exerciseById, hasMax } from '../domain/library';
@@ -13,7 +13,6 @@ import {
 } from '../domain/run';
 import { swapOptions } from '../domain/build';
 import { GifOverlay } from './Overlays';
-import { WeightInput } from './WeightInput';
 import { useNow } from './hooks';
 import { beep } from './sound';
 
@@ -111,9 +110,9 @@ export function BlockScreen({ run, maxes, onChange, onEditMax, onFinish }: Props
                   return (
                     <label key={k} className={k < done ? 'done' : k === done ? 'now' : ''}>
                       <span>Set {k + 1}{k < done ? ' ✓' : ''}</span>
-                      <WeightInput
+                      <NumberBox
                         label={`Set ${k + 1} weight in pounds`} hint={lb !== null ? String(lb) : '–'}
-                        value={run.weights?.[b]?.[i]?.[k]?.typed ?? (lb !== null ? String(lb) : '')}
+                        value={run.weights?.[b]?.[i]?.[k]?.typed || (lb !== null ? String(lb) : '')}
                         onType={(text) => onChange(typeWeight(run, k, text))}
                       />
                     </label>

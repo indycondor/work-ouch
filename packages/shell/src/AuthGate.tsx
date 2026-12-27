@@ -4,6 +4,7 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import { ensurePersonalGroup, firebaseConfigured, signIn, watchUser, type User } from '@work-ouch/cloud';
 import { useOnline } from './useOnline';
+import { useSteadyKeyboard } from './keyboard';
 import { BuildFooter } from './BuildFooter';
 
 export interface Session {
@@ -21,6 +22,7 @@ export function useSession(): Session {
 }
 
 export function AuthGate(props: { appName: string; children: ReactNode }) {
+  useSteadyKeyboard();
   return (
     <>
       <Gate {...props} />

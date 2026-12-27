@@ -87,9 +87,7 @@
 .st-gif-note { margin: 0; text-align: center; color: #d1d5db; font-size: 14px; }
 .st-gif-close { max-width: 480px; width: 100%; margin: 0 auto; min-height: 52px; border: 0; border-radius: 14px; background: #fff; color: #111827; font: inherit; font-size: 17px; font-weight: 700; cursor: pointer; }
 /* Max editor and list */
-/* At the top, so the keyboard never covers it and the phone has no reason to scroll. */
-.st-max-backdrop { align-items: flex-start; z-index: 30; }
-.st-max-sheet { display: flex; flex-direction: column; gap: 12px; border-radius: 0 0 18px 18px; padding: calc(env(safe-area-inset-top) + 16px) 16px 16px; }
+.st-max-sheet { display: flex; flex-direction: column; gap: 12px; }
 .st-max-sheet p, .st-max-sheet h2 { margin: 0; }
 .st-max-sheet input { min-height: 56px; border: 1.5px solid var(--st); border-radius: 12px; padding: 0 14px; font: inherit; font-size: 24px; font-weight: 700;
   background: var(--surface); color: var(--text); }

@@ -9,6 +9,7 @@ export { MODULES, MODULE_ORDER } from './modules';
 export { ModuleHome } from './ModuleHome';
 export { ModuleHeader } from './ModuleHeader';
 export { useWakeLock } from './useWakeLock';
+export { NumberBox } from './NumberBox';
 export { BuildFooter } from './BuildFooter';
 export { DownshiftOffer } from './DownshiftOffer';
 export {
