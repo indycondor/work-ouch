@@ -42,7 +42,7 @@ export function StrengthHome({ onBack }: { onBack?: () => void }) {
     body = (
       <FinishScreen
         run={run}
-        onSave={() => { saveWorkout(groupId, user.uid, run, localIsoDay(new Date()), Date.now()); setRun(null); setFinishing(false); }}
+        onSave={() => { saveWorkout(groupId, user.uid, run, (id) => maxes[id]?.lb, localIsoDay(new Date()), Date.now()); setRun(null); setFinishing(false); }}
         onBackToWorkout={() => setFinishing(false)}
         onDiscard={() => { setRun(null); setFinishing(false); }}
       />

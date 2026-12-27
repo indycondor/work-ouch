@@ -1,5 +1,5 @@
 // One block at a time (BRD §5): total clock, block progress, tabs between exercises in a superset,
-// sets per exercise with Complete set and a rest timer that never blocks, current max, GIF, Swap.
+// weight per set (the current max unless changed), Complete set and a rest timer that never blocks, GIF, Swap.
 import { useEffect, useRef, useState } from 'react';
 import {
   BlockProgress, CompleteBlock, RestBar, RunHeader, RunLinks, modStyle, useWakeLock, workoutClock,
@@ -8,8 +8,8 @@ import { blockHow, codeOf, nameOf, setupTitle } from '../domain/build';
 import { cueFor, exerciseById, hasMax } from '../domain/library';
 import type { StrengthMax } from '../domain/maxes';
 import {
-  blockDone, completeBlock, completeSet, exerciseDone, goToBlock, isLastBlock, restLeft, showExercise, skipRest,
-  swapInRun, type ActiveRun,
+  blockDone, completeBlock, completeSet, exerciseDone, goToBlock, isLastBlock, restLeft, setWeight, showExercise, skipRest,
+  swapInRun, typeWeight, type ActiveRun,
 } from '../domain/run';
 import { swapOptions } from '../domain/build';
 import { GifOverlay } from './Overlays';
@@ -40,6 +40,7 @@ export function BlockScreen({ run, maxes, onChange, onEditMax, onFinish }: Props
   const left = restLeft(run, now);
   const last = isLastBlock(run);
   const max = maxes[p.id];
+  const maxOf = (id: string) => maxes[id]?.lb;
   const canSwap = swapOptions(run.workout, b, i).length > 0;
 
   // Rest countdown: 3-2-1 beeps, then a long tone and a buzz.
@@ -97,6 +98,30 @@ export function BlockScreen({ run, maxes, onChange, onEditMax, onFinish }: Props
             <div><span>Reps</span><b>{p.target}</b></div>
             <div><span>Rest</span><b>{p.restLabel}</b></div>
           </div>
+          {e && hasMax(e) && (
+            <div className="st-weights">
+              <div className="st-weights-head">
+                <span>Weight (lb)</span>
+                <button onClick={() => onEditMax(p.id)}>{max ? `Max ${max.lb} · Edit` : 'Set your max'}</button>
+              </div>
+              <div className="st-weights-row" style={{ gridTemplateColumns: `repeat(${p.sets}, minmax(0, 1fr))` }}>
+                {Array.from({ length: p.sets }, (_, k) => {
+                  const lb = setWeight(run, b, i, k, maxOf);
+                  return (
+                    <label key={k} className={k < done ? 'done' : k === done ? 'now' : ''}>
+                      <span>Set {k + 1}{k < done ? ' ✓' : ''}</span>
+                      <input
+                        inputMode="decimal" autoComplete="off" aria-label={`Set ${k + 1} weight in pounds`}
+                        placeholder={lb !== null ? String(lb) : '–'} value={run.weights?.[b]?.[i]?.[k]?.typed ?? lb ?? ''}
+                        onFocus={(ev) => ev.target.select()}
+                        onChange={(ev) => onChange(typeWeight(run, k, ev.target.value))}
+                      />
+                    </label>
+                  );
+                })}
+              </div>
+            </div>
+          )}
           <div className="st-sets">
             <div className="st-sets-main">
               <b>{allSets ? `All ${p.sets} sets done` : `Set ${done + 1} of ${p.sets}`}</b>
@@ -104,18 +129,12 @@ export function BlockScreen({ run, maxes, onChange, onEditMax, onFinish }: Props
                 {Array.from({ length: p.sets }, (_, k) => <i key={k} className={k < done ? 'done' : ''} />)}
               </div>
             </div>
-            <button className={allSets ? 'st-undo' : 'st-set-btn'} onClick={() => onChange(completeSet(run, Date.now(), code))}>
+            <button className={allSets ? 'st-undo' : 'st-set-btn'} onClick={() => onChange(completeSet(run, Date.now(), code, maxOf))}>
               {allSets ? 'Undo set' : 'Complete set'}
             </button>
           </div>
           <p className="st-cue">{cueFor(p.id)}</p>
           {e && <p className="st-equip">{e.equipment}</p>}
-          {e && hasMax(e) && (
-            <div className="st-max">
-              <div><span>Your max</span><b>{max ? `${max.lb} lb` : 'Set your max'}</b></div>
-              <button onClick={() => onEditMax(p.id)}>{max ? 'Edit' : 'Set max'}</button>
-            </div>
-          )}
           <button className="st-outline" onClick={() => setGif(true)}>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
             Show GIF

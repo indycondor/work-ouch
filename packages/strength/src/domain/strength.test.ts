@@ -6,7 +6,7 @@ import {
 } from './build';
 import {
   begin, blockDone, blocksCompleted, canSave, completeBlock, completeSet, completionTitle, goToBlock, isLastBlock,
-  logBlocks, newRun, swapInRun,
+  logBlocks, newRun, setWeight, swapInRun, typeWeight,
 } from './run';
 import type { Length, Level, Place } from './library';
 
@@ -220,5 +220,57 @@ describe('running a workout', () => {
     const s = swapInRun(r, seeded(5));
     expect(s.workout.blocks[0][0].id).not.toBe(r.workout.blocks[0][0].id);
     expect(s.sets[0][0]).toBe(0);
+  });
+});
+
+describe('weight per set', () => {
+  const setup: Setup = { focus: 'upper', length: 'short', level: 'medium', place: 'home' };
+  const pick = (id: string) => ({ ...buildWorkout(setup, seeded(4)).blocks[0][0], id, sets: 3 });
+  const w = { setup, blocks: [[pick('U-PUSH-05')], [pick('U-PUSH-01')]] }; // DB bench, then push-ups
+  const code = () => 'A';
+  const max = (lb?: number) => () => lb;
+  const row = (r: ReturnType<typeof newRun>, m?: number) => [0, 1, 2].map((k) => setWeight(r, 0, 0, k, max(m)));
+
+  it('assumes the max for every set', () => {
+    let r = begin(newRun(w), 0);
+    expect(row(r, 50)).toEqual([50, 50, 50]);
+    r = completeSet(completeSet(r, 1, code, max(50)), 2, code, max(50));
+    expect(logBlocks(r, max(50))[0].exercises[0]).toMatchObject({ setsDone: 2, weightsLb: [50, 50] });
+  });
+
+  it('carries a typed weight to the later sets, and clearing it goes back to the max', () => {
+    let r = typeWeight(begin(newRun(w), 0), 1, '42.5');
+    expect(row(r, 50)).toEqual([50, 42.5, 42.5]);
+    r = typeWeight(r, 1, '');
+    expect(row(r, 50)).toEqual([50, 50, 50]);
+  });
+
+  it('keeps completed sets when the max changes, and lets them be corrected', () => {
+    let r = completeSet(begin(newRun(w), 0), 1, code, max(50));
+    expect(row(r, 55)).toEqual([50, 55, 55]);
+    r = typeWeight(r, 0, '45');
+    expect(logBlocks(r, max(55))[0].exercises[0].weightsLb).toEqual([45]);
+  });
+
+  it('forgets the kept weight when a set is undone', () => {
+    let r = begin(newRun(w), 0);
+    for (let k = 0; k < 4; k++) r = completeSet(r, k, code, max(50));
+    expect(r.sets[0][0]).toBe(2);
+    expect(row(r, 55)).toEqual([50, 50, 55]);
+  });
+
+  it('logs null without a max, and no weights for unweighted exercises', () => {
+    let r = completeSet(begin(newRun(w), 0), 1, code);
+    r = completeSet(goToBlock(r, 1), 2, code);
+    const log = logBlocks(r);
+    expect(log[0].exercises[0].weightsLb).toEqual([null]);
+    expect(log[1].exercises[0]).not.toHaveProperty('weightsLb');
+  });
+
+  it('starts over on swap, and still works for a run saved before weights existed', () => {
+    const r = typeWeight(begin(newRun(w), 0), 0, '40');
+    expect(row(swapInRun(r, seeded(5)), 50)).toEqual([50, 50, 50]);
+    const old = { ...begin(newRun(w), 0), weights: undefined };
+    expect(row(completeSet(typeWeight(old, 0, '40'), 1, code, max(50)), 50)).toEqual([40, 40, 40]);
   });
 });

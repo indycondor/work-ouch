@@ -2,9 +2,9 @@
 // through saveWorkout(), which logs it to the hub calendar with complete() and keeps the details.
 import { complete, saveStrengthLog } from '@work-ouch/cloud';
 import { newRecordFields } from '@work-ouch/core';
-import { blocksCompleted, completionTitle, logBlocks, type ActiveRun, type StrengthLog } from '../domain/run';
+import { blocksCompleted, completionTitle, logBlocks, type ActiveRun, type MaxOf, type StrengthLog } from '../domain/run';
 
-export function saveWorkout(groupId: string, uid: string, run: ActiveRun, today: string, now: number): void {
+export function saveWorkout(groupId: string, uid: string, run: ActiveRun, maxOf: MaxOf, today: string, now: number): void {
   const logId = crypto.randomUUID();
   const startedAt = run.startedAt ?? now;
   const durationSec = Math.max(60, Math.round((now - startedAt) / 1000));
@@ -18,7 +18,7 @@ export function saveWorkout(groupId: string, uid: string, run: ActiveRun, today:
     completionId: c.id,
     blocksCompleted: blocksCompleted(run),
     blockCount: run.workout.blocks.length,
-    blocks: logBlocks(run),
+    blocks: logBlocks(run, maxOf),
   };
   saveStrengthLog(groupId, log);
 }

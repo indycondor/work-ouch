@@ -42,6 +42,7 @@ Strength is the general strength training module of Work Ouch. Paul picks what t
 - **Set tracking** (Paul, 2026-12-20): sets are tracked **per exercise** (A1 and A2 separately). Each exercise shows "Set 2 of 3" over a segmented progress bar like the block progress bar, with a **Complete set** button to its right. After a tap the rest shows, and in a block with more than one exercise the view moves to the next exercise (A1 → A2 → A1), since supersets alternate (approved by Paul in the mockup, 2026-12-20: "Looks great"). The tabs show each exercise's count (e.g. "A1 Bench Press 1/3"). When all sets are done the button becomes **Undo set**. Complete block turns solid once every exercise's sets are done, but it never blocks. Sets done are saved with the workout.
 - **GIF button** on each exercise opens its animated GIF full screen; tap to close. Exercises without a GIF show "No animation yet" (see §8).
 - **Current max** (Paul, 2026-12-20): every exercise that uses dumbbells, kettlebells, plates (barbell exercises load plates, so they count too) or a cable machine (Paul, 2026-12-21: the weight on the stack) shows Paul's saved current max for it, with an edit button. If none is saved yet, it shows "Set your max". Editing it here saves right away.
+- **Weight per set** (Paul, 2026-12-27): the same exercises show one weight box per set, already filled with the current max, so doing nothing logs the max. Typing another weight carries to the later sets of that exercise; clearing the box goes back to the default. Completed sets can still be corrected, and changing the max doesn't rewrite them. With no max saved the boxes start empty. The max and its edit button sit above the boxes. Reps aren't typed in; the target is saved with each exercise.
 - **Complete block** moves to the next block. **Back** returns to the previous block. **End workout** stops early (confirmed, and can be undone for a few seconds like UAP).
 - On the last block the button is **Complete workout**.
 - Screen stays on where supported. Progress is kept on the device, so a sleeping phone or a reload picks up at the same block (as Challenges does).
@@ -94,7 +95,7 @@ What this means for building workouts:
 
 ## 9. Data
 - Follows the sync rules in `packages/core` (UUID ids, `ownerId`, timestamps, soft deletes), through `@work-ouch/cloud`.
-- Current maxes: per person, per exercise (§5a). Saved per workout: focus, length and level picked, date, start/end time, the blocks and exercises as laid out, which blocks were completed, and sets done per exercise.
+- Current maxes: per person, per exercise (§5a). Saved per workout: focus, length and level picked, date, start/end time, the blocks and exercises as laid out, which blocks were completed, sets done per exercise, and the weight of each completed set (`weightsLb`, pounds).
 - Main BRD §7 asked for weights and reps per set with suggested progression. This flow doesn't need them; Q5 asks whether they stay in v1.
 
 ## 10. Open questions (each with a proposed default)
@@ -102,7 +103,7 @@ What this means for building workouts:
 2. **How many blocks per length?** **Settled (Paul, 2026-12-20):** Short 4 blocks, Long 7, Extra long 12-14; each block 1-3 exercises, 3 sets, rest 60-90 s.
 3. **Warm-up and cool-down blocks?** Proposed default: a warm-up block at the start of every workout and none at the end; content from Paul.
 4. **Shuffle on the layout screen** (new workout, same focus and length)? Proposed default: yes.
-5. **Weights and reps per set, with suggested progression** (main BRD §7)? Proposed default: optional weight entry per exercise, prefilled from last time, no automatic progression in v1 until Paul gives the rules.
+5. **Weights and reps per set, with suggested progression** (main BRD §7)? **Weights settled (Paul, 2026-12-27):** weight per set, defaulted to the max (§5). Suggested progression is still open. Original proposed default: optional weight entry per exercise, prefilled from last time, no automatic progression in v1 until Paul gives the rules.
 6. **Swap an exercise** mid-workout (e.g. station busy, knee sore)? Proposed default: a Swap button that offers another exercise from the same group and equipment.
 7. **GIFs:** link out online (no license needed) or buy a license and ship them for offline use? Proposed default: link out.
 8. **Ending early:** does a partial workout count on the calendar? Proposed default: yes, if at least one block is done, with "3 of 5 blocks" shown.
@@ -125,7 +126,7 @@ What this means for building workouts:
 Built in `packages/strength` from this BRD, the approved mockup and `strength-exercises.md`. Open questions run on their defaults:
 - **Q3 warm-up:** not built yet; waiting on warm-up content from Paul.
 - **Q4 Shuffle:** yes, on the layout screen.
-- **Q5 weights per set:** not in v1; the current max is shown and editable instead.
+- **Q5 weights per set:** not in the first build; added 2026-12-27 (§5).
 - **Q6 Swap:** yes; offers another exercise from the same group at the chosen level and place, not already in the workout.
 - **Q7 GIFs:** loaded online in a full-screen view (not built into the app). 104 of 105 exercises have one (same exercise or a close match, labeled; Paul OK'd close matches, 2026-12-20); Bird dog uses our own animated drawing (`packages/strength/src/drawings/bird-dog.svg`, built in, works offline; Paul, 2026-12-20).
 - **Q8 ending early:** saves if any set or block is done; the calendar title says e.g. "(3 of 5 blocks)".

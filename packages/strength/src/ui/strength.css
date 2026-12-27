@@ -66,11 +66,17 @@
 .st-undo { border: 1px solid var(--border); background: var(--surface); color: var(--muted); }
 .st-cue { margin: 0; font-size: 15px; line-height: 1.4; }
 .st-equip { margin: -8px 0 0; font-size: 13px; color: var(--muted); }
-.st-max { display: flex; align-items: center; justify-content: space-between; border: 1px solid var(--border); border-radius: 12px; padding: 6px 6px 6px 12px; }
-.st-max div { display: flex; flex-direction: column; }
-.st-max span { font-size: 12px; color: var(--muted); }
-.st-max b { font-size: 17px; }
-.st-max button, .st-max-row button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 10px; background: var(--st-soft); color: var(--text);
+.st-weights { display: flex; flex-direction: column; gap: 6px; }
+.st-weights-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.st-weights-head span { font-size: 15px; font-weight: 700; }
+.st-weights-head button { min-height: 44px; padding: 0 4px; border: 0; background: transparent; color: var(--st); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+.st-weights-row { display: grid; gap: 8px; }
+.st-weights-row label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
+.st-weights-row input { width: 100%; box-sizing: border-box; min-height: 48px; border: 1.5px solid var(--border); border-radius: 12px; padding: 0 6px;
+  background: var(--surface); color: var(--text); font: inherit; font-size: 18px; font-weight: 700; text-align: center; }
+.st-weights-row .now input { border-color: var(--st); }
+.st-weights-row .done input { background: var(--st-soft); }
+.st-max-row button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 10px; background: var(--st-soft); color: var(--text);
   font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
 /* GIF overlay */
 .st-gif h2 { margin: 0; font-size: 20px; text-align: center; }

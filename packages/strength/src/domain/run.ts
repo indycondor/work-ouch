@@ -1,7 +1,15 @@
 // The workout in progress (BRD §5): which block, which exercise, sets done per exercise, the rest
 // timer, and which blocks were completed. Pure: the caller passes the time in.
 import type { SyncedRecord } from '@work-ouch/core';
+import { exerciseById, hasMax } from './library';
+import { parseLb } from './maxes';
 import { nameOf, setupTitle, swapExercise, type Rng, type Setup, type Workout } from './build';
+
+/** One set's weight: what Paul typed (if anything), and the weight in the box when the set was completed. */
+export interface SetWeight { typed?: string; used?: number }
+
+/** Saved current max of an exercise in pounds, if there is one. */
+export type MaxOf = (exerciseId: string) => number | undefined;
 
 export interface ActiveRun {
   workout: Workout;
@@ -10,6 +18,8 @@ export interface ActiveRun {
   ex: number;
   /** sets[b][i] = sets done of exercise i in block b. */
   sets: number[][];
+  /** weights[b][i][k] = weight of set k. Missing in runs started before weights were logged. */
+  weights?: (SetWeight | null)[][][];
   /** completed[b] = Complete block was tapped for block b. */
   completed: boolean[];
   startedAt: number | null;
@@ -20,6 +30,7 @@ export function newRun(workout: Workout): ActiveRun {
   return {
     workout, block: null, ex: 0,
     sets: workout.blocks.map((b) => b.map(() => 0)),
+    weights: workout.blocks.map((b) => b.map((p) => Array.from({ length: p.sets }, () => null))),
     completed: workout.blocks.map(() => false),
     startedAt: null, rest: null,
   };
@@ -41,17 +52,47 @@ export function blockDone(run: ActiveRun, b: number): boolean {
 const setAt = (sets: number[][], b: number, i: number, v: number) =>
   sets.map((row, k) => (k === b ? row.map((x, j) => (j === i ? v : x)) : row));
 
+function putWeight(run: ActiveRun, b: number, i: number, k: number, change: SetWeight): ActiveRun {
+  const weights = run.workout.blocks.map((blk, bb) => blk.map((p, ii) => Array.from({ length: p.sets }, (_, kk) => {
+    const cur = run.weights?.[bb]?.[ii]?.[kk] ?? null;
+    return bb === b && ii === i && kk === k ? { ...cur, ...change } : cur;
+  })));
+  return { ...run, weights };
+}
+
+/** Types a weight for set k of the shown exercise; an empty box goes back to the default. */
+export function typeWeight(run: ActiveRun, k: number, text: string): ActiveRun {
+  return run.block === null ? run : putWeight(run, run.block, run.ex, k, { typed: text });
+}
+
+/**
+ * The weight of set k in pounds: what was typed for it, else what it was completed with, else the
+ * last weight typed for an earlier set of this exercise, else the current max. Null when unknown.
+ */
+export function setWeight(run: ActiveRun, b: number, i: number, k: number, maxOf: MaxOf): number | null {
+  const row = run.weights?.[b]?.[i] ?? [];
+  const typed = (j: number) => parseLb(row[j]?.typed ?? '');
+  const own = typed(k) ?? row[k]?.used;
+  if (own != null) return own;
+  for (let j = k - 1; j >= 0; j--) {
+    const lb = typed(j);
+    if (lb !== null) return lb;
+  }
+  return maxOf(run.workout.blocks[b][i].id) ?? null;
+}
+
 /**
  * Complete set: counts a set for the shown exercise, starts its rest, and in a superset moves to
  * the next exercise that still has sets left (A1 → A2 → A1). Once all sets are done it undoes one.
+ * The set keeps the weight it was done with, so changing the max later doesn't rewrite it.
  */
-export function completeSet(run: ActiveRun, now: number, codeOf: (i: number) => string): ActiveRun {
+export function completeSet(run: ActiveRun, now: number, codeOf: (i: number) => string, maxOf: MaxOf = () => undefined): ActiveRun {
   const b = run.block;
   if (b === null) return run;
   const i = run.ex;
   const p = run.workout.blocks[b][i];
   const done = run.sets[b][i];
-  if (done >= p.sets) return { ...run, sets: setAt(run.sets, b, i, done - 1), rest: null };
+  if (done >= p.sets) return { ...putWeight(run, b, i, done - 1, { used: undefined }), sets: setAt(run.sets, b, i, done - 1), rest: null };
   const sets = setAt(run.sets, b, i, done + 1);
   const n = run.workout.blocks[b].length;
   let ex = i;
@@ -61,7 +102,7 @@ export function completeSet(run: ActiveRun, now: number, codeOf: (i: number) => 
   }
   const allDone = run.workout.blocks[b].every((q, j) => sets[b][j] >= q.sets);
   const rest = allDone ? null : { until: now + p.restSec * 1000, sec: p.restSec, next: ex !== i ? codeOf(ex) : null };
-  return { ...run, sets, ex, rest };
+  return { ...putWeight(run, b, i, done, { used: setWeight(run, b, i, done, maxOf) ?? undefined }), sets, ex, rest };
 }
 
 export function showExercise(run: ActiveRun, i: number): ActiveRun {
@@ -99,7 +140,8 @@ export function swapInRun(run: ActiveRun, rng: Rng): ActiveRun {
   if (b === null) return run;
   const workout = swapExercise(run.workout, b, run.ex, rng);
   if (workout === run.workout) return run;
-  return { ...run, workout, sets: setAt(run.sets, b, run.ex, 0), rest: null };
+  const weights = run.weights?.map((blk, k) => (k === b ? blk.map((row, j) => (j === run.ex ? [] : row)) : blk));
+  return { ...run, workout, weights, sets: setAt(run.sets, b, run.ex, 0), rest: null };
 }
 
 export function blocksCompleted(run: ActiveRun): number {
@@ -112,6 +154,16 @@ export function canSave(run: ActiveRun): boolean {
 }
 
 // --- Saved record (BRD §9) ---------------------------------------------------------------------
+export interface LoggedExercise {
+  id: string;
+  name: string;
+  sets: number;
+  target: string;
+  setsDone: number;
+  /** Pounds per completed set (null = not known). Only on exercises that have a max. */
+  weightsLb?: (number | null)[];
+}
+
 export interface StrengthLog extends SyncedRecord {
   date: string;
   setup: Setup;
@@ -120,7 +172,7 @@ export interface StrengthLog extends SyncedRecord {
   completionId: string;
   blocksCompleted: number;
   blockCount: number;
-  blocks: { completed: boolean; exercises: { id: string; name: string; sets: number; target: string; setsDone: number }[] }[];
+  blocks: { completed: boolean; exercises: LoggedExercise[] }[];
 }
 
 export function completionTitle(run: ActiveRun): string {
@@ -129,9 +181,16 @@ export function completionTitle(run: ActiveRun): string {
   return `Strength · ${setupTitle(run.workout.setup)}${done < total ? ` (${done} of ${total} blocks)` : ''}`;
 }
 
-export function logBlocks(run: ActiveRun): StrengthLog['blocks'] {
+export function logBlocks(run: ActiveRun, maxOf: MaxOf = () => undefined): StrengthLog['blocks'] {
   return run.workout.blocks.map((blk, b) => ({
     completed: run.completed[b],
-    exercises: blk.map((p, i) => ({ id: p.id, name: nameOf(p.id), sets: p.sets, target: p.target, setsDone: run.sets[b][i] })),
+    exercises: blk.map((p, i) => {
+      const e = exerciseById(p.id);
+      const setsDone = run.sets[b][i];
+      return {
+        id: p.id, name: nameOf(p.id), sets: p.sets, target: p.target, setsDone,
+        ...(e && hasMax(e) ? { weightsLb: Array.from({ length: setsDone }, (_, k) => setWeight(run, b, i, k, maxOf)) } : {}),
+      };
+    }),
   }));
 }
