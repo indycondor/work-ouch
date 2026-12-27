@@ -4,8 +4,8 @@ import { readFileSync } from 'node:fs';
 import {
   assertFails, assertSucceeds, initializeTestEnvironment, type RulesTestEnvironment,
 } from '@firebase/rules-unit-testing';
-import { doc, getDoc, setDoc, Timestamp, updateDoc } from 'firebase/firestore';
-import { afterAll, beforeAll, beforeEach, describe, it } from 'vitest';
+import { deleteDoc, doc, getDoc, setDoc, Timestamp, updateDoc } from 'firebase/firestore';
+import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 
 let env: RulesTestEnvironment;
 const DAY = 24 * 60 * 60 * 1000;
@@ -75,6 +75,46 @@ describe('personal group', () => {
 
   it('a stranger cannot join without a valid invite', async () => {
     await assertFails(updateDoc(doc(as('bob'), 'groups/g1'), { memberIds: ['paul', 'bob'], joinCode: 'made-up' }));
+  });
+});
+
+describe('Apple Health inbox', () => {
+  const KEY = 'a'.repeat(48);
+  const upload = (key: string, id = 'u1') => `groups/g1/healthInbox/${key}/uploads/${id}`;
+  beforeEach(async () => {
+    await assertSucceeds(setDoc(doc(as('paul'), `groups/g1/healthKeys/${KEY}`), { id: KEY }));
+  });
+
+  it('the Shortcut (signed out) can add text with a live key, and Paul can read it', async () => {
+    await assertSucceeds(setDoc(doc(anon(), upload(KEY)), { text: 'row' }));
+    await assertSucceeds(getDoc(doc(as('paul'), upload(KEY))));
+  });
+
+  it('works through the plain REST call the Shortcut makes', async () => {
+    const post = (key: string) => fetch(
+      `http://127.0.0.1:8080/v1/projects/demo-work-ouch/databases/(default)/documents/groups/g1/healthInbox/${key}/uploads`,
+      { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ fields: { text: { stringValue: 'a|b\nc|d' } } }) },
+    );
+    expect((await post(KEY)).status).toBe(200);
+    expect((await post('b'.repeat(48))).status).toBe(403);
+  });
+
+  it('the key gives no reading, changing or deleting', async () => {
+    await assertSucceeds(setDoc(doc(anon(), upload(KEY)), { text: 'row' }));
+    await assertFails(getDoc(doc(anon(), upload(KEY))));
+    await assertFails(setDoc(doc(anon(), upload(KEY)), { text: 'other' }));
+    await assertFails(deleteDoc(doc(anon(), upload(KEY))));
+    await assertFails(getDoc(doc(anon(), `groups/g1/healthKeys/${KEY}`)));
+    await assertFails(getDoc(doc(as('bob'), upload(KEY))));
+  });
+
+  it('refuses wrong or stopped keys, extra fields and oversized text', async () => {
+    await assertFails(setDoc(doc(anon(), upload('b'.repeat(48))), { text: 'row' }));
+    await assertFails(setDoc(doc(anon(), upload(KEY)), { text: 'row', x: 1 }));
+    await assertFails(setDoc(doc(anon(), upload(KEY)), { text: 'x'.repeat(20001) }));
+    await assertFails(setDoc(doc(anon(), 'groups/g1/healthKeys/' + 'c'.repeat(48)), { id: 'c' }));
+    await assertSucceeds(updateDoc(doc(as('paul'), `groups/g1/healthKeys/${KEY}`), { deletedAt: 1 }));
+    await assertFails(setDoc(doc(anon(), upload(KEY, 'u2')), { text: 'row' }));
   });
 });
 

@@ -35,6 +35,8 @@ groups/{gid}/ptPicks/{setId}    { exerciseIds[], updatedAt }  last PT pick per s
 groups/{gid}/challengeRuns/{id} { challengeId, name, uid, startedAt, totalMs, splitsMs[], count?, completionId, updatedAt }  saved challenge attempt; its completion has detailRecordId = id
 groups/{gid}/breathingSessions|breathingPimax|breathingDays|breathingTests/{id}  Breathing records (sessions carry kind: imst/emst/warmup/downshift/box, missing = imst; tests are PEmax and breath-hold; sessions and plan days carry completionId)
 groups/{gid}/breathing/settings  Breathing settings (device, targets)
+groups/{gid}/healthKeys/{key}   Apple Health sync address: SyncedRecord whose id is the secret (48 hex); deletedAt = stopped
+groups/{gid}/healthInbox/{key}/uploads/{id} { text }  posted by the iPhone Shortcut without sign-in (create only, needs a live key); first line = time sent, then one workout per line, `start|end|type|kcal|avgHR|maxHR|source`; the same workout can arrive many times, so merge by start time (apps/hub/src/domain/health.ts)
 groups/{gid}/ptPhotos/{key}     retired: held photos imported by an earlier version; no longer read or written
 invites/{code}                  (pattern; unused in v1)
 ```

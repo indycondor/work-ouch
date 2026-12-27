@@ -10,6 +10,7 @@ import { StrengthHome } from '@work-ouch/strength';
 import { PtHome } from '@work-ouch/pt';
 import { ChallengesHome } from '@work-ouch/challenges';
 import { TodayHome } from './TodayHome';
+import { HealthScreen } from './HealthScreen';
 import { CalendarScreen } from './CalendarScreen';
 
 function Modules() {
@@ -21,6 +22,7 @@ function Modules() {
     <Routes>
       <Route path="/" element={<TodayHome />} />
       <Route path="/calendar" element={<CalendarScreen />} />
+      <Route path="/health" element={<HealthScreen />} />
       <Route path="/hiit" element={<HiitHome onBack={back} onCooldown={cooldown} />} />
       <Route path="/uap" element={<UapHome onBack={back} onCooldown={cooldown} />} />
       <Route path="/strength" element={<StrengthHome onBack={back} />} />

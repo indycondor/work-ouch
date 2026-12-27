@@ -6,7 +6,7 @@ import {
 import {
   collection, doc, getDoc, onSnapshot, orderBy, query, setDoc,
 } from 'firebase/firestore';
-import { live, restore, softDelete, type WorkoutCompletion } from '@work-ouch/core';
+import { live, newRecordFields, restore, softDelete, type SyncedRecord, type WorkoutCompletion } from '@work-ouch/core';
 import { auth, db } from './firebase';
 import type { GroupDoc, UserDoc } from './model';
 
@@ -201,4 +201,29 @@ export function saveStrengthMax(gid: string, max: { exerciseId: string }): void 
 
 export function saveStrengthLog(gid: string, log: { id: string }): void {
   void setDoc(doc(db, 'groups', gid, 'strengthLogs', log.id), plain(log));
+}
+
+// --- Apple Health: workouts posted by the iPhone Shortcut -------------------------------------
+// groups/{gid}/healthKeys/{key} = a sync address (SyncedRecord; its id is the secret, soft-deleted when stopped)
+// groups/{gid}/healthInbox/{key}/uploads/{id} = { text }, one workout per line (parsed by the hub's domain/health.ts)
+export function watchHealthKeys(gid: string, cb: (keys: SyncedRecord[]) => void): () => void {
+  return onSnapshot(collection(db, 'groups', gid, 'healthKeys'), (snap) => cb(live(snap.docs.map((d) => d.data() as SyncedRecord))));
+}
+
+/** Awaited: the address must exist on the server before the Shortcut can use it. */
+export async function createHealthKey(gid: string, ownerId: string, now: number): Promise<void> {
+  const bytes = crypto.getRandomValues(new Uint8Array(24));
+  const key = Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
+  await setDoc(doc(db, 'groups', gid, 'healthKeys', key), newRecordFields(key, now, ownerId));
+}
+
+/** Awaited, so "stopped" is only shown once the server refuses the old address. */
+export async function stopHealthKey(gid: string, key: SyncedRecord, now: number): Promise<void> {
+  await setDoc(doc(db, 'groups', gid, 'healthKeys', key.id), softDelete(key, now));
+}
+
+/** The raw text of every upload made with this key. */
+export function watchHealthUploads(gid: string, key: string, cb: (texts: string[]) => void): () => void {
+  return onSnapshot(collection(db, 'groups', gid, 'healthInbox', key, 'uploads'), (snap) =>
+    cb(snap.docs.map((d) => (d.data() as { text: string }).text)));
 }

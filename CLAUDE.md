@@ -23,7 +23,7 @@ Requirements are being settled by interview in `work-ouch-brd.md` (read it befor
 - **Exercise content comes from Paul** for UAP, HIIT, Strength and PT. Don't invent exercises or programs. Exception: Strength's library is Claude's recommendation, approved by Paul exercise by exercise (2026-12-20); any change goes through `docs/strength-exercises.md` and Paul's review.
 - **Orange Theory:** one tap marks a day as an OTF workout; counts as complete.
 - **Challenges** (people posting their times) are a possible future feature. Not in scope now; just don't design them out.
-- **Apple Health:** deferred. All completions go through one completion service per app.
+- **Apple Health:** writing to Health is deferred. Reading Apple Watch workouts in works through an iPhone Shortcut plus the free Actions app (Paul, 2026-12-27; hub page `/health`). All completions go through one completion service per app.
 - **Honest framing:** IMST builds respiratory strength; cardio drives VO2max. Never claim to measure VO2max.
 
 ## Architecture pattern
@@ -40,6 +40,8 @@ Follows the Free-Tier Family PWA pattern (copy of `docs/pattern-free-tier-pwa.md
 2. **Several Firebase Hosting sites in one project** (hub now; a module's own site only when Paul shares it). Reason: modules are shareable on their own. Steps to share or un-share: `docs/implementation-design.md` → Hosting. Still to verify: same-origin sign-in on a second site.
 3. **Public challenge results (future) need non-membership rules:** any signed-in user reads, only the author writes their own result. Reason: challenges are open beyond one group. With no Cloud Functions, results can't be verified server-side; leaderboards work on trust.
 4. **`packages/breathing` keeps the original app's layout and look** (`src/features`, a Zustand store, its own dark styles scoped under `.br-app`, nested routes under `/breathing/*`). Reason: Paul likes the original as it is (2026-12-19). Its storage now goes through `@work-ouch/cloud` (`watchBreathing`/`saveBreathing`), and every completion goes through its `services/completionService.ts`, which also logs to the hub with `complete()`.
+
+5. **The Apple Health inbox accepts writes without sign-in** (`healthInbox/{key}/uploads`). Reason: an iPhone Shortcut can't do Google sign-in, and Cloud Functions aren't free. The random key made in the app is the credential: it can only add small text documents, never read, and Paul can stop it in the app. Never commit a key or a full sync address (this repo is public).
 
 ## Working agreement
 - Commit and push directly to `main` (Paul's go-ahead, 2026-12-17). Since 2026-12-19 every push to `main` deploys the hub automatically, so only push to `main` what builds and passes tests. Use a short-lived branch only for big or risky changes (e.g. the Breathing restructure, experiments), and merge it into `main` once Paul has tried it.

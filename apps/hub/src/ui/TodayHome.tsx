@@ -89,6 +89,7 @@ export function TodayHome() {
         >
           {otfToday ? 'Orange Theory logged today ✓' : 'Went to Orange Theory today'}
         </button>
+        <Link to="/health" className="week-link">Apple Health sync</Link>
       </main>
       {toast}
     </>
