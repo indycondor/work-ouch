@@ -3,4 +3,5 @@
 export { firebaseConfigured } from './firebase';
 export * from './repo';
 export { complete } from './completionService';
+export { healthUploadUrl } from './config';
 export type { GroupDoc, UserDoc } from './model';

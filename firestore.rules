@@ -39,6 +39,18 @@ service cloud.firestore {
         && get(/databases/$(database)/documents/invites/$(request.resource.data.joinCode)).data.expiresAt > request.time;
       allow delete: if false;
 
+      // Apple Health inbox: an iPhone Shortcut can't sign in, so it posts to a path holding a
+      // secret random key a member made in the app. The key only allows adding one small text
+      // document: no reading, changing or deleting. Stopping the sync (deletedAt) ends it at once.
+      match /healthInbox/{key}/uploads/{id} {
+        allow create: if key.size() >= 32
+          && !('deletedAt' in get(/databases/$(database)/documents/groups/$(gid)/healthKeys/$(key)).data)
+          && request.resource.data.keys().hasOnly(['text'])
+          && request.resource.data.text is string
+          && request.resource.data.text.size() > 0
+          && request.resource.data.text.size() <= 20000;
+      }
+
       // Subcollections only. NEVER bare {document=**}: in v2 it also matches the group doc itself.
       match /{sub}/{document=**} { allow read, write: if isMember(gid); }
     }
