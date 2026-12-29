@@ -1,14 +1,14 @@
-// Small shared pieces: the full-screen GIF and the max editor (the top bar is the shell's TopBar).
+// Small shared pieces: the exercise GIF and the max editor (the top bar is the shell's TopBar).
 import { useEffect, useRef, useState } from 'react';
-import { GifViewer } from '@work-ouch/shell';
+import { GifPanel } from '@work-ouch/shell';
 import { nameOf } from '../domain/build';
 import { exerciseById, gifFor } from '../domain/library';
 import { parseLb } from '../domain/maxes';
 
-/** The exercise's animated GIF, loaded online (not built into the app: BRD §8, Q7), in the shared viewer. */
-export function GifOverlay({ exerciseId, onClose }: { exerciseId: string; onClose: () => void }) {
+/** Show GIF for one exercise: the animation opens below the button (BRD §8, Q7: loaded online). */
+export function ExerciseGif({ exerciseId }: { exerciseId: string }) {
   const gif = gifFor(exerciseId);
-  return <GifViewer title={nameOf(exerciseId)} url={gif?.url} match={gif?.match} shows={gif?.shows} onClose={onClose} />;
+  return <GifPanel title={nameOf(exerciseId)} url={gif?.url} match={gif?.match} shows={gif?.shows} />;
 }
 
 /** Edit one current max (BRD §5a). Saves right away; an empty box clears it. */

@@ -13,7 +13,7 @@ import {
   setReps, swapInRun, typeReps, typeWeight, type ActiveRun,
 } from '../domain/run';
 import { swapOptions } from '../domain/build';
-import { GifOverlay } from './Overlays';
+import { ExerciseGif } from './Overlays';
 import { useNow } from './hooks';
 import { beep } from './sound';
 
@@ -32,7 +32,6 @@ export function BlockScreen({ run, maxes, onChange, onEditMax, onSetMax, onFinis
   const [news, setNews] = useState<(NewMaxNews & { id: string }) | null>(null);
   useWakeLock();
   const now = useNow(true);
-  const [gif, setGif] = useState(false);
   const b = run.block ?? 0;
   const blk = run.workout.blocks[b];
   const i = Math.min(run.ex, blk.length - 1);
@@ -150,10 +149,7 @@ export function BlockScreen({ run, maxes, onChange, onEditMax, onSetMax, onFinis
           </div>
           <p className="st-cue">{cueFor(p.id)}</p>
           {e && <p className="st-equip">{e.equipment}</p>}
-          <button className="st-outline" onClick={() => setGif(true)}>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
-            Show GIF
-          </button>
+          <ExerciseGif key={p.id} exerciseId={p.id} />
         </section>
 
         <CompleteBlock
@@ -169,7 +165,6 @@ export function BlockScreen({ run, maxes, onChange, onEditMax, onSetMax, onFinis
         </RunLinks>
       </main>
       {run.rest && <RestBar module="strength" left={left} next={run.rest.next ?? undefined} onSkip={() => onChange(skipRest(run))} />}
-      {gif && <GifOverlay exerciseId={p.id} onClose={() => setGif(false)} />}
       {news && <NewMax module="strength" news={news} onDone={() => setNews(null)} onUndo={() => { onSetMax(news.id, news.was); setNews(null); }} />}
     </>
   );

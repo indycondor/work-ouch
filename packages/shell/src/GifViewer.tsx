@@ -1,36 +1,41 @@
-// The full-screen exercise animation, the same in every module (Paul, 2026-12-29: open it in the app,
-// not in a new window). GIFs load online unless built in; tap anywhere, Close or Escape to close.
-import { useEffect, useState } from 'react';
+// The exercise animation, the same in every module. Show GIF opens it right below the button, inside
+// the card, and the button becomes Hide GIF (Paul, 2026-12-29). GIFs load online unless built in.
+import { useEffect, useRef, useState } from 'react';
 import { useOnline } from './useOnline';
 
-export interface GifViewerProps {
+export interface GifPanelProps {
   title: string;
   url?: string;
   /** 'drawing': built into the app, works offline. 'close': a close variant, named in `shows`. */
   match?: 'same' | 'close' | 'drawing';
   shows?: string;
-  onClose: () => void;
 }
 
-export function GifViewer({ title, url, match = 'same', shows, onClose }: GifViewerProps) {
+const play = <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>;
+
+/** The Show GIF / Hide GIF button with the animation opening below it. */
+export function GifPanel({ title, url, match = 'same', shows }: GifPanelProps) {
+  const [open, setOpen] = useState(false);
   const online = useOnline();
-  const [failed, setFailed] = useState(false);
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [onClose]);
+  const [failed, setFailed] = useState<string | null>(null);
+  const panel = useRef<HTMLDivElement>(null);
+  // Opening scrolls just far enough to show the whole animation.
+  useEffect(() => { if (open) panel.current?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' }); }, [open]);
   const local = match === 'drawing';
+  const broken = failed === url;
   return (
-    <div className="wo-gif" role="dialog" aria-modal="true" aria-label={`${title} animation`} onClick={onClose}>
-      <h2>{title}</h2>
-      <div className="wo-gif-frame">
-        {!url && <p>No animation yet</p>}
-        {url && !local && (!online || failed) && <p>The animation needs a connection.</p>}
-        {url && (local || (online && !failed)) && <img src={url} alt={`Animation: ${local ? title : shows ?? title}`} onError={() => setFailed(true)} />}
-      </div>
-      {match === 'close' && shows && <p className="wo-gif-note">Close match: shows {shows}.</p>}
-      <button className="wo-gif-close" onClick={onClose}>Close</button>
-    </div>
+    <>
+      <button className="wo-outline" aria-expanded={open} onClick={() => setOpen(!open)}>{play}{open ? 'Hide GIF' : 'Show GIF'}</button>
+      {open && (
+        <div className="wo-gif-panel" ref={panel}>
+          <div className="wo-gif-frame">
+            {!url && <p>No animation yet</p>}
+            {url && !local && (!online || broken) && <p>The animation needs a connection.</p>}
+            {url && (local || (online && !broken)) && <img src={url} alt={`Animation: ${local ? title : shows ?? title}`} onError={() => setFailed(url)} />}
+          </div>
+          {match === 'close' && shows && <p className="wo-gif-note">Close match: shows {shows}.</p>}
+        </div>
+      )}
+    </>
   );
 }

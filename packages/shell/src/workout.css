@@ -66,14 +66,12 @@ body:has(.wo-rest) .build-footer { padding-bottom: calc(env(safe-area-inset-bott
 .wo-summary span { color: var(--muted); }
 .wo-summary b { text-align: right; }
 .wo-confirm { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0; }
-/* Exercise animation viewer (shared by Strength and UAP) */
-.wo-gif { position: fixed; inset: 0; z-index: 40; background: rgb(17 24 39 / .97); display: flex; flex-direction: column; justify-content: center; gap: 16px;
-  padding: calc(env(safe-area-inset-top) + 24px) 24px calc(env(safe-area-inset-bottom) + 24px); color: #fff; }
-.wo-gif h2 { margin: 0; font-size: 20px; text-align: center; }
-.wo-gif-frame { width: 100%; max-width: 480px; margin: 0 auto; aspect-ratio: 1 / 1; background: #fff; border-radius: 16px; display: grid; place-items: center; overflow: hidden; color: #374151; }
+/* Exercise animation, opened below Show GIF (shared by Strength and UAP) */
+.wo-gif-panel { display: flex; flex-direction: column; gap: 8px; }
+.wo-gif-frame { width: 100%; max-width: 480px; margin: 0 auto; aspect-ratio: 1 / 1; background: #fff; border: 1px solid var(--border); border-radius: 16px;
+  display: grid; place-items: center; overflow: hidden; color: #374151; }
 .wo-gif-frame img { width: 100%; height: 100%; object-fit: contain; }
-.wo-gif-note { margin: 0; text-align: center; color: #d1d5db; font-size: 14px; }
-.wo-gif-close { max-width: 480px; width: 100%; margin: 0 auto; min-height: 52px; border: 0; border-radius: 14px; background: #fff; color: #111827; font: inherit; font-size: 17px; font-weight: 700; cursor: pointer; }
+.wo-gif-note { margin: 0; text-align: center; color: var(--muted); font-size: 14px; }
 /* New-max celebration */
 .wo-newmax { position: fixed; left: 16px; right: 16px; top: calc(env(safe-area-inset-top) + 12px); z-index: 45; max-width: 520px; margin: 0 auto;
   display: flex; align-items: center; gap: 12px; padding: 14px 14px 14px 16px; border-radius: 16px; background: var(--mod-strong); color: #fff;
