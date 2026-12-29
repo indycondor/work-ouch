@@ -1,32 +1,14 @@
 // Small shared pieces: the full-screen GIF and the max editor (the top bar is the shell's TopBar).
 import { useEffect, useRef, useState } from 'react';
-import { useOnline } from '@work-ouch/shell';
+import { GifViewer } from '@work-ouch/shell';
 import { nameOf } from '../domain/build';
 import { exerciseById, gifFor } from '../domain/library';
 import { parseLb } from '../domain/maxes';
 
-/** The exercise's animated GIF, loaded online (not built into the app: BRD §8, Q7). Tap to close. */
+/** The exercise's animated GIF, loaded online (not built into the app: BRD §8, Q7), in the shared viewer. */
 export function GifOverlay({ exerciseId, onClose }: { exerciseId: string; onClose: () => void }) {
   const gif = gifFor(exerciseId);
-  const online = useOnline();
-  const [failed, setFailed] = useState(false);
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [onClose]);
-  return (
-    <div className="st-gif" role="dialog" aria-modal="true" aria-label={`${nameOf(exerciseId)} animation`} onClick={onClose}>
-      <h2>{nameOf(exerciseId)}</h2>
-      <div className="st-gif-frame">
-        {!gif && <p>No animation yet</p>}
-        {gif && gif.match !== 'drawing' && (!online || failed) && <p>The animation needs a connection.</p>}
-        {gif && (gif.match === 'drawing' || (online && !failed)) && <img src={gif.url} alt={gif.match === 'drawing' ? `Animation: ${nameOf(exerciseId)}` : `Animation: ${gif.shows}`} onError={() => setFailed(true)} />}
-      </div>
-      {gif?.match === 'close' && <p className="st-gif-note">Close match: shows {gif.shows}.</p>}
-      <button className="st-gif-close" onClick={onClose}>Close</button>
-    </div>
-  );
+  return <GifViewer title={nameOf(exerciseId)} url={gif?.url} match={gif?.match} shows={gif?.shows} onClose={onClose} />;
 }
 
 /** Edit one current max (BRD §5a). Saves right away; an empty box clears it. */
