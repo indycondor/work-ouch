@@ -7,8 +7,9 @@
 // side, Paul's pick); the weight starts from the max or the set before, reps come from last time.
 import { useEffect, useRef, useState } from 'react';
 import {
-  BlockProgress, CompleteBlock, NumberBox, RestBar, RunHeader, RunLinks, modStyle, useWakeLock, workoutClock,
+  BlockProgress, CompleteBlock, NewMax, NumberBox, RestBar, RunHeader, RunLinks, modStyle, useWakeLock, workoutClock, type NewMaxNews,
 } from '@work-ouch/shell';
+import { beatsMax } from '@work-ouch/core';
 import { phaseOf } from '../domain/program';
 import { hasMax, isCable, maxKey, parseLb } from '../domain/maxes';
 import {
@@ -36,6 +37,7 @@ export function RunScreen({ workout: w, run, onChange, onEnd }: Props) {
   const lifting = w.kind === 'lift' || w.kind === 'core';
   const [maxes, setMax] = useMaxes();
   const [editing, setEditing] = useState<string | null>(null);
+  const [news, setNews] = useState<NewMaxNews | null>(null);
   useEffect(() => { window.scrollTo(0, 0); }, [run.step]);
 
   // Rest countdown: 3-2-1 beeps, then a long tone and a buzz.
@@ -108,7 +110,8 @@ export function RunScreen({ workout: w, run, onChange, onEnd }: Props) {
           onTouchStart={(ev) => { touchX.current = ev.touches[0].clientX; }}
           onTouchEnd={(ev) => onTouchEnd(ev.changedTouches[0].clientX)}
         >
-          <ExerciseCard step={step} i={i} run={run} lifting={lifting} onChange={onChange} onEditMax={setEditing} max={maxes[maxKey(step.items[i].item.name)]?.lb} />
+          <ExerciseCard step={step} i={i} run={run} lifting={lifting} onChange={onChange} onEditMax={setEditing} max={maxes[maxKey(step.items[i].item.name)]?.lb}
+            onNewMax={(name, lb, was) => { setMax(name, lb); setNews({ name, lb, was }); }} />
         </section>
 
         <CompleteBlock done={done} last={last} onClick={completeBlock} />
@@ -121,6 +124,7 @@ export function RunScreen({ workout: w, run, onChange, onEnd }: Props) {
         <RestBar module="uap" left={left} next={run.rest.next} onSkip={() => onChange(clearRest(run))}
           extra={<button onClick={() => onChange(startRest(run, Math.ceil(left / 1000) + 15, Date.now(), run.rest?.next))}>+15 s</button>} />
       )}
+      {news && <NewMax module="uap" news={news} onDone={() => setNews(null)} onUndo={() => { setMax(news.name, news.was); setNews(null); }} />}
       {editing && (
         <MaxSheet name={editing} current={maxes[maxKey(editing)]?.lb} onClose={() => setEditing(null)}
           onSave={(lb) => { setMax(editing, lb); setEditing(null); }} />
@@ -156,9 +160,10 @@ export function MaxSheet({ name, current, onSave, onClose }: { name: string; cur
 interface CardProps {
   step: Step; i: number; run: ActiveRun; lifting: boolean; max?: number;
   onChange: (r: ActiveRun) => void; onEditMax: (name: string) => void;
+  onNewMax: (name: string, lb: number, was: number) => void;
 }
 
-function ExerciseCard({ step, i, run, lifting, max, onChange, onEditMax }: CardProps) {
+function ExerciseCard({ step, i, run, lifting, max, onChange, onEditMax, onNewMax }: CardProps) {
   const { index, item, dose } = step.items[i];
   const sets = run.sets[index] ?? [];
   const nDone = sets.filter((e) => e.done).length;
@@ -213,7 +218,13 @@ function ExerciseCard({ step, i, run, lifting, max, onChange, onEditMax }: CardP
             {sets.map((e, k) => <i key={k} className={e.done ? 'done' : ''} />)}
           </div>
         </div>
-        <button className={all ? 'uap-undo' : 'uap-set-btn'} onClick={() => onChange(completeSet(showItem(run, i), step, Date.now(), maxOf))}>
+        <button className={all ? 'uap-undo' : 'uap-set-btn'} onClick={() => {
+          if (!all && maxed && max != null) {
+            const lb = beatsMax(max, setWeight(run, index, current, max), Number.parseInt(setReps(run, index, current), 10) || null, dose.reps);
+            if (lb !== null) onNewMax(item.name, lb, max);
+          }
+          onChange(completeSet(showItem(run, i), step, Date.now(), maxOf));
+        }}>
           {all ? 'Undo set' : 'Complete set'}
         </button>
       </div>

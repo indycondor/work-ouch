@@ -2,8 +2,9 @@
 // weight per set (the current max unless changed), Complete set and a rest timer that never blocks, GIF, Swap.
 import { useEffect, useRef, useState } from 'react';
 import {
-  BlockProgress, CompleteBlock, NumberBox, RestBar, RunHeader, RunLinks, modStyle, useWakeLock, workoutClock,
+  BlockProgress, CompleteBlock, NewMax, NumberBox, RestBar, RunHeader, RunLinks, modStyle, useWakeLock, workoutClock, type NewMaxNews,
 } from '@work-ouch/shell';
+import { beatsMax } from '@work-ouch/core';
 import { blockHow, codeOf, nameOf, setupTitle } from '../domain/build';
 import { cueFor, exerciseById, hasMax } from '../domain/library';
 import type { StrengthMax } from '../domain/maxes';
@@ -21,11 +22,14 @@ interface Props {
   maxes: Record<string, StrengthMax>;
   onChange: (r: ActiveRun) => void;
   onEditMax: (exerciseId: string) => void;
+  /** Saves a max (the new-max celebration sets it, and its Undo puts the old one back). */
+  onSetMax: (exerciseId: string, lb: number) => void;
   onFinish: () => void;
 }
 
 
-export function BlockScreen({ run, maxes, onChange, onEditMax, onFinish }: Props) {
+export function BlockScreen({ run, maxes, onChange, onEditMax, onSetMax, onFinish }: Props) {
+  const [news, setNews] = useState<(NewMaxNews & { id: string }) | null>(null);
   useWakeLock();
   const now = useNow(true);
   const [gif, setGif] = useState(false);
@@ -134,7 +138,13 @@ export function BlockScreen({ run, maxes, onChange, onEditMax, onFinish }: Props
                 {Array.from({ length: p.sets }, (_, k) => <i key={k} className={k < done ? 'done' : ''} />)}
               </div>
             </div>
-            <button className={allSets ? 'st-undo' : 'st-set-btn'} onClick={() => onChange(completeSet(run, Date.now(), code, maxOf))}>
+            <button className={allSets ? 'st-undo' : 'st-set-btn'} onClick={() => {
+              if (!allSets && e && hasMax(e)) {
+                const lb = beatsMax(max?.lb, setWeight(run, b, i, done, maxOf), setReps(run, b, i, done), p.target);
+                if (lb !== null && max) { onSetMax(p.id, lb); setNews({ id: p.id, name: nameOf(p.id), lb, was: max.lb }); }
+              }
+              onChange(completeSet(run, Date.now(), code, maxOf));
+            }}>
               {allSets ? 'Undo set' : 'Complete set'}
             </button>
           </div>
@@ -160,6 +170,7 @@ export function BlockScreen({ run, maxes, onChange, onEditMax, onFinish }: Props
       </main>
       {run.rest && <RestBar module="strength" left={left} next={run.rest.next ?? undefined} onSkip={() => onChange(skipRest(run))} />}
       {gif && <GifOverlay exerciseId={p.id} onClose={() => setGif(false)} />}
+      {news && <NewMax module="strength" news={news} onDone={() => setNews(null)} onUndo={() => { onSetMax(news.id, news.was); setNews(null); }} />}
     </>
   );
 }

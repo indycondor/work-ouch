@@ -57,7 +57,7 @@ export function StrengthHome({ onBack }: { onBack?: () => void }) {
       />
     );
   } else if (run) {
-    body = <BlockScreen run={run} maxes={maxes} onChange={setRun} onEditMax={editMax} onFinish={() => setFinishing(true)} />;
+    body = <BlockScreen run={run} maxes={maxes} onChange={setRun} onEditMax={editMax} onSetMax={(id, lb) => setMax(id, lb)} onFinish={() => setFinishing(true)} />;
   } else if (screen === 'maxes') {
     body = <MaxesScreen maxes={maxes} onBack={() => setScreen('setup')} onEdit={editMax} />;
   } else {

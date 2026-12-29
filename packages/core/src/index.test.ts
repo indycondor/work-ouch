@@ -35,3 +35,17 @@ describe('soft delete', () => {
     expect(r.updatedAt).toBe(9);
   });
 });
+
+import { beatsMax } from './index';
+describe('beatsMax', () => {
+  it('a heavier set at the target reps is a new max', () => {
+    expect(beatsMax(40, 45, 8, '8-10 each side')).toBe(45);
+    expect(beatsMax(40, 45, null, '8-10')).toBe(45);
+  });
+  it('not heavier, too few reps, or no max yet: no new max', () => {
+    expect(beatsMax(40, 40, 10, '8-10')).toBeNull();
+    expect(beatsMax(40, 45, 6, '8-10')).toBeNull();
+    expect(beatsMax(undefined, 45, 10, '8-10')).toBeNull();
+    expect(beatsMax(40, null, 10, '8-10')).toBeNull();
+  });
+});

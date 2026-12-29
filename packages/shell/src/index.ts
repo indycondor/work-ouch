@@ -4,6 +4,7 @@ import './base.css';
 export { AuthGate, useSession, type Session } from './AuthGate';
 export { useOnline } from './useOnline';
 export { GifViewer, type GifViewerProps } from './GifViewer';
+export { NewMax, type NewMaxNews } from './NewMax';
 export { useCompletions } from './useCompletions';
 export { useRemoveWithUndo } from './useRemoveWithUndo';
 export { MODULES, MODULE_ORDER } from './modules';

@@ -104,3 +104,15 @@ export function localIsoDay(d: Date): string {
   const day = String(d.getDate()).padStart(2, '0');
   return `${d.getFullYear()}-${m}-${day}`;
 }
+
+/**
+ * New max (Paul, 2026-12-29): a completed set beats the saved max when its weight is heavier and
+ * its reps (when typed) reach the bottom of the target ("8-10 each side" → 8). With no max saved
+ * there's nothing to beat. Returns the new max, or null.
+ */
+export function beatsMax(max: number | null | undefined, lb: number | null | undefined, reps: number | null | undefined, target: string): number | null {
+  if (max == null || lb == null || !(lb > max)) return null;
+  const low = Number.parseInt(target.match(/\d+/)?.[0] ?? '', 10);
+  if (reps != null && Number.isFinite(low) && reps < low) return null;
+  return lb;
+}
