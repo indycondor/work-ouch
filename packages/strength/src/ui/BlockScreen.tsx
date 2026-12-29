@@ -9,7 +9,7 @@ import { cueFor, exerciseById, hasMax } from '../domain/library';
 import type { StrengthMax } from '../domain/maxes';
 import {
   blockDone, completeBlock, completeSet, exerciseDone, goToBlock, isLastBlock, restLeft, setWeight, showExercise, skipRest,
-  swapInRun, typeWeight, type ActiveRun,
+  setReps, swapInRun, typeReps, typeWeight, type ActiveRun,
 } from '../domain/run';
 import { swapOptions } from '../domain/build';
 import { GifOverlay } from './Overlays';
@@ -98,29 +98,35 @@ export function BlockScreen({ run, maxes, onChange, onEditMax, onFinish }: Props
             <div><span>Reps</span><b>{p.target}</b></div>
             <div><span>Rest</span><b>{p.restLabel}</b></div>
           </div>
-          {e && hasMax(e) && (
-            <div className="st-weights">
-              <div className="st-weights-head">
-                <span>Weight (lb)</span>
-                <button onClick={() => onEditMax(p.id)}>{max ? `Max ${max.lb} · Edit` : 'Set your max'}</button>
+          {e && hasMax(e) && (() => {
+            // Weight and reps together for the current set, as in UAP (Paul, 2026-12-29).
+            const k = Math.min(done, p.sets - 1);
+            const lb = setWeight(run, b, i, k, maxOf);
+            const row = run.weights?.[b]?.[i] ?? [];
+            const doneSets = Array.from({ length: done }, (_, j) => `${setWeight(run, b, i, j, maxOf) ?? '–'}×${setReps(run, b, i, j) ?? '–'}`);
+            const reps = setReps(run, b, i, k);
+            return (
+              <div className="st-weights">
+                <div className="st-weights-head">
+                  <span>Weight (lb)</span>
+                  <button onClick={() => onEditMax(p.id)}>{max ? `Max ${max.lb} · Edit` : 'Set your max'}</button>
+                </div>
+                <div className="st-entry">
+                  <label>
+                    <span>Weight</span>
+                    <NumberBox key={`w-${b}-${i}-${k}`} label={`Set ${k + 1} weight in pounds`} hint={lb !== null ? String(lb) : 'wt'}
+                      value={row[k]?.typed || (lb !== null ? String(lb) : '')} onType={(text) => onChange(typeWeight(run, k, text))} />
+                  </label>
+                  <label>
+                    <span>Reps</span>
+                    <NumberBox key={`r-${b}-${i}-${k}`} inputMode="numeric" label={`Set ${k + 1} reps`} hint={reps !== null ? String(reps) : String(p.target)}
+                      value={row[k]?.reps || (reps !== null ? String(reps) : '')} onType={(text) => onChange(typeReps(run, k, text))} />
+                  </label>
+                </div>
+                {doneSets.length > 0 && <p className="muted st-done-sets">Done: {doneSets.join(' · ')}</p>}
               </div>
-              <div className="st-weights-row" style={{ gridTemplateColumns: `repeat(${p.sets}, minmax(0, 1fr))` }}>
-                {Array.from({ length: p.sets }, (_, k) => {
-                  const lb = setWeight(run, b, i, k, maxOf);
-                  return (
-                    <label key={k} className={k < done ? 'done' : k === done ? 'now' : ''}>
-                      <span>Set {k + 1}{k < done ? ' ✓' : ''}</span>
-                      <NumberBox
-                        label={`Set ${k + 1} weight in pounds`} hint={lb !== null ? String(lb) : '–'}
-                        value={run.weights?.[b]?.[i]?.[k]?.typed || (lb !== null ? String(lb) : '')}
-                        onType={(text) => onChange(typeWeight(run, k, text))}
-                      />
-                    </label>
-                  );
-                })}
-              </div>
-            </div>
-          )}
+            );
+          })()}
           <div className="st-sets">
             <div className="st-sets-main">
               <b>{allSets ? `All ${p.sets} sets done` : `Set ${done + 1} of ${p.sets}`}</b>

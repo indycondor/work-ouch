@@ -42,14 +42,19 @@ export interface ActiveRun {
 /** What was lifted last time, per exercise (from the logs). */
 export type Prefill = (name: string) => { weight: number | null; reps: number | null }[] | undefined;
 
-export function startRun(w: Workout, week: number, slotId: string | null, now: number, prefill: Prefill = () => undefined): ActiveRun {
+/**
+ * `fromMax` names the lifts whose weight works as in Strength (Paul, 2026-12-29): it starts from the
+ * current max, not from last time (see setWeight). Their reps still come from last time.
+ */
+export function startRun(w: Workout, week: number, slotId: string | null, now: number, prefill: Prefill = () => undefined, fromMax: (name: string) => boolean = () => false): ActiveRun {
   const sets: Record<number, SetEntry[]> = {};
   for (const step of steps(w, week)) {
     for (const { index, item, dose } of step.items) {
       const last = prefill(item.name) ?? [];
+      const maxed = fromMax(item.name);
       sets[index] = Array.from({ length: Math.max(1, dose.sets) }, (_, i) => {
         const prev = last[i] ?? last.at(-1);
-        return { weight: prev?.weight != null ? String(prev.weight) : '', reps: prev?.reps != null ? String(prev.reps) : '', done: false };
+        return { weight: !maxed && prev?.weight != null ? String(prev.weight) : '', reps: prev?.reps != null ? String(prev.reps) : '', done: false };
       });
     }
   }
@@ -90,6 +95,31 @@ export function showItem(run: ActiveRun, i: number): ActiveRun {
   return { ...run, ex: i };
 }
 
+const lbOf = (text: string): number | null => {
+  const v = Number.parseFloat(text.replace(',', '.'));
+  return Number.isFinite(v) && v > 0 ? v : null;
+};
+
+/**
+ * The weight of set k in pounds, as in Strength: what's entered for it, else the weight of the
+ * nearest earlier set, else the current max. Null when unknown.
+ */
+export function setWeight(run: ActiveRun, index: number, k: number, max?: number | null): number | null {
+  const list = run.sets[index] ?? [];
+  for (let j = k; j >= 0; j--) {
+    const lb = lbOf(list[j]?.weight ?? '');
+    if (lb !== null) return lb;
+  }
+  return max ?? null;
+}
+
+/** The reps of set k: what's entered for it, else the nearest earlier set's (Paul, 2026-12-29). */
+export function setReps(run: ActiveRun, index: number, k: number): string {
+  const list = run.sets[index] ?? [];
+  for (let j = k; j >= 0; j--) if (list[j]?.reps.trim()) return list[j].reps.trim();
+  return '';
+}
+
 /** Sets done for one exercise. */
 export function setsDone(run: ActiveRun, index: number): number {
   return (run.sets[index] ?? []).filter((e) => e.done).length;
@@ -104,7 +134,7 @@ export function blockDone(run: ActiveRun, step: Step): boolean {
  * superset or circuit moves to the next exercise that still has sets left (A1 → A2 → A1). Once
  * all its sets are done it undoes the last one.
  */
-export function completeSet(run: ActiveRun, step: Step, now: number): ActiveRun {
+export function completeSet(run: ActiveRun, step: Step, now: number, maxOf: (name: string) => number | null | undefined = () => undefined): ActiveRun {
   const i = Math.min(run.ex ?? 0, step.items.length - 1);
   const { index, dose } = step.items[i];
   const list = run.sets[index] ?? [];
@@ -114,7 +144,11 @@ export function completeSet(run: ActiveRun, step: Step, now: number): ActiveRun 
     if (k < 0) return run;
     return { ...run, sets: { ...run.sets, [index]: list.map((e, n) => (n === k ? { ...e, done: false } : e)) }, rest: null };
   }
-  const sets = { ...run.sets, [index]: list.map((e, n) => (n === j ? { ...e, done: true } : e)) };
+  // The set keeps the weight it was done with (the max or an earlier set's, when none was typed).
+  const max = maxOf(step.items[i].item.name);
+  const lb = list[j].weight.trim() ? null : max != null ? setWeight(run, index, j, max) : null;
+  const reps = list[j].reps.trim() ? null : setReps(run, index, j) || null;
+  const sets = { ...run.sets, [index]: list.map((e, n) => (n === j ? { ...e, done: true, ...(lb !== null ? { weight: String(lb) } : {}), ...(reps ? { reps } : {}) } : e)) };
   const n = step.items.length;
   let ex = i;
   for (let k = 1; k <= n; k++) {

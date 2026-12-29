@@ -6,7 +6,7 @@ import { parseLb } from './maxes';
 import { nameOf, setupTitle, swapExercise, type Rng, type Setup, type Workout } from './build';
 
 /** One set's weight: what Paul typed (if anything), and the weight in the box when the set was completed. */
-export interface SetWeight { typed?: string; used?: number }
+export interface SetWeight { typed?: string; used?: number; /** Reps typed for the set (Paul, 2026-12-29: weight and reps together, as in UAP). */ reps?: string }
 
 /** Saved current max of an exercise in pounds, if there is one. */
 export type MaxOf = (exerciseId: string) => number | undefined;
@@ -58,6 +58,21 @@ function putWeight(run: ActiveRun, b: number, i: number, k: number, change: SetW
     return bb === b && ii === i && kk === k ? { ...cur, ...change } : cur;
   })));
   return { ...run, weights };
+}
+
+/** The reps of set k: what was typed for it, else the nearest earlier set's (Paul, 2026-12-29). Null when none. */
+export function setReps(run: ActiveRun, b: number, i: number, k: number): number | null {
+  const row = run.weights?.[b]?.[i] ?? [];
+  for (let j = k; j >= 0; j--) {
+    const n = Number.parseInt(row[j]?.reps ?? '', 10);
+    if (Number.isFinite(n) && n > 0) return n;
+  }
+  return null;
+}
+
+/** Types the reps for set k of the shown exercise. */
+export function typeReps(run: ActiveRun, k: number, text: string): ActiveRun {
+  return run.block === null ? run : putWeight(run, run.block, run.ex, k, { reps: text });
 }
 
 /** Types a weight for set k of the shown exercise; an empty box goes back to the default. */
@@ -162,6 +177,8 @@ export interface LoggedExercise {
   setsDone: number;
   /** Pounds per completed set (null = not known). Only on exercises that have a max. */
   weightsLb?: (number | null)[];
+  /** Reps per completed set (typed, or carried from the set before); null where none. */
+  reps?: (number | null)[];
 }
 
 export interface StrengthLog extends SyncedRecord {
@@ -189,7 +206,10 @@ export function logBlocks(run: ActiveRun, maxOf: MaxOf = () => undefined): Stren
       const setsDone = run.sets[b][i];
       return {
         id: p.id, name: nameOf(p.id), sets: p.sets, target: p.target, setsDone,
-        ...(e && hasMax(e) ? { weightsLb: Array.from({ length: setsDone }, (_, k) => setWeight(run, b, i, k, maxOf)) } : {}),
+        ...(e && hasMax(e) ? {
+          weightsLb: Array.from({ length: setsDone }, (_, k) => setWeight(run, b, i, k, maxOf)),
+          reps: Array.from({ length: setsDone }, (_, k) => setReps(run, b, i, k)),
+        } : {}),
       };
     }),
   }));

@@ -7,7 +7,7 @@ import {
   restart, resume, settle, skip, start,
 } from './program';
 import {
-  blockDone, blockHow, completeSet, doseLabel, goTo, loggedExercises, prefillFrom, repCount, setsDone, startRun, steps, toggleSet,
+  blockDone, blockHow, completeSet, setField, setReps, setWeight, doseLabel, goTo, loggedExercises, prefillFrom, repCount, setsDone, startRun, steps, toggleSet,
   type UapLog,
 } from './walk';
 import type { DaysPerWeek } from './types';
@@ -170,6 +170,27 @@ describe('walkthrough', () => {
     expect(run.rest).toEqual({ until: 31_000, total: 30 });
     const logged = loggedExercises(w, run);
     expect(logged.find((e) => e.name === 'Barbell RDL')?.sets).toHaveLength(3);
+  });
+
+  it('lifts with a max start from the max, as in Strength, and keep reps from last time (2026-12-29)', () => {
+    const log: UapLog = {
+      id: 'l1', ownerId: 'u', createdAt: 1, updatedAt: 1, workoutId: w.id, week: 1, date: '2027-01-01', completionId: 'c',
+      exercises: [{ name: 'Barbell RDL', sets: [{ weight: 60, reps: 10 }] }],
+    };
+    const rdl = w.items.findIndex((i) => i.name === 'Barbell RDL');
+    let run = startRun(w, 2, null, 0, prefillFrom([log]), (n) => n === 'Barbell RDL');
+    expect(run.sets[rdl].map((e) => [e.weight, e.reps])).toEqual([['', '10'], ['', '10'], ['', '10']]);
+    expect(setWeight(run, rdl, 0, 95)).toBe(95);
+    expect(setWeight(run, rdl, 0, undefined)).toBeNull();
+    run = setField(run, rdl, 1, 'weight', '100');
+    expect([0, 1, 2].map((k) => setWeight(run, rdl, k, 95))).toEqual([95, 100, 100]);
+    const a = steps(w, 2).find((st) => st.items.some((x) => x.index === rdl))!;
+    const at = a.items.findIndex((x) => x.index === rdl);
+    run = completeSet({ ...run, ex: at }, a, 1000, (n) => (n === 'Barbell RDL' ? 95 : undefined));
+    expect(run.sets[rdl][0]).toMatchObject({ done: true, weight: '95' });
+    run = setField(run, rdl, 1, 'reps', '');
+    run = setField(run, rdl, 0, 'reps', '8');
+    expect(setReps(run, rdl, 1)).toBe('8');
   });
 
   it('Complete set alternates A1 → A2, starts the rest, and undoes once all sets are done', () => {

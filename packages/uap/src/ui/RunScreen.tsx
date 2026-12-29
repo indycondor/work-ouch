@@ -2,7 +2,9 @@
 // block (A1 and A2 together are block A), a total clock and block progress bar, tabs between the
 // block's exercises with their set counts, "Set 2 of 3" with Complete set, and a rest timer that
 // moves to the next exercise (A1 → A2 → A1) and never blocks. Lifts keep a weight and reps entry
-// per set, prefilled from last time; timed holds and drills keep their countdown.
+// per set; timed holds and drills keep their countdown. Lifts with a max track weight as in Strength
+// (Paul, 2026-12-29): "Weight (lb) · Max · Edit" over UAP's weight and reps boxes (kept side by
+// side, Paul's pick); the weight starts from the max or the set before, reps come from last time.
 import { useEffect, useRef, useState } from 'react';
 import {
   BlockProgress, CompleteBlock, NumberBox, RestBar, RunHeader, RunLinks, modStyle, useWakeLock, workoutClock,
@@ -10,7 +12,7 @@ import {
 import { phaseOf } from '../domain/program';
 import { hasMax, isCable, maxKey, parseLb } from '../domain/maxes';
 import {
-  blockDone, blockHow, clearRest, completeSet, goTo, repCount, restLeft, secLabel, setField, setsDone, showItem,
+  blockDone, blockHow, clearRest, completeSet, goTo, repCount, restLeft, secLabel, setField, setReps, setWeight, setsDone, showItem,
   startRest, steps, type ActiveRun, type Step,
 } from '../domain/walk';
 import type { Workout } from '../domain/types';
@@ -128,7 +130,7 @@ export function RunScreen({ workout: w, run, onChange, onEnd }: Props) {
 }
 
 /** Edit one current max. Saves right away; an empty box clears it. */
-function MaxSheet({ name, current, onSave, onClose }: { name: string; current?: number; onSave: (lb: number | null) => void; onClose: () => void }) {
+export function MaxSheet({ name, current, onSave, onClose }: { name: string; current?: number; onSave: (lb: number | null) => void; onClose: () => void }) {
   const [text, setText] = useState(current != null ? String(current) : '');
   const input = useRef<HTMLInputElement>(null);
   useEffect(() => { input.current?.focus(); }, []);
@@ -165,6 +167,9 @@ function ExerciseCard({ step, i, run, lifting, max, onChange, onEditMax }: CardP
   const weighted = lifting && !dose.work;
   const rest = dose.rest ? secLabel(dose.rest) : dose.repRest ? `${secLabel(dose.repRest)} / rep` : '–';
   const doneSets = sets.filter((e) => e.done && (e.weight.trim() || e.reps.trim()));
+  const maxed = weighted && hasMax(item.name);
+  const defaultLb = maxed && current >= 0 ? setWeight(run, index, current, max) : null;
+  const maxOf = (name: string) => (name === item.name && hasMax(name) ? max ?? null : undefined);
   return (
     <>
       <p className="uap-code">{item.slot}</p>
@@ -178,18 +183,25 @@ function ExerciseCard({ step, i, run, lifting, max, onChange, onEditMax }: CardP
       {item.note && <p className="uap-cue">{item.note}</p>}
       {dose.work && (
         <IntervalTimer key={`${run.step}-${index}-${nDone}`} work={dose.work} rest={dose.repRest ?? 0} reps={dose.repRest ? repCount(dose) : 1}
-          onDone={() => { if (!all) onChange(completeSet(showItem(run, i), step, Date.now())); }} />
+          onDone={() => { if (!all) onChange(completeSet(showItem(run, i), step, Date.now(), maxOf)); }} />
+      )}
+      {maxed && (
+        <div className="uap-weights-head">
+          <span>Weight (lb)</span>
+          <button onClick={() => onEditMax(item.name)}>{max != null ? `Max ${max} · Edit` : 'Set your max'}</button>
+        </div>
       )}
       {weighted && current >= 0 && (
         <div className="uap-entry">
           <label>
             <span>Weight</span>
-            <NumberBox key={`${index}-${current}`} label={`Set ${current + 1} weight`} hint="wt" value={sets[current].weight}
+            <NumberBox key={`${index}-${current}`} label={`Set ${current + 1} weight`} hint={maxed && defaultLb !== null ? String(defaultLb) : 'wt'}
+              value={sets[current].weight || (maxed && defaultLb !== null ? String(defaultLb) : '')}
               onType={(text) => onChange(setField(run, index, current, 'weight', text))} />
           </label>
           <label>
             <span>Reps</span>
-            <NumberBox key={`${index}-${current}`} inputMode="numeric" label={`Set ${current + 1} reps`} hint="reps" value={sets[current].reps}
+            <NumberBox key={`${index}-${current}`} inputMode="numeric" label={`Set ${current + 1} reps`} hint={setReps(run, index, current) || 'reps'} value={sets[current].reps || setReps(run, index, current)}
               onType={(text) => onChange(setField(run, index, current, 'reps', text))} />
           </label>
         </div>
@@ -201,7 +213,7 @@ function ExerciseCard({ step, i, run, lifting, max, onChange, onEditMax }: CardP
             {sets.map((e, k) => <i key={k} className={e.done ? 'done' : ''} />)}
           </div>
         </div>
-        <button className={all ? 'uap-undo' : 'uap-set-btn'} onClick={() => onChange(completeSet(showItem(run, i), step, Date.now()))}>
+        <button className={all ? 'uap-undo' : 'uap-set-btn'} onClick={() => onChange(completeSet(showItem(run, i), step, Date.now(), maxOf))}>
           {all ? 'Undo set' : 'Complete set'}
         </button>
       </div>
@@ -209,7 +221,7 @@ function ExerciseCard({ step, i, run, lifting, max, onChange, onEditMax }: CardP
         <p className="muted uap-done-sets">Done: {doneSets.map((e) => `${e.weight || '–'}×${e.reps || '–'}`).join(' · ')}</p>
       )}
       <Cue name={item.name} />
-      {hasMax(item.name) && (
+      {hasMax(item.name) && !maxed && (
         <div className="uap-max">
           <div><span>Your max</span><b>{max != null ? `${max} lb` : 'Set your max'}</b></div>
           <button onClick={() => onEditMax(item.name)}>{max != null ? 'Edit' : 'Set max'}</button>

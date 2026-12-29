@@ -102,3 +102,16 @@
 .uap-link.danger { color: var(--danger, #dc2626); }
 .uap-close { margin: -6px 0 0 !important; font-size: 13px; color: var(--muted); }
 .uap-video { align-self: center; margin-top: -8px; }
+/* Max header over the weight and reps boxes, as in Strength */
+.uap-weights-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: -4px; }
+.uap-weights-head span { font-size: 15px; font-weight: 700; }
+.uap-weights-head button { min-height: 44px; padding: 0 4px; border: 0; background: transparent; color: var(--mod); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+.uap-maxes { display: flex; flex-direction: column; gap: 16px; }
+.uap-filter { display: flex; gap: 8px; flex-wrap: wrap; }
+.uap-filter select { min-height: 44px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font: inherit; padding: 0 10px; }
+.uap-max-row { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 8px 8px 8px 14px; margin-top: 8px;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.uap-max-row div { display: flex; flex-direction: column; }
+.uap-max-row span { font-size: 13px; color: var(--muted); }
+.uap-max-row button { min-height: 44px; min-width: 76px; padding: 0 16px; border: 0; border-radius: 10px; background: var(--uap-soft); color: var(--text);
+  font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }

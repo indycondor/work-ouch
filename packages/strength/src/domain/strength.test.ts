@@ -6,7 +6,7 @@ import {
 } from './build';
 import {
   begin, blockDone, blocksCompleted, canSave, completeBlock, completeSet, completionTitle, goToBlock, isLastBlock,
-  logBlocks, newRun, setWeight, swapInRun, typeWeight,
+  logBlocks, newRun, setWeight, swapInRun, typeReps, typeWeight,
 } from './run';
 import type { Length, Level, Place } from './library';
 
@@ -250,6 +250,13 @@ describe('weight per set', () => {
     expect(row(r, 55)).toEqual([50, 55, 55]);
     r = typeWeight(r, 0, '45');
     expect(logBlocks(r, max(55))[0].exercises[0].weightsLb).toEqual([45]);
+  });
+
+  it('keeps reps typed beside the weight and logs them per set (2026-12-29)', () => {
+    let r = typeReps(begin(newRun(w), 0), 0, '9');
+    r = completeSet(r, 1, code, max(50));
+    r = completeSet(r, 2, code, max(50));
+    expect(logBlocks(r, max(50))[0].exercises[0]).toMatchObject({ weightsLb: [50, 50], reps: [9, 9] });
   });
 
   it('forgets the kept weight when a set is undone', () => {

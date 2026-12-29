@@ -11,12 +11,14 @@ import {
   slotState, start, unskip, workoutById, type PlanDayView, type ProgramState, type RestartScope,
 } from '../domain/program';
 import { prefillFrom, startRun } from '../domain/walk';
+import { hasMax, maxKey } from '../domain/maxes';
 import { saveRun } from '../services/completionService';
 import type { Workout } from '../domain/types';
-import { useActiveRun, useLogs, useProgram } from './hooks';
+import { useActiveRun, useLogs, useMaxes, useProgram } from './hooks';
 import { unlockSound } from './sound';
 import { WorkoutScreen } from './WorkoutScreen';
-import { RunScreen } from './RunScreen';
+import { MaxSheet, RunScreen } from './RunScreen';
+import { MaxesScreen } from './MaxesScreen';
 import { FinishScreen } from './FinishScreen';
 import { PickScreen } from './PickScreen';
 import './uap.css';
@@ -31,6 +33,7 @@ interface Props {
 type Open =
   | { kind: 'workout'; workoutId: string; week: number; slotId: string | null; continueHere?: boolean }
   | { kind: 'pick' }
+  | { kind: 'maxes' }
   | null;
 
 export function UapHome({ onBack, onCooldown }: Props) {
@@ -73,12 +76,13 @@ export function UapHome({ onBack, onCooldown }: Props) {
           onBack={() => setOpen(null)}
           onStart={() => {
             unlockSound();
-            setRun({ ...startRun(w, open.week, open.slotId, Date.now(), prefillFrom(logs)), ...(open.continueHere ? { continueHere: true } : {}) });
+            setRun({ ...startRun(w, open.week, open.slotId, Date.now(), prefillFrom(logs), hasMax), ...(open.continueHere ? { continueHere: true } : {}) });
           }}
         />
       );
     }
   }
+  if (open?.kind === 'maxes') return <MaxesPage onBack={() => setOpen(null)} />;
   if (open?.kind === 'pick') {
     return (
       <PickScreen
@@ -97,7 +101,22 @@ export function UapHome({ onBack, onCooldown }: Props) {
       onCooldown={onCooldown}
       onOpen={(workoutId, slotId) => state && setOpen({ kind: 'workout', workoutId, week: state.week, slotId })}
       onPick={() => setOpen({ kind: 'pick' })}
+      onMaxes={() => setOpen({ kind: 'maxes' })}
     />
+  );
+}
+
+function MaxesPage({ onBack }: { onBack: () => void }) {
+  const [maxes, setMax] = useMaxes();
+  const [editing, setEditing] = useState<string | null>(null);
+  return (
+    <div style={modStyle('uap')}>
+      <MaxesScreen maxes={maxes} onBack={onBack} onEdit={setEditing} />
+      {editing && (
+        <MaxSheet name={editing} current={maxes[maxKey(editing)]?.lb} onClose={() => setEditing(null)}
+          onSave={(lb) => { setMax(editing, lb); setEditing(null); }} />
+      )}
+    </div>
   );
 }
 
@@ -108,9 +127,10 @@ interface HomeProps {
   onCooldown?: () => void;
   onOpen: (workoutId: string, slotId: string) => void;
   onPick: () => void;
+  onMaxes: () => void;
 }
 
-function Home({ state, onSave, onBack, onCooldown, onOpen, onPick }: HomeProps) {
+function Home({ state, onSave, onBack, onCooldown, onOpen, onPick, onMaxes }: HomeProps) {
   const items = useCompletions().filter((c) => c.module === 'uap');
   const { remove, toast } = useRemoveWithUndo();
   const today = localIsoDay(new Date());
@@ -147,6 +167,7 @@ function Home({ state, onSave, onBack, onCooldown, onOpen, onPick }: HomeProps) 
         )}
 
         <button className="btn secondary uap-pick" onClick={onPick}>Pick any phase and workout…</button>
+        <button className="btn secondary uap-pick" onClick={onMaxes}>My maxes</button>
 
         <h2 className="section-label">History</h2>
         {items.length === 0 && <p className="muted">Nothing logged yet.</p>}
